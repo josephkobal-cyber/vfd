@@ -334,3 +334,18 @@ Review page: https://claude.ai/artifact/LHmTisTTwNwizW2ZhoBR53
 | Hero video vfd-sign-in-flow-safari.mp4 | 3,116,642 B, CRF 20 | CRF 24: 2,205,794 B / CRF 28: 1,573,047 B | 0.990–0.998 / 0.984–0.997 | from transparent master over #090909, 1012×1388, no audio, +faststart |
 | Hero poster (new) | first frame | vfd-sign-in-flow-poster.webp 86,026 B | 0.973 | q90, lets phones paint the LCP before the video starts |
 Rollback: none needed yet (no change made).
+
+## Images approved by Joe — 23:42 CET (22:42 UTC) ≈
+"images approved" (the 3 new images + poster; hero video option not yet chosen).
+
+## Bunny upload — 23:41 CET (22:41:36 UTC) exact
+Uploaded to website-images-and-video/optimized/ (each checked 404 first, nothing overwritten; each re-downloaded from cdn.virtualfrontdesk.com and byte-identical):
+sign-in-flow-step-10.webp 35,570 B · virtual-front-desk-api-card-1.webp 24,060 B · virtual-front-desk-api-card-2.webp 34,408 B · vfd-sign-in-flow-poster.webp 86,026 B (poster not used on the site yet).
+Originals on Bunny untouched.
+
+## Webflow: 12 image src swapped on /visitor-management — 23:44 CET (22:44 UTC) exact; NOT published (Joe publishes)
+Page 6aecf3b97b601a8155f14bc5, DOM img elements, only the src attribute changed (alt, width, height, loading=lazy unchanged; verified by re-reading all 12).
+3 new WebP + 9 WebP already approved/used on /video-reception and /ai-receptionist (6 device images, ms-teams-connected-reception, live-video-calls, remote-coverage).
+Full element map with rollback values: vm-element-map.txt. Rollback = set each src back to the "original src" column.
+Bytes for these 12 images: 2,624,627 B → 333,912 B (−87%).
+Hero video, CLS fix and JetBrains link: not changed yet.

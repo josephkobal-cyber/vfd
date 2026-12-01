@@ -1,0 +1,15 @@
+# /visitor-management (page 6aecf3b97b601a8155f14bc5) image src BEFORE batch 9 swap — captured 2026-12-01 23:43 CET (22:43 UTC)
+# element id | original src (rollback value) | new src
+466428a7-af6a-93ee-fd0f-2953000ebad3 | https://cdn.virtualfrontdesk.com/sign-in%20flow-step-10.png | https://cdn.virtualfrontdesk.com/optimized/sign-in-flow-step-10.webp
+d2c1a9b8-f8b0-af75-6b10-2c94bfde35e8 | https://cdn.virtualfrontdesk.com/virtual-front-desk-api-card-1.png | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-api-card-1.webp
+7c413d2b-bec9-cb87-9bfe-ef67e7e46c2e | https://cdn.virtualfrontdesk.com/virtual-front-desk-api-card-2.png | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-api-card-2.webp
+9f65abae-de17-1e6e-d9e7-16d77d05ece1 | https://cdn.virtualfrontdesk.com/virtual-front-desk-ms-teams-connected-reception.jpg | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-ms-teams-connected-reception.webp
+89808f5a-8126-054b-c8de-c49bdbf681e6 | https://cdn.virtualfrontdesk.com/virtual-front-desk-live-video-calls.jpg | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-live-video-calls.webp
+d9ff5187-56b4-1e05-f69a-164225a4558c | https://cdn.virtualfrontdesk.com/virtual-front-desk-remote-coverage.jpg | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-remote-coverage.webp
+d1b4457a-2074-f203-612b-9e305913f9f9 | https://cdn.virtualfrontdesk.com/virtual-front-desk-device-neat-frame.png | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-device-neat-frame.webp
+e6a71ede-d185-9892-cca2-963e3a5d4bfe | https://cdn.virtualfrontdesk.com/virtual-front-desk-device-ipad-android-tablets.png | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-device-ipad-android-tablets.webp
+d081ece2-61cd-87f1-c3a8-105672045cbf | https://cdn.virtualfrontdesk.com/virtual-front-desk-device-elo-touch.png | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-device-elo-touch.webp
+2be08596-d98e-1b93-a886-0de95cb194db | https://cdn.virtualfrontdesk.com/virtual-front-desk-device-big-kiosk.png | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-device-big-kiosk.webp
+f8220dfb-6bcf-893e-4d31-c53512ef906a | https://cdn.virtualfrontdesk.com/virtual-front-desk-device-outdoor-station.png | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-device-outdoor-station.webp
+334ce25c-a117-d287-9fdd-bc7b42478240 | https://cdn.virtualfrontdesk.com/virtual-front-desk-device-all-in-one.png | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-device-all-in-one.webp
+# Video source (unchanged in this step): 5176a877-0f08-cf6d-cfce-7bc1f929386f | https://cdn.virtualfrontdesk.com/vfd-sign-in-flow-safari.mp4
