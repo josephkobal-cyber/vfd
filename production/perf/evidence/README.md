@@ -30,3 +30,11 @@ Largest downloads competing with the main (LCP) image in the first 1.5 s: reCAPT
 1. Turn off Webflow's Google Analytics integration, keep GTM (−212 KB/page, fixes double counting).
 2. Turn off Webflow reCAPTCHA (−353 KB/page, −~0.75 s render blocking); forms then rely on Webflow's spam filtering.
 3. Load GTM and Clarity after the page appears (first scroll/tap or a few seconds), or move Clarity into GTM (−~0.74 s render blocking).
+
+## 5. Benchmark: envoy.com (competitor, also on Webflow) — PSI mobile, 1 Dec 2026 23:53 UTC, run by Joe
+Report: https://pagespeed.web.dev/analysis/https-envoy-com/k1h1agq2rllu7kxbrq4iqc?form_factor=mobile · text copy: envoy-psi-2026-12-01.txt.gz
+- Lab: Performance 51 · FCP 4.3 s · LCP 14.0 s · TBT 380 ms · CLS 0.044 · SI 7.0 s · 2.3 MB.
+- Real users (28 days): LCP 3.0 s · INP 126 ms · CLS 0.04 · FCP 2.8 s · TTFB 1.2 s → Core Web Vitals "Failed".
+- Third parties seen: Cookiebot (consent), Google Tag Manager / gtag, Marketo forms, Intellimize (personalisation), Clarity, Google Fonts.
+- Their LCP breakdown: 1,650 ms "element render delay" (page waits on scripts before showing the headline) — same pattern as ours.
+- For comparison, our site's real-user data (origin): LCP 3.3 s · CLS 0.01 · FCP 2.4 s · TTFB 1.1 s.
