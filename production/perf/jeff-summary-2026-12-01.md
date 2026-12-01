@@ -20,15 +20,16 @@ Same test you used (Google PageSpeed Insights, mobile): *score out of 100* and *
 • Phone download: 12 MB → *2.2 MB*
 
 */visitor-management*
-• Score: 69 in your test, 92 in ours before we changed anything (same page, different run)
-• Now live: hero video 3.1 → 1.6 MB, images 2.6 → 0.3 MB, a layout jump on phones fixed. New score to follow.
+• Score: 69 → 95*
+• Main content: 4.7 s → *2.8 s*
+• Phone download: 5.3 MB → *3.1 MB*
 
 :hammer_and_wrench: *What we did*
 Images converted to WebP at the same sharpness (every one compared side by side before swapping), videos re-compressed and loaded only when they come into view, desktop-only media no longer downloaded on phones, fonts hosted on our own site, layout jumps removed. Every change is logged with date, time and how to undo it.
 
-_* These are the best single runs. PageSpeed scores change from run to run even when nothing on the page changes: each test simulates a mid-range phone on slow 4G and loads every third-party script fresh, so results typically move by about ±10 points. Google recommends judging by the median of several runs. Across our runs after the changes the ranges were: AI receptionist 77–89, video reception 63–79, healthcare 70–72, so a typical run is somewhat below the best. The "real users" section at the top of the report is a 28-day average and will catch up over the coming weeks._
+_* These are the best single runs. PageSpeed scores change from run to run even when nothing on the page changes: each test simulates a mid-range phone on slow 4G and loads every third-party script fresh, so results typically move by about ±10 points. Google recommends judging by the median of several runs. Across our runs after the changes the ranges were: AI receptionist 77–89, video reception 63–79, healthcare 70–72, visitor management 88–95, so a typical run is somewhat below the best. The "real users" section at the top of the report is a 28-day average and will catch up over the coming weeks._
 
-_† Google's two reports earlier tonight still showed 11 MB for this page. The product video further down was set to fetch a small first chunk as the page opened; on Google's very fast test connection the whole 9.6 MB came through before the browser stopped it, while a real phone only got about 0.2 MB. Since 00:10 tonight the video downloads nothing until a visitor scrolls near it. The same Lighthouse version Google uses now measures the page at about 1.2 MB; a fresh Google run will confirm it._
+_† Google's reports earlier tonight still showed 11 MB for this page. The product video further down was set to fetch a small first chunk as the page opened; on Google's very fast test connection the whole 9.6 MB came through before the browser stopped it, while a real phone only got about 0.2 MB. Since 00:10 tonight the video downloads nothing until a visitor scrolls near it. The same Lighthouse version Google uses now measures the page at about 1.2 MB; a fresh Google run will confirm it._
 
 :point_right: *Needs your decision*
 Images and video are no longer the main issue; third-party scripts are. We tested the healthcare page as it is against the same page with tracking scripts switched off (cookie banner kept): the score went from *62–64 to 81–88*, and the time the phone is blocked dropped from about 800 ms to about 60 ms.

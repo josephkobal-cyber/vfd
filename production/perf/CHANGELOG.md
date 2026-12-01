@@ -421,3 +421,8 @@ Joe: "lets remove the poster image and see".
 2. Page head: removed the line <link rel="preload" as="image" media="(max-width: 767px)" href="…/optimized/vfd-sign-in-flow-poster.webp" fetchpriority="high">. Kept the CLS style line and the JSON-LD unchanged.
 Still in place: optimized video (1.6 MB), CLS fix, Google Fonts link removed, 12 WebP images.
 Poster file stays on Bunny (optimized/vfd-sign-in-flow-poster.webp) in case it is re-added. Rollback (= state published 23:51:29): re-add poster attribute and the preload line.
+
+## /visitor-management poster removal published by Joe — 2 Dec 00:33:49 CET (1 Dec 23:33:49 UTC) exact
+Live check ≈00:40 CET: no poster attribute and no poster preload; CLS style present; JSON-LD unchanged; no Google Fonts request; CLS 0 at 412/820/1440 px; video plays; 0 broken images; phone first screen ≈3.1 MB.
+PSI (Joe, screenshots): 00:34 → 88 (FCP 2.8 s, LCP 2.8 s, TBT 110 ms, CLS 0, SI 4.3 s); next run → 95.
+Conclusion: the poster made the hero video PSI's LCP element and pushed the simulated LCP to 6.4–11.6 s; without it the page is at 88–95. Poster stays off (file kept on Bunny).
