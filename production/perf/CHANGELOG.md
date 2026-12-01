@@ -199,3 +199,23 @@ Not possible: Webflow reserves the image `sizes` attribute, so phones still down
 - Hero video source: `optimized/hero-video-2-720.mp4` with `media="(min-width: 992px)"`. Homepage hero videos unchanged (`media="all"`, still playing).
 - Phone (Pixel 7): first screen 2.49 MB (was 25.5 MB), hero video not loaded, CLS 0, LCP = phone hero image at 0.74 s (unthrottled); section video now plays (H.264).
 - Tablet 820 px: 2.41 MB, CLS 0, section video plays. Desktop 1440 px: 5.18 MB, hero video plays from the 720p file, CLS 0.002, LCP = hero pattern.
+
+## /video-reception after batches 5+6 — PageSpeed mobile, 22:09 CET (21:09 UTC) exact, Joe
+Report: https://pagespeed.web.dev/analysis/https-www-virtualfrontdesk-com-video-reception/4tgf2osur09ke36jmmx03y?form_factor=mobile
+
+| | Before (21:54 CET) | After (22:09 CET) |
+|---|---|---|
+| Performance | 48 | **64** |
+| FCP | 2.2 s | 2.2 s |
+| LCP | 10.0 s | 9.0 s |
+| TBT | 410 ms | 340 ms |
+| CLS | 0.241 | **0** |
+| Speed Index | 4.5 s | 3.6 s |
+| Page weight | 26.3 MB | **2.9 MB** |
+
+Remaining, from the report:
+- LCP element = phone hero image `video-reception-mobile-image.png` (Webflow asset, 919 KiB; est. saving 892 KiB). Prepared as WebP: 941 KB → 89 KB,
+  same 762×1168, alpha kept, SSIM 0.983 (q90). Added to the review page at 22:15 CET — awaiting approval. Not uploaded.
+- Render-blocking Google Font **JetBrains Mono** (~750 ms) loaded by the /video-reception page Code Embed (`<link … fonts.googleapis.com/css2?family=JetBrains+Mono…>`);
+  used only by the 3 hero pills, which are visible on desktop only. Also referenced on /visitor-management. Proposed: self-host like Manrope.
+- Render-blocking also: CookieYes (900 ms, keep), Webflow site CSS (needed), Clarity (730 ms, Webflow app), reCAPTCHA (750 ms, client decision).
