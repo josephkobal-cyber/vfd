@@ -138,3 +138,20 @@ Font files: `fonts/Manrope-300…700.woff2`.
 | Phone download before scrolling | 14.4 MB | 0.8 MB | 0.8 MB |
 
 Tested and not applied: converting the hero bubble SVG to WebP (would add 100–175 KB for ~50 ms less paint time).
+
+---
+
+# /video-reception (page 6ae052371d91b879288ec900)
+
+## Analysis — 21:12 CET (20:12 UTC), Tuesday 1 December 2026 · nothing changed yet
+Phone (Pixel 7), first screen, all third-party hosts reachable: **25.5 MB in 44 requests**. Phone LCP element: `video-reception-mobile-image.png` (Webflow asset, 0.94 MB, loading=lazy).
+- `Hero-video-2.mp4` 17.7 MB (1080×1920, 14 Mbps, 10 s, with sound track): desktop hero, hidden below 992 px but still downloaded on phones. Shown at most 333×591 px (262×466 on the homepage, which uses the same file).
+- `neat-frame.png` 3.3 MB (2422×4880): desktop device frame, shown at most 378×762 px, hidden below 992 px but `loading="eager"` so phones download it.
+- `virtual-front-desk-video-reception.mp4` 1.46 MB: **HEVC 10-bit** (Chrome without hardware support and Firefox cannot play it). Shown up to 1344×756.
+- 21 Bunny images 14.0 MB in total.
+
+## Prepared for review — 21:12 CET · not uploaded
+Review page: https://claude.ai/artifact/LeQqUyeENFmpJBgZx3seoj
+- 21 images → WebP, 14.0 MB → 1.04 MB. Same pixel size, except neat-frame 2422×4880 → 800×1612 (2.1× its largest display size).
+- Hero-video-2: 720×1280 H.264, no sound track — CRF 23 2.7 MB (recommended) / CRF 26 1.8 MB.
+- Reception video: 1920×1080 H.264 — CRF 23 0.79 MB / CRF 26 0.55 MB (recommended).
