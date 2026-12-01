@@ -60,3 +60,11 @@ Google Fonts removed in Site settings and site published; Manrope @font-face now
 ## AI Receptionist video — compression candidates (not uploaded)
 Original 38.2 MB (1920x1080, 3.8 Mbps, 76.7 s). CRF 23: 14.1 MB. CRF 26: 9.9 MB. Same resolution, H.264 High, faststart, AAC 96 kbps.
 Review page: https://claude.ai/artifact/BRNCYofttUc6aAmN7B6A6s
+
+## Video swap (Webflow, unpublished at time of writing)
+Video component instance 544f383f-e789-3c05-0b0c-c5dfec04ef8a:
+- Video URL: https://cdn.virtualfrontdesk.com/Virtual%20Front%20Desk%20-%20AI%20Receptionist.mp4 (rollback)
+  → https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-ai-receptionist.mp4 (CRF 26, 9.9 MB, byte-identical to approved file)
+- Preload: auto (rollback) → metadata
+Note: the shared video.js init script starts muted autoplay on page load, so the video still streams on load
+wherever it is on the page. Proposed (not done): start playback only when the player scrolls into view.
