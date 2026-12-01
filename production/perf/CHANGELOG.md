@@ -1,15 +1,42 @@
 # VFD mobile performance — change log
 
 Every change made to the Webflow site (67581630da28ae25cc79b080) and the Bunny storage zone
-`website-images-and-video` during the mobile PageSpeed work. Newest first.
-**Status** = whether it is live (published) or still waiting for the next Webflow publish.
-**Rollback** says exactly how to undo it. Backups of every replaced code block are in this folder.
+`website-images-and-video` during the mobile PageSpeed work.
+
+**Times:** CET (GMT+1, the time zone of the PageSpeed reports) with UTC in brackets.
+Exact = recorded by the system (Bunny file timestamp, Webflow record, PageSpeed capture time).
+≈ = reconstructed from the git commit made right after the change (accurate to a few minutes).
 
 Nothing on Bunny was overwritten or deleted: all new files are in the new `optimized/` folder.
+Backups of every replaced code block are in this folder.
+
+## Timeline — Tuesday 1 December 2026
+
+| Time CET (UTC) | Who | Event | Status |
+|---|---|---|---|
+| 19:27:10 (18:27:10) exact | Claude | Bunny: test upload `optimized/virtual-front-desk-ai-real-time-voice-listening.webp`, verified byte-identical on CDN | done |
+| 19:27:18–19:27:25 (18:27:18–18:27:25) exact | Claude | Bunny: remaining 14 approved WebP images uploaded to `optimized/` | done |
+| 19:28 (18:28) exact | Joe | PageSpeed baseline, /ai-receptionist mobile: **71**, LCP 6.1 s | — |
+| ≈19:30 (≈18:30) | Claude | Webflow /ai-receptionist: 14 image src → WebP, lazy loading on 5 images, CTA 2 img_url override, hero bubble eager + fetchpriority high (changes 1.2–1.6) | live |
+| ≈19:40 (≈18:40) | Joe | **Publish #1** (image changes) | — |
+| 19:43:52 (18:43:52) exact | Claude | Webflow custom font uploaded: Manrope 400 | live |
+| 19:44:49 (18:44:49) exact | Claude | Webflow custom fonts uploaded: Manrope 300, 500, 600, 700 | live |
+| 19:44 / ≈19:48 / 19:50 (18:44 / ≈18:48 / 18:50) exact | Joe | PageSpeed after images: 60 / 56 / 69 | — |
+| ≈19:50 (≈18:50) | Joe | Google Fonts Manrope removed in Site settings → Fonts, **Publish #2** | — |
+| ≈19:53 (≈18:53) | Claude | Verified live: no Google font loader, Manrope served from Webflow | — |
+| 19:55:22 (18:55:22) exact | Claude | Bunny: `optimized/virtual-front-desk-ai-receptionist.mp4` uploaded (9.9 MB, approved "Smaller" version) | done |
+| ≈19:56 (≈18:56) | Claude | Webflow /ai-receptionist video: Video URL → compressed file, Preload auto → metadata (3.2, 3.3) | live |
+| ≈20:01 (≈19:01) | Claude | Webflow component Global / VideoPlayerV3 Script: start-on-scroll + deferred library (3.4) | live |
+| ≈20:15 (≈19:15) | Joe | **Publish #3** (video changes) | — |
+| ≈20:20 (≈19:20) | Claude | Verified live: new video file, script identical to tested version, video plays only when scrolled to | — |
+| 20:23 (19:23) exact | Joe | PageSpeed: **88**, LCP 3.6 s | — |
+| 20:26:25 (19:26:25) exact | Joe | **Publish #4** (Webflow record). Includes the hero headline change to "AI Receptionist for Your Lobby" (not made by Claude) | — |
+| 20:26 (19:26) exact | Joe | PageSpeed: **77**, LCP 5.2 s | — |
+| ≈20:30 (≈19:30) | Claude | Batch 4 started: video player CSS non-blocking (4.1), CTA 2 image lazy (4.2), footer badges lazy (4.3) | not published |
+| ≈20:32 (≈19:32) | Claude | Site head code: preconnect Bunny (4.4), preload Manrope 500/700 (4.5), Crisp delayed (4.6); page head: preload hero image (4.7). Last Webflow edit recorded 20:35:01 (19:35:01) | not published |
 
 ---
-
-## Batch 4 — Dec 1 2026, evening · Status: NOT YET PUBLISHED
+## Batch 4 — changed ≈20:30–20:35 CET (≈19:30–19:35 UTC) · Status: NOT YET PUBLISHED
 
 | # | Change | Where in Webflow | Scope | Before → After | Rollback |
 |---|---|---|---|---|---|
@@ -28,7 +55,7 @@ and Ahrefs/FirstPromoter (tracking/attribution for ad traffic), Microsoft Clarit
 
 ---
 
-## Batch 3 — Dec 1 2026 · Status: LIVE (published, verified)
+## Batch 3 — changed 19:55–≈20:01 CET (18:55–≈19:01 UTC) · published ≈20:15 CET · Status: LIVE (verified ≈20:20 CET)
 
 | # | Change | Where in Webflow / Bunny | Scope | Before → After | Rollback |
 |---|---|---|---|---|---|
@@ -43,7 +70,7 @@ playback now started by an IntersectionObserver (200 px before the player enters
 
 ---
 
-## Batch 2 — Dec 1 2026 · Status: LIVE
+## Batch 2 — fonts uploaded 19:43:52–19:44:49 CET (18:43:52–18:44:49 UTC) · Google font removed + published ≈19:50 CET · Status: LIVE
 
 | # | Change | Where | Scope | Before → After | Rollback |
 |---|---|---|---|---|---|
@@ -54,7 +81,7 @@ Font files: `fonts/Manrope-300…700.woff2`.
 
 ---
 
-## Batch 1 — Dec 1 2026 · Status: LIVE (published by Joe, verified)
+## Batch 1 — Bunny upload 19:27 CET (18:27 UTC), Webflow changes ≈19:30 CET · published ≈19:40 CET · Status: LIVE (verified)
 
 | # | Change | Where | Scope | Before → After | Rollback |
 |---|---|---|---|---|---|
@@ -69,7 +96,7 @@ Font files: `fonts/Manrope-300…700.woff2`.
 
 ## Results so far (/ai-receptionist, PageSpeed mobile)
 
-| | Before | After batch 1 | After batches 2–3 |
+| | Before (19:28 CET) | After batch 1 (19:44–19:50 CET) | After batches 2–3 (20:23–20:26 CET) |
 |---|---|---|---|
 | Performance score | 71 | 56–70 | 77–88 |
 | LCP | 6.1 s | 6.3–13.4 s | 3.6–5.2 s |
