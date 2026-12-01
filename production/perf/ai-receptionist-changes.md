@@ -68,3 +68,15 @@ Video component instance 544f383f-e789-3c05-0b0c-c5dfec04ef8a:
 - Preload: auto (rollback) → metadata
 Note: the shared video.js init script starts muted autoplay on page load, so the video still streams on load
 wherever it is on the page. Proposed (not done): start playback only when the player scrolls into view.
+
+## Video player script (shared component "Global / VideoPlayerV3 Script", embed a3adfd3c-…-abcb3) — unpublished
+- video.min.js now loaded with `defer` (it was parser-blocking in <body>)
+- jsautoplay videos no longer autoplay on load: they start (muted) when within 200px of the viewport (IntersectionObserver),
+  and preload "auto" is lowered to "metadata". Click-to-play videos unchanged.
+- Backup of original embed: production/perf/videoplayer-script-original.html; new: videoplayer-script-new.html
+- Affects every page using the player (home x2, video-reception x1, ai-receptionist x1).
+
+## Hero bubble WebP — tested and NOT applied
+Rendered ai-bubble.svg to WebP: 1200px q85 = 217 KB, 1000px q75 = 138 KB (SVG transfers 42 KB gzipped).
+Paint cost measured with 4x CPU throttle at Pixel-7 DPR: SVG ~100 ms vs WebP ~50 ms after load.
+Saving ~50 ms of paint does not justify +100-175 KB on slow 4G (~0.5-0.9 s), so the SVG stays.
