@@ -80,3 +80,8 @@ wherever it is on the page. Proposed (not done): start playback only when the pl
 Rendered ai-bubble.svg to WebP: 1200px q85 = 217 KB, 1000px q75 = 138 KB (SVG transfers 42 KB gzipped).
 Paint cost measured with 4x CPU throttle at Pixel-7 DPR: SVG ~100 ms vs WebP ~50 ms after load.
 Saving ~50 ms of paint does not justify +100-175 KB on slow 4G (~0.5-0.9 s), so the SVG stays.
+
+## Verified live after publish (video swap + player script)
+- Live player embed is byte-identical to videoplayer-script-new.html; video.min.js has defer; video src = optimized file; preload=metadata.
+- Pixel 7 emulation: video paused on load (no playback), plays muted at t≈5 s after scrolling into view.
+- Phone first-screen download 0.8 MB in 15 requests (was 14.4 MB before any changes); fonts: 0 requests to Google.
