@@ -282,3 +282,30 @@ Images approved by Joe ≈23:10 CET.
 8.7 tested before applying (live page, CSS injected, photo delayed 2 s): CLS 0.035–0.143 → 0–0.007 at 360/412/767/820/991/1280/1440/1920 px; final layout identical at all widths.
 Also pending publish: 7.6 (/video-reception phone hero eager).
 Practices applied: WebP + review ✅ · lazy below the fold ✅ · LCP image eager + high priority ✅ · no layout jump ✅ · site-wide fonts/preloads/Crisp/CTA/footer/player ✅ (already live) · no Google fonts or video on this page.
+
+### Batch 8 (+7.6) published ≈23:20 CET · verified live 23:20:27 CET (22:20:27 UTC)
+- /solutions/healthcare: 26 optimized images, 0 old Bunny images; hero eager + fetchpriority high; head style present; CTA WebP.
+- /video-reception: phone hero image now eager (no loading attr) + fetchpriority high.
+- Phone first screen 2.20 MB (was 12.0 MB), CLS 0; tablet 2.26 MB, CLS 0.013; desktop 3.13 MB, CLS 0. No broken images.
+- Industry slider (Webflow slider): card images are lazy and load as each slide comes into view (checked by clicking through all 8 slides on a phone).
+
+## /solutions/healthcare after — PageSpeed mobile, 23:20 CET (22:20 UTC) exact, Joe
+Report: https://pagespeed.web.dev/analysis/https-www-virtualfrontdesk-com-solutions-healthcare/ct6v0nqc5phvc1iynb591m?form_factor=mobile
+| | Before (22:31) | After (23:20) |
+|---|---|---|
+| Performance | 70 | 70 |
+| FCP | 1.9 s | 1.8 s |
+| LCP | 19.5 s | **11.9 s** |
+| TBT | 210 ms | 150 ms |
+| CLS | 0.038 | **0** |
+| Speed Index | 2.5 s | 4.5 s |
+| Image savings flagged | 5,089 KiB | 305 KiB |
+LCP breakdown in the trace: load delay 260 ms, load 800 ms, render delay 350 ms (≈1.4 s); the simulated 11.9 s counts everything downloading alongside the hero on slow 4G.
+
+## What limits the score now — local Lighthouse 12 mobile, 23:25 CET, live /solutions/healthcare, 2 runs each
+| | Score | FCP | LCP | TBT | Downloaded |
+|---|---|---|---|---|---|
+| As live | 62 / 64 | 2.4 / 2.2 s | 4.4 / 4.2 s | 770 / 830 ms | 1,650 KB |
+| Same page with reCAPTCHA, Google Analytics (gtag), Tag Manager, Clarity, Crisp, Ahrefs, FirstPromoter blocked | **88 / 81** | 2.1 / 2.4 s | 3.6 / 4.5 s | **50 / 70 ms** | 912 KB |
+Largest downloads competing with the hero photo in the first 1.5 s: reCAPTCHA 353 KB, Google Analytics gtag (Webflow integration, duplicate) 212 KB, hero photo 171 KB, Tag Manager 170 KB.
+Conclusion: the remaining ~20 points are third-party scripts outside the agreed scope (client decisions), not images.
