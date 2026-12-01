@@ -408,3 +408,9 @@ Live page vs copy with preload="none" + reserved 16:9 box: video bytes before sc
 - Playwright: video bytes before scrolling 0 MB (phone 412 px and desktop 1440 px); plays after scrolling near; box 375×211 / 1344×756; CLS 0.
 - Lighthouse 13.6.0 mobile (same major version as PSI): total 1,213 KiB, no .mp4 request at all, CLS 0 (score 63 in this environment; PSI score to be taken by Joe).
 - Note: the earlier theory that PSI's full-page screenshot started the player was NOT confirmed; the PSI reports show video.js never loaded, so the cause was the preload="metadata" request.
+
+## PSI after batches 9–10 — 2 Dec, Joe (screenshots, links not yet shared)
+- /ai-receptionist (after the preload change, published 00:09:55): 79, 82, 82 → median 82. CLS 0.
+- /visitor-management (after batch 9, published 23:51:29): 00:21 → 69 (FCP 2.1 s, LCP 11.6 s, TBT 230 ms, CLS 0, SI 2.5 s); 00:23 → 75 (FCP 2.0 s, LCP 6.4 s, TBT 80 ms, CLS 0, SI 3.2 s).
+  Compare: before any change, Jeff's run 69 / LCP 4.7 s, our baseline 92 / LCP 2.2 s. LCP is worse in both post-change runs → treated as a regression from batch 9 until proven otherwise.
+- Local Lighthouse 13.6 (≈00:30 CET): LCP element = hero video (poster) in all variants; real observed LCP 0.46–1.7 s. Local simulated LCP ≈5 s for every variant (as live / no poster / poster + video started after load), so the local environment does not reproduce PSI's 6.4–11.6 s. PSI report links needed to read PSI's own LCP breakdown before changing anything.
