@@ -36,6 +36,28 @@ Backups of every replaced code block are in this folder.
 | ≈20:32 (≈19:32) | Claude | Site head code: preconnect Bunny (4.4), preload Manrope 500/700 (4.5), Crisp delayed (4.6); page head: preload hero image (4.7). Last Webflow edit recorded 20:35:01 (19:35:01) | live |
 | 20:36:55 (19:36:55) exact | Joe | **Publish #5** (batch 4), Webflow record | — |
 | 20:37:16 (19:37:16) exact | Claude | Verified live: all 7 batch-4 changes present; font preload URLs match the stylesheet | — |
+| 20:39 / 20:41 (19:39 / 19:41) exact | Joe | PageSpeed after batch 4: 78 / **89** (FCP 1.8 s, LCP 3.3 s, TBT 160 ms) | — |
+| ≈20:50 (≈19:50) | Claude | Local Lighthouse with all third-party hosts reachable (3 runs): LCP element confirmed = hero `ai-bubble.svg` (not the cookie banner) | — |
+| 20:50 (19:50) | Claude | Batch 5: video player library now loads only when a player comes within 200 px of the screen (5.1) | not published |
+
+---
+
+## Batch 5 — changed 20:50 CET (19:50 UTC) · Status: NOT YET PUBLISHED
+
+| # | Change | Where in Webflow | Scope | Before → After | Rollback |
+|---|---|---|---|---|---|
+| 5.1 | Video player library (video.js, ~200 KB) is downloaded only when a player comes within 200 px of the screen, then the players are set up as before | Component **Global / VideoPlayerV3 Script** → second Code Embed (`u-embed-js`) | Every page with a video player | `<script defer src=…video.min.js>` on every load → loaded on demand by an IntersectionObserver; init code moved into `vfdInitPlayers()` | Paste `videoplayer-script-new.html` (batch 3 version) or `videoplayer-script-original.html` (pre-project) back into the embed. New version: `videoplayer-script-v3.html`. |
+
+Tested before applying (live pages with the new script swapped in, Pixel 7 + desktop 1440 px):
+/ai-receptionist, / (2 players) and /video-reception: library not requested on load; each video starts when scrolled to; no new errors.
+
+### Findings logged for later (nothing changed)
+- **Google Analytics may be loaded twice:** Webflow's Google Analytics integration serves gtag.js for G-L5SHC589JH
+  (211 KB, first-party path `/nvhc9u4gx…`) and Google Tag Manager GTM-57W9VM3 is also on every page. If GTM also fires
+  GA4 for the same ID, visits are counted twice and 211 KB could be removed. Needs Jeff to check GTM.
+- **/video-reception video is HEVC (H.265) 10-bit** (`virtual-front-desk-video-reception.mp4`): Chrome without hardware
+  support and Firefox cannot play it. It does not play in the test browser with the current live script either. To be
+  re-encoded to H.264 (with side-by-side approval) in the /video-reception step.
 
 ---
 
