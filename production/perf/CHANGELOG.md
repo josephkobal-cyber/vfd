@@ -376,3 +376,27 @@ JetBrains Mono still renders (self-hosted @font-face 400/500 in the site CSS); n
 4. Hero style embed (HtmlEmbed 14635ff3-4785-7979-a6cd-212e8585f6bd): removed only the first line
    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" />
    (render-blocking ≈750 ms in PSI; font already self-hosted since batch 6). Rest of the embed unchanged. Rollback: visitor-management-embed-original.html.
+
+## /visitor-management published by Joe — 23:51:29 CET (22:51:29 UTC) exact (Webflow lastPublished)
+
+## /visitor-management live verification — ≈23:58 CET (≈22:58 UTC)
+- Live HTML vs backups: hero embed identical to visitor-management-embed-original.html minus the Google Fonts line; JSON-LD identical to visitor-management-head-original.html; poster preload + CLS style present; video has poster and the optimized/ source; no fonts.googleapis.com request; all Bunny media from optimized/ (only the og:image PNG remains, not loaded by browsers).
+- Live test (media delayed 1.5 s): CLS 0 at 412 / 820 / 1440 px; phone LCP = poster; hero video plays; 0 broken images. Phone first screen ≈3.2 MB (was 5.3 MB).
+
+---
+# Batch 10 — /ai-receptionist product video loads only when scrolled near (2026-12-01)
+
+## Finding — ≈00:00–00:10 CET (≈23:00–23:10 UTC)
+- Joe's PSI reports 6zn6hon22a3klfe2u7cqrj (23:41) and 6ijxe4jjk89e8ed6b5rauy list optimized/virtual-front-desk-ai-receptionist.mp4 at 9,632 KiB of an 11,049 / 11,311 KiB total.
+- The video.js library (video.min.js) does not appear in those reports, so the player never started: the bytes come from the plain <video preload="metadata"> request overshooting on Google's fast connection.
+- Real phone (Playwright, 412×823, no scroll): 0.2–0.4 MB of the video. Local Lighthouse 12 and 13.6: 50 KB. Not reproducible outside PSI, but consistent in both PSI runs.
+
+## Local test — ≈00:15 CET (≈23:15 UTC)
+Live page vs copy with preload="none" + reserved 16:9 box: video bytes before scrolling 0.21 MB → 0 (phone) / 0 → 0 (desktop); after scrolling near, video plays in both; video box 375×211 (phone) and 1344×756 (desktop) in both; CLS 0 in both. Without the 16:9 style, preload="none" gave CLS 0.036 (phone) / 0.17 (desktop), so the style is required.
+
+## Webflow changes — 00:08 CET (23:08 UTC) exact; NOT published (Joe publishes)
+1. /ai-receptionist, component instance "Global / VideoPlayerV3" (544f383f-e789-3c05-0b0c-c5dfec04ef8a), prop Preload: "metadata" → "none". This instance only; the component default and other pages unchanged. Rollback: set Preload back to "metadata".
+2. /ai-receptionist page head: added after the existing hero preload
+   <!-- Product video loads only when scrolled near (preload none): keep its 16:9 space reserved before it loads -->
+   <style>video.video-js{height:auto;aspect-ratio:16/9}</style>
+   Rollback: delete those two lines (original head = the single hero-image preload line).
