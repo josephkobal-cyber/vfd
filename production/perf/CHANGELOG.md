@@ -238,3 +238,26 @@ Note: /visitor-management also loads JetBrains Mono from Google; it now can use 
 - Phone hero image served as the 89 KB WebP (`6b0f3ad6…webp`), lazy + fetchpriority high; it is the phone LCP element.
 - Phone (Pixel 7): first screen **1.64 MB** (2.49 MB before batch 7, 25.5 MB originally), CLS 0, JetBrains Mono not downloaded (pills hidden).
 - Desktop 1440 px: pills render in self-hosted JetBrains Mono (500), CLS 0.002, LCP = hero pattern.
+
+## /video-reception after batch 7 — PageSpeed mobile, 22:28 CET (21:28 UTC) exact, Joe (single run, right after publish)
+Report: https://pagespeed.web.dev/analysis/https-www-virtualfrontdesk-com-video-reception/ofoktuh2er6z3sjf0tpccx?form_factor=mobile
+63 · FCP 2.6 s · LCP 12.1 s · TBT 180 ms · CLS 0 · SI 6.3 s. Render-blocking now only Webflow CSS, Clarity, CookieYes, reCAPTCHA (JetBrains gone).
+LCP breakdown: load delay 140 ms, load 240 ms (WebP), **render delay 1,940 ms** → lazy loading on the LCP image.
+
+| Time CET (UTC) | # | Change | Where | Before → After | Status |
+|---|---|---|---|---|---|
+| ≈22:31 (≈21:31) | 7.6 | Phone hero image loads eagerly (now only 89 KB, so desktops downloading it unused costs little) | /video-reception Image `mobile-image` → Loading | lazy → eager (fetchpriority high kept) | not published |
+
+---
+
+# /solutions/healthcare (page 67bb54078fcfad38a50c0df2)
+
+## Analysis — ≈22:35 CET (≈21:35 UTC) · nothing changed
+Phone (Pixel 7) first screen: **12.0 MB in 56 requests**. Phone LCP = hero card `virtual-front-desk-healthcare-solution.jpg` (2.17 MB, 1724 px, shown 354–541 px, eager).
+Tablet/desktop LCP = `solutions-bg-virtual-front-desk.svg` (eager). No Google fonts, no videos.
+Almost all 26 Bunny images load eagerly (no loading attribute). CLS: 0.037 phone, 0.038 tablet, 0.092 desktop — hero `card_img_wrap` (image without reserved size).
+
+## Prepared for review — 22:34 CET (21:34 UTC) · not uploaded
+Review page: https://claude.ai/artifact/FtqXUmauQokD61dGNsJvAo
+26 images → WebP, 11.02 MB → 1.60 MB, SSIM 0.968–0.997. 15 keep their pixel size; 11 that were >2.5× their largest display are reduced
+to ~2.1× (healthcare-solution 1724→1200, six healthcare-* cards 1247→900, five industry cards →1000).
