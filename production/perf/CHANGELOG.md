@@ -349,3 +349,30 @@ Page 6aecf3b97b601a8155f14bc5, DOM img elements, only the src attribute changed 
 Full element map with rollback values: vm-element-map.txt. Rollback = set each src back to the "original src" column.
 Bytes for these 12 images: 2,624,627 B → 333,912 B (−87%).
 Hero video, CLS fix and JetBrains link: not changed yet.
+
+## Hero video option chosen by Joe — ≈23:46 CET (≈22:46 UTC)
+"lets go with smaller" → CRF 28, 1,573,047 B (was 3,116,642 B, −50%).
+
+## Bunny upload (video) — 23:46 CET (22:46:37 UTC) exact
+optimized/vfd-sign-in-flow-safari.mp4 1,573,047 B (404 checked first; re-downloaded from CDN byte-identical; video/mp4, accept-ranges bytes). Copy kept in repo: production/hero-video/vfd-sign-in-flow-safari-crf28.mp4. Original vfd-sign-in-flow-safari.mp4 on Bunny untouched.
+
+## Local test before applying — ≈23:50 CET (≈22:50 UTC)
+Live page vs. a copy with all 4 changes below, media delayed 1.5 s to expose shifts (Playwright, Chromium):
+| Width | CLS before → after | LCP element / time before → after | Video box |
+|---|---|---|---|
+| 412 px phone | 0.217 → **0** | video 2,580 ms → poster 1,792 ms | 352×483 both |
+| 820 px tablet | 0.012 → **0** | background SVG 816 → 728 ms | 289×396 both |
+| 1440 px desktop | 0 → 0 | background SVG 852 → 856 ms | 460×631 both |
+JetBrains Mono still renders (self-hosted @font-face 400/500 in the site CSS); no request to fonts.googleapis.com after the change.
+
+## Webflow changes on /visitor-management — 23:51 CET (22:51 UTC) exact; NOT published (Joe publishes)
+1. Hero video <source> (5176a877-0f08-cf6d-cfce-7bc1f929386f) src → https://cdn.virtualfrontdesk.com/optimized/vfd-sign-in-flow-safari.mp4
+   Rollback: https://cdn.virtualfrontdesk.com/vfd-sign-in-flow-safari.mp4
+2. Hero <video> (6bf9e6a6-9055-26b7-9dab-c83f4fd0bd3d) new attribute poster="https://cdn.virtualfrontdesk.com/optimized/vfd-sign-in-flow-poster.webp". Rollback: remove the poster attribute. Original markup: visitor-management-video-original.html
+3. Page head code: two lines added ABOVE the unchanged JSON-LD:
+   <link rel="preload" as="image" media="(max-width: 767px)" href="…/optimized/vfd-sign-in-flow-poster.webp" fetchpriority="high">
+   <style>[data-vm="hero-visual"] video.g_native_video{aspect-ratio:1012/1388 !important;height:auto}</style>
+   Why: the embed rule ":is(…) :is(.hero_img_video, .g_native_video){aspect-ratio:auto}" also hits the video and wins over the video's own 1012/1388 rule, so the box was 352×150 until the file loaded. Rollback: delete the two lines (original head: visitor-management-head-original.html).
+4. Hero style embed (HtmlEmbed 14635ff3-4785-7979-a6cd-212e8585f6bd): removed only the first line
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" />
+   (render-blocking ≈750 ms in PSI; font already self-hosted since batch 6). Rest of the embed unchanged. Rollback: visitor-management-embed-original.html.
