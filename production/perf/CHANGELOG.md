@@ -34,10 +34,11 @@ Backups of every replaced code block are in this folder.
 | 20:26 (19:26) exact | Joe | PageSpeed: **77**, LCP 5.2 s | — |
 | ≈20:30 (≈19:30) | Claude | Batch 4 started: video player CSS non-blocking (4.1), CTA 2 image lazy (4.2), footer badges lazy (4.3) | live |
 | ≈20:32 (≈19:32) | Claude | Site head code: preconnect Bunny (4.4), preload Manrope 500/700 (4.5), Crisp delayed (4.6); page head: preload hero image (4.7). Last Webflow edit recorded 20:35:01 (19:35:01) | live |
-
 | 20:36:55 (19:36:55) exact | Joe | **Publish #5** (batch 4), Webflow record | — |
 | 20:37:16 (19:37:16) exact | Claude | Verified live: all 7 batch-4 changes present; font preload URLs match the stylesheet | — |
+
 ---
+
 ## Batch 4 — changed ≈20:30–20:35 CET (≈19:30–19:35 UTC) · published 20:36:55 CET · Status: LIVE (verified 20:37 CET)
 
 | # | Change | Where in Webflow | Scope | Before → After | Rollback |
