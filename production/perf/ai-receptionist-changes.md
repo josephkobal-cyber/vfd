@@ -1,0 +1,25 @@
+# /ai-receptionist — mobile performance changes (Webflow page 6ab617b5e41add8af5e95f08)
+
+New files live in Bunny storage zone `website-images-and-video`, folder `optimized/`
+(served as https://cdn.virtualfrontdesk.com/optimized/...). Originals are untouched.
+
+| Webflow element | Original src (rollback) | New src | Loading |
+|---|---|---|---|
+| b43de131-f150-ae51-fe55-b695de089d7a | virtual-front-desk-ai-agent-listen-understand-respond.png | optimized/virtual-front-desk-ai-agent-listen-understand-respond.webp | added lazy |
+| 544f383f-e789-3c05-0b0c-c5dfec04efd7 | virtual-front-desk-ai-activates-on-approach.png | optimized/…activates-on-approach.webp | lazy (unchanged) |
+| 544f383f-e789-3c05-0b0c-c5dfec04efe2 | virtual-front-desk-ai-real-time-voice-listening.png | optimized/…real-time-voice-listening.webp | lazy (unchanged) |
+| 544f383f-e789-3c05-0b0c-c5dfec04efed | virtual-front-desk-ai-understands-natural-questions.png | optimized/…understands-natural-questions.webp | lazy (unchanged) |
+| 9f8802b9-1f35-6f6b-8250-b7a917e01081 | virtual-front-desk-ai-receptionist-from-conversation-to-action.png | optimized/…from-conversation-to-action.webp | added lazy |
+| 82ad6487-65ac-e35d-493c-085c50be972b | virtual-front-desk-ai-guided-check-in.png | optimized/…guided-check-in.webp | lazy (unchanged) |
+| 82ad6487-65ac-e35d-493c-085c50be9736 | virtual-front-desk-ai-documents-and-signatures.png | optimized/…documents-and-signatures.webp | lazy (unchanged) |
+| 82ad6487-65ac-e35d-493c-085c50be9741 | virtual-front-desk-ai-host-notifications-and-routing.png | optimized/…host-notifications-and-routing.webp | lazy (unchanged) |
+| 00347d1c-e422-98aa-a13b-1015236dcc38 | virtual-front-desk-ai-receptionist-your-front-desk-knowledge-2.png | optimized/…your-front-desk-knowledge-2.webp | added lazy |
+| 715e7c58-33f3-03ed-8227-08e03a59356a | virtual-front-desk-ai-custom-knowledge-base.png | optimized/…custom-knowledge-base.webp | lazy (unchanged) |
+| 715e7c58-33f3-03ed-8227-08e03a593575 | virtual-front-desk-ai-directions-and-employee-guidance.png | optimized/…directions-and-employee-guidance.webp | lazy (unchanged) |
+| 715e7c58-33f3-03ed-8227-08e03a593580 | virtual-front-desk-ai-video-call.png | optimized/…video-call.webp | lazy (unchanged) |
+| d55376fc-3d5d-bb0d-5959-357339799f43 | ai.png | optimized/ai.webp | added lazy |
+| ef738bb5-8a3e-77fe-4fc3-b34a1d8bfdd3 | human.png | optimized/human.webp | added lazy |
+| CTA 2 instance 544f383f-e789-3c05-0b0c-c5dfec04f062, prop img_url | cta-bg-virtual-front-desk.jpg (component default, no override) | optimized/cta-bg-virtual-front-desk.webp (override on this page only) | — |
+| Hero image db2a4149-8b59-a02b-91d7-64ccefcb35aa (ai-bubble.svg, Webflow asset) | loading lazy | — | eager + fetchpriority high |
+
+All original src values are https://cdn.virtualfrontdesk.com/<file>.
