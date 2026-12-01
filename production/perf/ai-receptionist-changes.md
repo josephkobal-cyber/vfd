@@ -42,3 +42,21 @@ Report: https://pagespeed.web.dev/analysis/https-virtualfrontdesk-com-ai-recepti
 
 ## Self-hosted Manrope (uploaded to Webflow custom fonts, not live until Google font removed + publish)
 Weights 300/400/500/600/700, latin + latin-ext subset, woff2, font-display: swap (files in production/perf/fonts/).
+
+## PageSpeed runs after image publish (mobile)
+| Run | Score | FCP | LCP | TBT | SI |
+|---|---|---|---|---|---|
+| 7:44 PM | 60 | 3.3 s | 6.3 s | 370 ms | 4.2 s |
+| ~7:48 PM | 56 | 4.2 s | 13.4 s | 230 ms | 6.8 s |
+| 7:50 PM | 69 | 2.0 s | 9.1 s | 200 ms | 3.7 s |
+| later (after font publish?) | 70 | 3.1 s | 6.3 s | 130 ms | 3.1 s |
+
+Finding: LCP element ai-bubble.svg is 247 KB uncompressed (42 KB gzipped) with 13 Gaussian-blur filters and ~190 gradients,
+expensive to paint on a slow phone CPU. Candidate fix: a WebP of the bubble at 2x display size (needs side-by-side review).
+
+## Self-hosted fonts live
+Google Fonts removed in Site settings and site published; Manrope @font-face now in webflow.shared CSS, no webfont.js.
+
+## AI Receptionist video — compression candidates (not uploaded)
+Original 38.2 MB (1920x1080, 3.8 Mbps, 76.7 s). CRF 23: 14.1 MB. CRF 26: 9.9 MB. Same resolution, H.264 High, faststart, AAC 96 kbps.
+Review page: https://claude.ai/artifact/BRNCYofttUc6aAmN7B6A6s
