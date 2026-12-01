@@ -23,3 +23,13 @@ New files live in Bunny storage zone `website-images-and-video`, folder `optimiz
 | Hero image db2a4149-8b59-a02b-91d7-64ccefcb35aa (ai-bubble.svg, Webflow asset) | loading lazy | — | eager + fetchpriority high |
 
 All original src values are https://cdn.virtualfrontdesk.com/<file>.
+
+## Baseline — PageSpeed Insights, mobile, Dec 1 2026 7:28 PM (before changes)
+Report: https://pagespeed.web.dev/analysis/https-virtualfrontdesk-com-ai-receptionist/wv1k8mfxsay8td2iqfkbbs?form_factor=mobile
+
+- Performance 71 · Accessibility 97 · Best Practices 96 · SEO 100
+- FCP 2.0 s · LCP 6.1 s · TBT 230 ms · CLS 0 · Speed Index 3.7 s
+- Total page weight 15,103 KiB; "Improve image delivery" est. savings 6,932 KiB
+- LCP element: hero img ai-bubble.svg with loading="lazy", no fetchpriority
+- Other flags (not yet addressed): render-blocking requests ~1,180 ms (Brightcove player JS/CSS,
+  CookieYes, reCAPTCHA, Google Fonts); unused JS ~504 KiB (reCAPTCHA 352 KiB, Brightcove 196 KiB, GTM 165 KiB)
