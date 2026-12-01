@@ -309,3 +309,28 @@ LCP breakdown in the trace: load delay 260 ms, load 800 ms, render delay 350 ms 
 | Same page with reCAPTCHA, Google Analytics (gtag), Tag Manager, Clarity, Crisp, Ahrefs, FirstPromoter blocked | **88 / 81** | 2.1 / 2.4 s | 3.6 / 4.5 s | **50 / 70 ms** | 912 KB |
 Largest downloads competing with the hero photo in the first 1.5 s: reCAPTCHA 353 KB, Google Analytics gtag (Webflow integration, duplicate) 212 KB, hero photo 171 KB, Tag Manager 170 KB.
 Conclusion: the remaining ~20 points are third-party scripts outside the agreed scope (client decisions), not images.
+
+---
+# Batch 9 — /visitor-management (started 2026-12-01)
+
+## Baseline — PageSpeed mobile, 23:31 CET (22:31 UTC) exact, Joe
+Report: https://pagespeed.web.dev/analysis/https-www-virtualfrontdesk-com-visitor-management/woni0cju7q7po23hluk1l3?form_factor=mobile
+Performance 92 · FCP 2.2 s · LCP 2.2 s · TBT 240 ms · CLS 0 · Speed Index 2.2 s.
+Render-blocking flagged: Webflow CSS, Clarity, CookieYes, JetBrains Mono from Google Fonts (≈750 ms), reCAPTCHA.
+
+## Analysis — ≈23:00–23:35 CET (≈22:00–22:35 UTC), nothing changed
+- Phone first screen downloads 5.3 MB. The LCP element on phones is the hero VIDEO vfd-sign-in-flow-safari.mp4 (3.12 MB, 1012×1388, 27.6 s, H.264 CRF 20). On tablet/desktop it is the background-pattern SVG.
+- CLS bug found (not visible in PSI's run, reproduced locally on a slow connection): the November embed rule `:is(#vm-hero, #vm-page .hero_wrap) :is([data-vm='hero-visual'], .industry_hero_image_wrap_wrap) :is(.hero_img_video, .g_native_video){…aspect-ratio:auto}` also matches the hero video and beats the video's own aspect-ratio rule, so the video box is 352×150 until the file loads, then jumps (CLS 0.225 on phones). Tested fix: `[data-vm="hero-visual"] video.g_native_video{aspect-ratio:1012/1388 !important;height:auto}`. Result: CLS 0 at 360/412/767/820/991/1280/1440/1920 px, final layout identical.
+- The page embed still loads JetBrains Mono from Google Fonts (render-blocking); the font is already self-hosted site-wide since batch 6.
+- 12 Bunny images on the page: 9 already have approved WebP versions in Bunny optimized/ (6 device photos, ms-teams-connected-reception, live-video-calls, remote-coverage). 3 are new.
+
+## Review prepared — 23:40 CET (22:40 UTC) exact; nothing uploaded or changed
+Review page: https://claude.ai/artifact/LHmTisTTwNwizW2ZhoBR53
+| File | Original | Candidate | Similarity | Notes |
+|---|---|---|---|---|
+| sign-in flow-step-10.png | 443,631 B, 2564×1342 | sign-in-flow-step-10.webp 35,570 B | 0.997 | q90; shown up to 1344 px, same pixel size |
+| virtual-front-desk-api-card-1.png | 50,070 B | 24,060 B | 1.000 | lossless (q90 scored 0.985; text card) |
+| virtual-front-desk-api-card-2.png | 71,847 B | 34,408 B | 1.000 | lossless (q90 scored 0.982) |
+| Hero video vfd-sign-in-flow-safari.mp4 | 3,116,642 B, CRF 20 | CRF 24: 2,205,794 B / CRF 28: 1,573,047 B | 0.990–0.998 / 0.984–0.997 | from transparent master over #090909, 1012×1388, no audio, +faststart |
+| Hero poster (new) | first frame | vfd-sign-in-flow-poster.webp 86,026 B | 0.973 | q90, lets phones paint the LCP before the video starts |
+Rollback: none needed yet (no change made).
