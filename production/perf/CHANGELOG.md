@@ -414,3 +414,10 @@ Live page vs copy with preload="none" + reserved 16:9 box: video bytes before sc
 - /visitor-management (after batch 9, published 23:51:29): 00:21 → 69 (FCP 2.1 s, LCP 11.6 s, TBT 230 ms, CLS 0, SI 2.5 s); 00:23 → 75 (FCP 2.0 s, LCP 6.4 s, TBT 80 ms, CLS 0, SI 3.2 s).
   Compare: before any change, Jeff's run 69 / LCP 4.7 s, our baseline 92 / LCP 2.2 s. LCP is worse in both post-change runs → treated as a regression from batch 9 until proven otherwise.
 - Local Lighthouse 13.6 (≈00:30 CET): LCP element = hero video (poster) in all variants; real observed LCP 0.46–1.7 s. Local simulated LCP ≈5 s for every variant (as live / no poster / poster + video started after load), so the local environment does not reproduce PSI's 6.4–11.6 s. PSI report links needed to read PSI's own LCP breakdown before changing anything.
+
+## /visitor-management: poster removed (test) — 2 Dec 00:33 CET (23:33 UTC) exact; NOT published (Joe publishes)
+Joe: "lets remove the poster image and see".
+1. Hero <video> (6bf9e6a6-9055-26b7-9dab-c83f4fd0bd3d): poster attribute removed (verified: attributes now autoplay, playsinline, muted, style, loop, alt).
+2. Page head: removed the line <link rel="preload" as="image" media="(max-width: 767px)" href="…/optimized/vfd-sign-in-flow-poster.webp" fetchpriority="high">. Kept the CLS style line and the JSON-LD unchanged.
+Still in place: optimized video (1.6 MB), CLS fix, Google Fonts link removed, 12 WebP images.
+Poster file stays on Bunny (optimized/vfd-sign-in-flow-poster.webp) in case it is re-added. Rollback (= state published 23:51:29): re-add poster attribute and the preload line.
