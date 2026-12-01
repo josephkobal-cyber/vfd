@@ -261,3 +261,24 @@ Almost all 26 Bunny images load eagerly (no loading attribute). CLS: 0.037 phone
 Review page: https://claude.ai/artifact/FtqXUmauQokD61dGNsJvAo
 26 images → WebP, 11.02 MB → 1.60 MB, SSIM 0.968–0.997. 15 keep their pixel size; 11 that were >2.5× their largest display are reduced
 to ~2.1× (healthcare-solution 1724→1200, six healthcare-* cards 1247→900, five industry cards →1000).
+
+## Baseline — PageSpeed mobile, 22:31 CET (21:31 UTC) exact, Joe
+Report: https://pagespeed.web.dev/analysis/https-www-virtualfrontdesk-com-solutions-healthcare/o4ljo9z50q2c4g7f4t3xu2?form_factor=mobile
+**70** · FCP 1.9 s · **LCP 19.5 s** · TBT 210 ms · CLS 0.038 · SI 2.5 s · "Improve image delivery" est. 5,089 KiB. LCP element = hero photo (jpg, no fetchpriority).
+
+## Batch 8 — /solutions/healthcare (+ shared components) · changed 23:13–23:19 CET (22:13–22:19 UTC) · Status: NOT YET PUBLISHED
+Images approved by Joe ≈23:10 CET.
+
+| Time CET (UTC) | # | Change | Where | Scope | Before (rollback) → After |
+|---|---|---|---|---|---|
+| 23:13:10 (22:13:10) exact | 8.1 | 26 approved WebP images uploaded, each verified byte-identical, no overwrite | Bunny `optimized/` | — | — |
+| ≈23:16 (≈22:16) | 8.2 | Hero photo → WebP (1200 px), eager, fetchpriority high | page img 4d21ec6a…a719 | /solutions/healthcare | `virtual-front-desk-healthcare-solution.jpg` (no loading attr) → `optimized/…healthcare-solution.webp` |
+| ≈23:16 (≈22:16) | 8.3 | 6 "Healthcare Solution" card images → WebP (900 px) + lazy | page imgs (staff-issues, forms, payments, id-screenshots, printing-documents-min, virtual-assistance) | /solutions/healthcare | `healthcare-*.jpg` eager → `optimized/healthcare-*.webp` lazy |
+| ≈23:16 (≈22:16) | 8.4 | 10 images in **Features Section** → WebP + lazy | component 2192f926… (all-features + 9 feature cards) | **every page using Features Section** | `<name>.jpg/.png` → `optimized/<name>.webp` (`mobile%20application.jpg` → `mobile-application.webp`) |
+| ≈23:16 (≈22:16) | 8.5 | 8 industry cards in **Section / Solutions by industry** → WebP (1000 px where oversized) + lazy; hidden healthcare card: lazy only | component 3abcb23e… | **every page using that section** | `<name>.jpg` → `optimized/<name>.webp`; `healthcare-virtual-front-desk.jpg` unchanged (not in review) |
+| ≈23:16 (≈22:16) | 8.6 | CTA background → WebP (page override) | CTA 2 instance → img_url | /solutions/healthcare | `healthcare-call-to-action-virtual-front-desk.jpg` → `optimized/…call-to-action….webp` |
+| 23:19 (22:19) | 8.7 | Reserve hero photo space (layout jump fix) | page head code (og:url meta kept) | /solutions/healthcare | `<meta og:url>` only → + `<style>.industry_hero_image_wrap_wrap .card_image{width:100%;aspect-ratio:1724/1936;height:auto}</style>` |
+
+8.7 tested before applying (live page, CSS injected, photo delayed 2 s): CLS 0.035–0.143 → 0–0.007 at 360/412/767/820/991/1280/1440/1920 px; final layout identical at all widths.
+Also pending publish: 7.6 (/video-reception phone hero eager).
+Practices applied: WebP + review ✅ · lazy below the fold ✅ · LCP image eager + high priority ✅ · no layout jump ✅ · site-wide fonts/preloads/Crisp/CTA/footer/player ✅ (already live) · no Google fonts or video on this page.
