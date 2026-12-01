@@ -52,9 +52,18 @@ Tested before applying (live pages with the new script swapped in, Pixel 7 + des
 /ai-receptionist, / (2 players) and /video-reception: library not requested on load; each video starts when scrolled to; no new errors.
 
 ### Findings logged for later (nothing changed)
-- **Google Analytics may be loaded twice:** Webflow's Google Analytics integration serves gtag.js for G-L5SHC589JH
-  (211 KB, first-party path `/nvhc9u4gx…`) and Google Tag Manager GTM-57W9VM3 is also on every page. If GTM also fires
-  GA4 for the same ID, visits are counted twice and 211 KB could be removed. Needs Jeff to check GTM.
+- **Google Analytics is installed twice — CONFIRMED 21:06 CET (20:06 UTC):**
+  1. Webflow's Google Analytics integration (Site settings → Apps & Integrations) serves Google's tag (gtag.js) for
+     **G-L5SHC589JH** (+ linked Google Ads AW-812663321) from the site's own domain, path `/nvhc9u4gx…`, **211 KB** transferred.
+  2. Google Tag Manager **GTM-57W9VM3** (≈170 KB transferred, 515 KB unpacked) contains its own Google tag for the same
+     **G-L5SHC589JH**, plus 8 GA4 event tags, 3 Google Ads conversion tags and 3 Bing UET tags.
+  - Effect on speed: not render-blocking, but its 211 KB downloads at the same time as the LCP image (hero bubble) and its code
+    runs on the main thread, adding to the LCP render delay.
+  - Effect on data: the same GA4 property configured twice usually sends two page_view events per page load (inflated visits,
+    distorted bounce/conversion data). Not verified in GA4 itself (no access).
+  - How to confirm: GA4 Realtime/DebugView or Google Tag Assistant → load a page once → count page_view events.
+  - Recommended fix (Jeff's decision, tracking): keep GTM, turn off the Google Analytics integration in Webflow Apps & Integrations.
+    Nothing changed by Claude.
 - **/video-reception video is HEVC (H.265) 10-bit** (`virtual-front-desk-video-reception.mp4`): Chrome without hardware
   support and Firefox cannot play it. It does not play in the test browser with the current live script either. To be
   re-encoded to H.264 (with side-by-side approval) in the /video-reception step.
