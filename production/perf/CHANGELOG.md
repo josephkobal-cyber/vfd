@@ -400,3 +400,11 @@ Live page vs copy with preload="none" + reserved 16:9 box: video bytes before sc
    <!-- Product video loads only when scrolled near (preload none): keep its 16:9 space reserved before it loads -->
    <style>video.video-js{height:auto;aspect-ratio:16/9}</style>
    Rollback: delete those two lines (original head = the single hero-image preload line).
+
+## /ai-receptionist published by Joe — 2026-12-02 00:09:55 CET (2026-12-01 23:09:55 UTC) exact (Webflow lastPublished)
+
+## /ai-receptionist live verification — ≈00:14 CET 2 Dec (≈23:14 UTC 1 Dec)
+- Live markup: <video … preload="none" …> and the 16:9 style present.
+- Playwright: video bytes before scrolling 0 MB (phone 412 px and desktop 1440 px); plays after scrolling near; box 375×211 / 1344×756; CLS 0.
+- Lighthouse 13.6.0 mobile (same major version as PSI): total 1,213 KiB, no .mp4 request at all, CLS 0 (score 63 in this environment; PSI score to be taken by Joe).
+- Note: the earlier theory that PSI's full-page screenshot started the player was NOT confirmed; the PSI reports show video.js never loaded, so the cause was the preload="metadata" request.

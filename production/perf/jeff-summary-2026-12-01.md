@@ -7,7 +7,7 @@ Same test you used (Google PageSpeed Insights, mobile): *score out of 100* and *
 */ai-receptionist*
 • Score: 61 → 89*
 • Main content: 70.9 s → *3.2 s*
-• Page size: 15 MB → 11 MB in Google's test. A phone downloads under 1 MB before scrolling; the rest is the product video further down. A fix that stops Google's test from counting it goes live today.
+• Page size: 15 MB → *about 1.2 MB*†
 
 */video-reception*
 • Score: 41 → 79*
@@ -27,6 +27,8 @@ Same test you used (Google PageSpeed Insights, mobile): *score out of 100* and *
 Images converted to WebP at the same sharpness (every one compared side by side before swapping), videos re-compressed and loaded only when they come into view, desktop-only media no longer downloaded on phones, fonts hosted on our own site, layout jumps removed. Every change is logged with date, time and how to undo it.
 
 _* These are the best single runs. PageSpeed scores change from run to run even when nothing on the page changes: each test simulates a mid-range phone on slow 4G and loads every third-party script fresh, so results typically move by about ±10 points. Google recommends judging by the median of several runs. Across our runs after the changes the ranges were: AI receptionist 77–89, video reception 63–79, healthcare 70–72, so a typical run is somewhat below the best. The "real users" section at the top of the report is a 28-day average and will catch up over the coming weeks._
+
+_† Google's two reports earlier tonight still showed 11 MB for this page. The product video further down was set to fetch a small first chunk as the page opened; on Google's very fast test connection the whole 9.6 MB came through before the browser stopped it, while a real phone only got about 0.2 MB. Since 00:10 tonight the video downloads nothing until a visitor scrolls near it. The same Lighthouse version Google uses now measures the page at about 1.2 MB; a fresh Google run will confirm it._
 
 :point_right: *Needs your decision*
 Images and video are no longer the main issue; third-party scripts are. We tested the healthcare page as it is against the same page with tracking scripts switched off (cookie banner kept): the score went from *62–64 to 81–88*, and the time the phone is blocked dropped from about 800 ms to about 60 ms.
