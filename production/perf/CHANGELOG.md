@@ -161,7 +161,7 @@ Report: https://pagespeed.web.dev/analysis/https-www-virtualfrontdesk-com-video-
 **48** · FCP 2.2 s · LCP 10.0 s · TBT 410 ms · **CLS 0.241** · SI 4.5 s · page weight 26.3 MB.
 Note: site-wide batches 1–4 were already live; batch 5 (video library on demand) not yet published.
 
-## Batch 6 — /video-reception · changed 21:13–22:08 CET (20:13–21:08 UTC) · Status: NOT YET PUBLISHED
+## Batch 6 — /video-reception · changed 21:13–22:08 CET (20:13–21:08 UTC) · published ≈22:09 CET together with batch 5 · Status: LIVE (verified 22:09–22:12 CET)
 
 | Time CET (UTC) | # | Change | Where | Before (rollback) → After |
 |---|---|---|---|---|
@@ -193,3 +193,9 @@ Not possible: Webflow reserves the image `sizes` attribute, so phones still down
 | Video player: preload metadata, start on scroll, library on demand | ✅ via shared component (batch 3 live, batch 5 pending publish) |
 | Self-hosted fonts, font preloads, Bunny preconnect, delayed Crisp, lazy CTA/footer images, non-blocking player CSS | ✅ site-wide (batches 2 and 4, live) |
 | New on this page: layout shift fix | ✅ reserved space for the phone hero image |
+
+### Verified live — 22:09:39 CET (21:09:39 UTC) and following tests
+- Batch 5 player script byte-identical on /ai-receptionist and /video-reception; /video-reception head code present exactly; 0 old Bunny image links left.
+- Hero video source: `optimized/hero-video-2-720.mp4` with `media="(min-width: 992px)"`. Homepage hero videos unchanged (`media="all"`, still playing).
+- Phone (Pixel 7): first screen 2.49 MB (was 25.5 MB), hero video not loaded, CLS 0, LCP = phone hero image at 0.74 s (unthrottled); section video now plays (H.264).
+- Tablet 820 px: 2.41 MB, CLS 0, section video plays. Desktop 1440 px: 5.18 MB, hero video plays from the 720p file, CLS 0.002, LCP = hero pattern.
