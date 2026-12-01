@@ -220,7 +220,7 @@ Remaining, from the report:
   used only by the 3 hero pills, which are visible on desktop only. Also referenced on /visitor-management. Proposed: self-host like Manrope.
 - Render-blocking also: CookieYes (900 ms, keep), Webflow site CSS (needed), Clarity (730 ms, Webflow app), reCAPTCHA (750 ms, client decision).
 
-## Batch 7 — /video-reception · changed 22:23–22:26 CET (21:23–21:26 UTC) · Status: NOT YET PUBLISHED
+## Batch 7 — /video-reception · changed 22:23–22:26 CET (21:23–21:26 UTC) · published ≈22:27 CET · Status: LIVE (verified 22:27:55 CET)
 Approved by Joe 22:20 CET (phone hero image side-by-side + self-hosting JetBrains Mono).
 
 | Time CET (UTC) | # | Change | Where | Before (rollback) → After |
@@ -232,3 +232,9 @@ Approved by Joe 22:20 CET (phone hero image side-by-side + self-hosting JetBrain
 | 22:26 (21:26) | 7.5 | Render-blocking Google Fonts `<link>` for JetBrains Mono removed from the page style embed; all CSS unchanged | /video-reception Code Embed c42d8879… | backup `video-reception-embed-original.html` → `video-reception-embed-new.html` |
 
 Note: /visitor-management also loads JetBrains Mono from Google; it now can use the self-hosted font too (to do in that page's step).
+
+### Batch 7 verified live — 22:27:55 CET (21:27:55 UTC)
+- No request to fonts.googleapis.com; page style embed byte-identical to `video-reception-embed-new.html`; head code exact.
+- Phone hero image served as the 89 KB WebP (`6b0f3ad6…webp`), lazy + fetchpriority high; it is the phone LCP element.
+- Phone (Pixel 7): first screen **1.64 MB** (2.49 MB before batch 7, 25.5 MB originally), CLS 0, JetBrains Mono not downloaded (pills hidden).
+- Desktop 1440 px: pills render in self-hosted JetBrains Mono (500), CLS 0.002, LCP = hero pattern.
