@@ -155,3 +155,41 @@ Review page: https://claude.ai/artifact/LeQqUyeENFmpJBgZx3seoj
 - 21 images → WebP, 14.0 MB → 1.04 MB. Same pixel size, except neat-frame 2422×4880 → 800×1612 (2.1× its largest display size).
 - Hero-video-2: 720×1280 H.264, no sound track — CRF 23 2.7 MB (recommended) / CRF 26 1.8 MB.
 - Reception video: 1920×1080 H.264 — CRF 23 0.79 MB / CRF 26 0.55 MB (recommended).
+
+## Baseline — PageSpeed mobile, 21:54 CET (20:54 UTC) exact, Joe
+Report: https://pagespeed.web.dev/analysis/https-www-virtualfrontdesk-com-video-reception/yj8330hasgo9lv6klrjdvz?form_factor=mobile
+**48** · FCP 2.2 s · LCP 10.0 s · TBT 410 ms · **CLS 0.241** · SI 4.5 s · page weight 26.3 MB.
+Note: site-wide batches 1–4 were already live; batch 5 (video library on demand) not yet published.
+
+## Batch 6 — /video-reception · changed 21:13–22:08 CET (20:13–21:08 UTC) · Status: NOT YET PUBLISHED
+
+| Time CET (UTC) | # | Change | Where | Before (rollback) → After |
+|---|---|---|---|---|
+| 21:13:36 (20:13:36) exact | 6.1 | 21 approved WebP images uploaded, each verified byte-identical on the CDN, no existing file overwritten | Bunny `optimized/` | — |
+| 21:13:45 (20:13:45) exact | 6.2 | Approved videos uploaded: `hero-video-2-720.mp4` (CRF 23, 2.7 MB) and `virtual-front-desk-video-reception.mp4` (H.264 CRF 26, 0.55 MB) | Bunny `optimized/` | — |
+| ≈21:20 (≈20:20) | 6.3 | New prop **Media** (default `all`) on component **Global / Video / Native**, bound to the `<source media>` attribute. Default keeps every other page unchanged. | Component b140420f… | source attrs: src(prop Src), type → src(prop Src), type, media(prop Media). Rollback: remove the media attribute and the Media prop. |
+| ≈21:21 (≈20:21) | 6.4 | Hero video: compressed file, and only loaded on screens ≥992 px (it is hidden below that) | /video-reception → Global / Video / Native instance → Src, Media | `Hero-video-2.mp4` → `optimized/hero-video-2-720.mp4`; Media `all` → `(min-width: 992px)` |
+| ≈21:21 (≈20:21) | 6.5 | Section video: H.264 version that plays in every browser; preload lowered | VideoPlayerV3 instance (ID home_ai_vid) → Video URL, Preload | `virtual-front-desk-video-reception.mp4` (HEVC) → `optimized/virtual-front-desk-video-reception.mp4`; Preload auto → metadata |
+| ≈21:21 (≈20:21) | 6.6 | CTA background WebP (page-only override) | CTA 2 instance → img_url | component default `cta-bg-virtual-front-desk.jpg` → `optimized/cta-bg-virtual-front-desk.webp` |
+| ≈21:22 (≈20:22) | 6.7 | Desktop device frame: WebP (800 px) + lazy so phones skip it | hero `img` neat-frame | `neat-frame.png`, eager → `optimized/neat-frame.webp`, lazy |
+| ≈21:22 (≈20:22) | 6.8 | 20 section images → WebP (all were already lazy) | DOM images listed in `vr-element-map.txt` | `<name>.jpg/.png` → `optimized/<name>.webp` (ai.png → existing `optimized/ai.webp`) |
+| ≈21:25 (≈20:25) | 6.9 | Phone hero image (LCP below 992 px) gets high fetch priority | Image `mobile-image` → attributes | none → `fetchpriority="high"` (loading stays lazy so desktops do not download it) |
+| 22:08 (21:08) | 6.10 | Page head code: phone-only preload of the phone hero image; desktop-only preloads of the hero pattern (desktop LCP) and device frame; reserved space for the phone hero image | /video-reception → Page settings → Custom code → Head | (empty) → see `video-reception-head.html`. Rollback: empty it. |
+
+Tested before applying 6.10's layout fix (live page with the CSS injected, hero image delayed 2 s): CLS 0.217–0.484 → **0** at 360, 412, 767, 820, 991 px;
+final layout pixel-identical at all widths incl. 992 and 1440 px.
+
+Not possible: Webflow reserves the image `sizes` attribute, so phones still download the 941 KB 762w variant of the phone hero image where the
+161 KB 500w variant would be sharp enough (needs a style-width change in the Designer, or a WebP replacement of that Webflow asset — follow-up).
+
+### /ai-receptionist practices applied to /video-reception
+| Practice | /video-reception |
+|---|---|
+| Images → WebP at original pixel size, reviewed side by side | ✅ 21 images (frame resized to 2× display size, reviewed) |
+| Videos compressed, reviewed side by side | ✅ hero 17.7 → 2.7 MB; section video HEVC → H.264 0.55 MB |
+| Below-the-fold images lazy | ✅ all; device frame now lazy too |
+| Main image (LCP) fetched early with high priority | ✅ phone: preload (≤991 px) + fetchpriority; desktop: preload (≥992 px) |
+| Hidden media not downloaded on phones | ✅ hero video via `<source media>`; frame + pattern lazy |
+| Video player: preload metadata, start on scroll, library on demand | ✅ via shared component (batch 3 live, batch 5 pending publish) |
+| Self-hosted fonts, font preloads, Bunny preconnect, delayed Crisp, lazy CTA/footer images, non-blocking player CSS | ✅ site-wide (batches 2 and 4, live) |
+| New on this page: layout shift fix | ✅ reserved space for the phone hero image |

@@ -1,0 +1,28 @@
+DOM ('6ae052371d91b879288ec900', '4e904d6e-a2c5-253e-e8b7-9f53e2162300') img | ['neat-frame.png'] | loading= eager | 
+ComponentInstance ('6ae052371d91b879288ec900', '4e904d6e-a2c5-253e-e8b7-9f53e2162302')  | ['Hero-video-2.mp4'] | loading= None | Global / Video / Native [b140420f-1f3e-b388-8203-cfc43428e9d8] | Src(3af8067e-5083-d649-3d73-07ef8c7e6bca)=https://cdn.virtualfrontdesk.com/Hero-video-2.mp4(ovr=True)
+ComponentInstance (None, 'b140420f-1f3e-b388-8203-cfc43428e9d8')  | ['Hero-video-2.mp4'] | loading= None | None [None] | 
+ComponentInstance ('6ae052371d91b879288ec900', '168ee060-02a1-44a9-70f5-b55c8f66ce42')  | ['virtual-front-desk-video-reception.mp4'] | loading= None | Global / VideoPlayerV3 [470c187d-b71f-40bb-bc03-520d80439a6c] | Video URL(28e71d94-27f1-a115-d666-deadbcc3a064)=https://cdn.virtualfrontdesk.com/virtual-front-desk-video-reception.mp(ovr=True)
+ComponentInstance (None, '470c187d-b71f-40bb-bc03-520d80439a6c')  | ['virtual-front-desk-video-reception.mp4'] | loading= None | None [None] | 
+DOM ('6ae052371d91b879288ec900', 'b1b1b629-8c9e-ddb2-8e81-9e64c56dd0ed') img | ['virtual-front-desk-live-reception.jpg'] | loading= lazy | 
+DOM ('6ae052371d91b879288ec900', '67710a40-08f8-3792-dd56-554fab52c245') img | ['virtual-front-desk-live-video-calls.jpg'] | loading= lazy | 
+DOM ('6ae052371d91b879288ec900', 'abab8eda-2fb0-514e-9a50-de2837e1b573') img | ['virtual-front-desk-remote-coverage.jpg'] | loading= lazy | 
+DOM ('6ae052371d91b879288ec900', 'd20e64ba-957e-c85f-1b00-677f9d9f0491') img | ['virtual-front-desk-mobile-reception.jpg'] | loading= lazy | 
+DOM ('6ae052371d91b879288ec900', '70fabdbd-3b81-a2ff-5a22-a519ef73cd74') img | ['virtual-front-desk-call-routing-team-connectivity.jpg'] | loading= lazy | 
+DOM ('6ae052371d91b879288ec900', 'e8b4923c-32d7-c89d-43ea-b32d70d1858a') img | ['virtual-front-desk-ms-teams-connected-reception.jpg'] | loading= lazy | 
+DOM ('6ae052371d91b879288ec900', '37f328cf-c3c7-c626-9674-7daa962b3304') img | ['virtual-front-desk-smart-routing.jpg'] | loading= lazy | 
+DOM ('6ae052371d91b879288ec900', 'b42aa716-6e8e-e02d-73d0-9a108dc29f1f') img | ['virtual-front-desk-multi-channel.jpg'] | loading= lazy | 
+DOM ('6ae052371d91b879288ec900', 'd058248d-d32d-d909-a345-0eb8ff9f6ef2') img | ['virtual-front-desk-video-workflow.png'] | loading= lazy | 
+DOM ('6ae052371d91b879288ec900', '271523b5-c4d3-34e6-91c3-b2a6b69acd90') img | ['virtual-front-desk-express-check-in.jpg'] | loading= lazy | 
+DOM ('6ae052371d91b879288ec900', 'ef1a5d46-8384-cdcb-fe38-41e91331eece') img | ['virtual-front-desk-documents-and-signatures.jpg'] | loading= lazy | 
+DOM ('6ae052371d91b879288ec900', '3c22c3d4-92b5-cecc-5a1e-e351d8e3a321') img | ['virtual-front-desk-remote-payments.jpg'] | loading= lazy | 
+DOM ('6ae052371d91b879288ec900', '9839f768-011f-b76d-b3c1-f0eaa041d484') img | ['virtual-front-desk-device-neat-frame.png'] | loading= lazy | 
+DOM ('6ae052371d91b879288ec900', '728c5992-7ea9-dade-4fd4-087767cae59d') img | ['virtual-front-desk-device-ipad-android-tablets.png'] | loading= lazy | 
+DOM ('6ae052371d91b879288ec900', 'be504df3-123c-b616-8a68-fb10cda20133') img | ['virtual-front-desk-device-elo-touch.png'] | loading= lazy | 
+DOM ('6ae052371d91b879288ec900', '670acfd5-03ed-7dfc-1825-06b5d50f0159') img | ['virtual-front-desk-device-big-kiosk.png'] | loading= lazy | 
+DOM ('6ae052371d91b879288ec900', '56272e56-c3ba-1e00-1016-2b19d99fdb13') img | ['virtual-front-desk-device-outdoor-station.png'] | loading= lazy | 
+DOM ('6ae052371d91b879288ec900', 'fda1597c-605b-e591-4c5c-a6b356096614') img | ['virtual-front-desk-device-all-in-one.png'] | loading= lazy | 
+DOM ('6ae052371d91b879288ec900', '427703c2-7b73-e2ad-2319-1b541d2bd442') img | ['ms-teams-display.jpg'] | loading= lazy | 
+DOM ('6ae052371d91b879288ec900', '427703c2-7b73-e2ad-2319-1b541d2bd45b') img | ['virtual-front-desk-all-in-one-platform.jpg'] | loading= lazy | 
+DOM ('6ae052371d91b879288ec900', '2c7cdf45-fb44-3e9a-00f9-4f8afe8ce2c9') img | ['ai.png'] | loading= lazy | 
+ComponentInstance ('6ae052371d91b879288ec900', '16982439-658b-53bf-13bb-4ad4b44049eb')  | ['cta-bg-virtual-front-desk.jpg'] | loading= None | • Section / CTA 2 [e43a866c-b704-2f5b-5427-f7d754bdc5bb] | img_url(22133758-534f-323c-4ae8-8b115f0ce28e)=https://cdn.virtualfrontdesk.com/cta-bg-virtual-front-desk.jpg(ovr=False)
+ComponentInstance (None, 'e43a866c-b704-2f5b-5427-f7d754bdc5bb')  | ['cta-bg-virtual-front-desk.jpg'] | loading= None | None [None] | 
