@@ -1,0 +1,74 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Video Reception page only. Every selector is scoped to a #vr-* / #overview id on this page. */
+/* ---------- Hero ---------- */
+#vr-hero { position: relative; }
+#vr-hero > .u-container { position: relative; z-index: 1; }
+#vr-hero .hero_content_wrap { min-height: 33rem; align-items: flex-end; }
+#vr-hero .industry_hero_text_wrap_wrap { align-self: flex-end; }
+#vr-hero [data-vr="pills"] { gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+#vr-hero [data-vr="pill"] { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.875rem 0.5rem 0.625rem;
+  background-color: rgba(255,255,255,0.1); -webkit-backdrop-filter: blur(3.4px); backdrop-filter: blur(3.4px);
+  font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.6875rem; letter-spacing: 0.02em;
+  text-transform: uppercase; color: #ababab; line-height: 1; }
+#vr-hero [data-vr="pill"] svg { width: 1.25rem; height: 1.25rem; flex: none; display: block; }
+/* background pattern (.herro_live_bg_img): u-container content width, starts just under the navbar, behind the content, fades out above the pills */
+#vr-hero .herro_live_bg_img { position: absolute; z-index: -1; left: 0; top: calc(0.375rem - var(--section-space--main));
+  width: 100%; max-width: 100%; height: auto; flex: none; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 85%);
+          mask-image: linear-gradient(to bottom, #000 55%, transparent 85%); }
+/* Neat Frame + live video (.herro_img_wrap > .hero_img_live > img + .hero_img_video): frame ~44px under the navbar, 378px wide,
+   bottom cropped by the hero edge; the video sits behind the frame so the screen bezel masks its edges */
+#vr-hero .herro_img_wrap { top: calc(2.75rem - var(--section-space--main)); bottom: auto; justify-content: center; align-items: flex-start; }
+#vr-hero .hero_img_live { position: relative; width: 23.625rem; max-width: 100%; flex: none; }
+#vr-hero .hero_img_live > img { position: relative; z-index: 2; display: block; width: 100%; height: auto; pointer-events: none; }
+#vr-hero .hero_img_live .hero_img_video { z-index: 1; }
+/* Tablet and below: no negative margins, so image and copy never overlap.
+   Flex direction, order and gap of .hero_content_wrap are set in the Webflow Designer. */
+@media screen and (max-width: 991px) {
+  #vr-hero .hero_content_wrap { min-height: 0; align-items: stretch; }
+  #vr-hero .industry_hero_text_wrap_wrap { align-self: stretch; }
+  #vr-hero .herro_live_bg_img { height: 14rem; object-fit: cover; object-position: left top;
+    -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 75%);
+            mask-image: linear-gradient(to bottom, #000 30%, transparent 75%); }
+  #vr-hero .herro_img_wrap { position: relative; top: auto; right: auto; bottom: auto; width: 100%; margin: 0; }
+  #vr-hero .hero_img_live { left: 0; width: 100%; }
+}
+/* ---------- 4-up grids (step cards, workflow icon cards) ---------- */
+#overview .featires_frid, #vr-workflow [data-vr="icon-row"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#vr-workflow [data-vr="icon-row"] { margin-top: 1rem; }
+@media screen and (max-width: 991px) {
+  #overview .featires_frid, #vr-workflow [data-vr="icon-row"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 479px) {
+  #overview .featires_frid, #vr-workflow [data-vr="icon-row"] { grid-template-columns: minmax(0, 1fr); }
+}
+/* ---------- Image bands: scrim (ported from /ai-receptionist, re-scoped) ---------- */
+#vr-live > .img_section_heading, #vr-routing > .img_section_heading, #vr-workflow > .img_section_heading { position: relative; }
+#vr-live > .img_section_heading::after, #vr-routing > .img_section_heading::after, #vr-workflow > .img_section_heading::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background:
+    linear-gradient(to top,  rgba(9,9,9,0.92) 0%, rgba(9,9,9,0.70) 20%, rgba(9,9,9,0) 58%),
+    linear-gradient(to right, rgba(9,9,9,0.80) 0%, rgba(9,9,9,0.30) 38%, rgba(9,9,9,0) 62%); }
+#vr-live > .img_section_heading > .u-container, #vr-routing > .img_section_heading > .u-container,
+#vr-workflow > .img_section_heading > .u-container { position: relative; z-index: 2; }
+/* ---------- Hardware (dark cards) ---------- */
+#vr-devices .section_heading_centered { margin-bottom: 4rem; }
+#vr-devices .section_title { width: 100%; max-width: 48.75rem; }
+#vr-devices .section_title h2 { text-wrap: balance; }
+#vr-devices .card_w_img { background-color: var(--theme-dark--background-contrast, #171717); border: 1px solid rgba(255,255,255,0.08); }
+#vr-devices .card_img_link_text { color: var(--theme-dark--heading, #fff); }
+#vr-devices .card_text_home_industry { color: var(--theme-dark--text, #ababab); }
+#vr-devices [data-vr="center-btn"] { display: flex; justify-content: center; margin-top: 3rem; }
+/* ---------- Teams Displays comparison (list icons ported from home, re-scoped) ---------- */
+#vr-teams-displays .alternative_comparison .card_w_img li { list-style: none; padding-left: 2rem;
+  background: url('https://cdn.prod.website-files.com/67581630da28ae25cc79b080/69c3482307bb841fc6836af8_Vector.svg') no-repeat left center;
+  background-size: 1.25rem; }
+#vr-teams-displays .alternative_comparison .card_w_img:first-child li {
+  background: url('https://cdn.prod.website-files.com/67581630da28ae25cc79b080/69c34813c2f9c6b49aba9ac3_Vector.svg') no-repeat left center;
+  background-size: 1.25rem; }
+#vr-teams-displays .alternative_comparison .card_w_img:last-child { position: relative; }
+#vr-teams-displays [data-vr="best-badge"] { position: absolute; top: 0; right: 2rem; transform: translateY(-50%); z-index: 2; }
+/* ---------- AI band visual ---------- */
+#vr-ai [data-vr="ai-visual"] { width: 100%; max-width: 30rem; margin-left: auto; margin-right: auto; }
+</style>

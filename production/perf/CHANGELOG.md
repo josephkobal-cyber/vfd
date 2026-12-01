@@ -219,3 +219,16 @@ Remaining, from the report:
 - Render-blocking Google Font **JetBrains Mono** (~750 ms) loaded by the /video-reception page Code Embed (`<link … fonts.googleapis.com/css2?family=JetBrains+Mono…>`);
   used only by the 3 hero pills, which are visible on desktop only. Also referenced on /visitor-management. Proposed: self-host like Manrope.
 - Render-blocking also: CookieYes (900 ms, keep), Webflow site CSS (needed), Clarity (730 ms, Webflow app), reCAPTCHA (750 ms, client decision).
+
+## Batch 7 — /video-reception · changed 22:23–22:26 CET (21:23–21:26 UTC) · Status: NOT YET PUBLISHED
+Approved by Joe 22:20 CET (phone hero image side-by-side + self-hosting JetBrains Mono).
+
+| Time CET (UTC) | # | Change | Where | Before (rollback) → After |
+|---|---|---|---|---|
+| 22:23:34 (21:23:34) exact | 7.1 | WebP of the phone hero image uploaded as a **new** Webflow asset (89 KB, 762×1168, byte-identical) | Webflow Assets: `6b0f3ad6bd031b78e47efc86_video-reception-mobile-image.webp` | original PNG asset `6aeba83823b9df2f15dc6b85` kept |
+| ≈22:24 (≈21:24) | 7.2 | Phone hero image uses the WebP | Image `mobile-image` (35123bef…) → asset | asset 6aeba838… (PNG 941 KB, srcset 500w/762w) → 6b0f3ad6… (WebP 89 KB, single file) |
+| ≈22:24 (≈21:24) | 7.3 | Page head preload updated to the WebP (must match the img) | /video-reception page head | PNG imagesrcset → WebP href (see `video-reception-head.html`) |
+| 22:25:04 (21:25:04) exact | 7.4 | JetBrains Mono 400 + 500 uploaded as Webflow custom fonts (woff2, latin+latin-ext, swap, ~24 KB each) | Site settings → Fonts | — (files in `fonts/`) |
+| 22:26 (21:26) | 7.5 | Render-blocking Google Fonts `<link>` for JetBrains Mono removed from the page style embed; all CSS unchanged | /video-reception Code Embed c42d8879… | backup `video-reception-embed-original.html` → `video-reception-embed-new.html` |
+
+Note: /visitor-management also loads JetBrains Mono from Google; it now can use the self-hosted font too (to do in that page's step).
