@@ -33,3 +33,12 @@ Report: https://pagespeed.web.dev/analysis/https-virtualfrontdesk-com-ai-recepti
 - LCP element: hero img ai-bubble.svg with loading="lazy", no fetchpriority
 - Other flags (not yet addressed): render-blocking requests ~1,180 ms (Brightcove player JS/CSS,
   CookieYes, reCAPTCHA, Google Fonts); unused JS ~504 KiB (reCAPTCHA 352 KiB, Brightcove 196 KiB, GTM 165 KiB)
+
+## After image publish — Dec 1 2026 7:44 PM (PageSpeed, mobile, single run, right after publish)
+- Performance 60 · FCP 3.3 s · LCP 6.3 s · TBT 370 ms · SI 4.2 s · CLS 0
+- Local Lighthouse 12 mobile, 3 runs on the live page: 60 / 62 / 66 (FCP 3.0 / 4.2 / 2.8 s) → run-to-run noise ±6 pts
+- Phone download before scroll: 14.4 MB → 0.8 MB. LCP element still ai-bubble.svg, now eager + high priority.
+- Remaining blockers in Lighthouse: webfont.js (~1.05 s), reCAPTCHA, video.js JS+CSS, CookieYes (~0.78 s each), Clarity.
+
+## Self-hosted Manrope (uploaded to Webflow custom fonts, not live until Google font removed + publish)
+Weights 300/400/500/600/700, latin + latin-ext subset, woff2, font-display: swap (files in production/perf/fonts/).
