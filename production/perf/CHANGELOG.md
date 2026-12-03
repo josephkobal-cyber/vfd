@@ -426,3 +426,9 @@ Poster file stays on Bunny (optimized/vfd-sign-in-flow-poster.webp) in case it i
 Live check ≈00:40 CET: no poster attribute and no poster preload; CLS style present; JSON-LD unchanged; no Google Fonts request; CLS 0 at 412/820/1440 px; video plays; 0 broken images; phone first screen ≈3.1 MB.
 PSI (Joe, screenshots): 00:34 → 88 (FCP 2.8 s, LCP 2.8 s, TBT 110 ms, CLS 0, SI 4.3 s); next run → 95.
 Conclusion: the poster made the hero video PSI's LCP element and pushed the simulated LCP to 6.4–11.6 s; without it the page is at 88–95. Poster stays off (file kept on Bunny).
+
+## Documentation wrap-up — 3 Dec 2026
+- evidence/README.md §6: third-party script audit (what each tool is, who adds it, size and phone processor time, render-blocking ones, consent check to do).
+- evidence/README.md §7: Webflow feasibility of each proposal, incl. the optional custom captcha (Cloudflare Worker + free mail service, ~1–2 days).
+- jeff-summary-2026-12-01.md: final message for Jeff (findings, Envoy benchmark, evidence with cookie banner kept, 5 decisions for the weekly). Not yet sent; two form pages not yet named.
+No site changes in this step.

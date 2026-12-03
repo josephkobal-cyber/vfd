@@ -1,47 +1,51 @@
-Hi Jeff :wave: here's where the mobile speed work on the ad landing pages stands.
+Hi Jeff 👋 an update on the mobile speed of the GPT ad landing pages.
 
-Same test you used (Google PageSpeed Insights, mobile): *score out of 100* and *how long the main content takes to appear*. Google's "good" is under 2.5 s.
+**Main finding:** we've optimized everything that was ours to optimize (images, videos, fonts, layout). The pages are now much lighter and faster, but none meets Google's "good" level for main content yet (under 2.5 s). The remaining bottleneck is **background scripts** (tracking, reCAPTCHA, analytics) loading before the page can show. Getting further doesn't mean dropping our tools; it means changing **how and when they load**, which needs a few decisions from you.
 
-:chart_with_upwards_trend: *Results*
+📏 **What the numbers mean**
+- **Score (0–100):** Google's lab test on a simulated mid-range phone on slow 4G. Useful for diagnosis, but *not* what Google uses for search ranking.
+- **Main content:** when the main part of the first screen has appeared. Google's target is under 2.5 s.
+- **Real-user data:** what Google actually ranks on, measured from real Chrome visitors over 28 days (top of each report).
 
-*/ai-receptionist*
-• Score: 61 → 89*
-• Main content: 70.9 s → *3.2 s*
-• Page size: 15 MB → *about 1.2 MB*†
+📈 **Where we are after optimizing images and video (lab test)**
 
-*/video-reception*
-• Score: 41 → 79*
-• Main content: 28.5 s → *4.8 s*
-• Page size: 26 MB → *about 3 MB*
+**/ai-receptionist**
+- Score: 61 → 89\*
+- Main content: 70.9 s → 3.2 s
+- Page size: 15 MB → about 1.2 MB
 
-*/solutions/healthcare*
-• Score: 62 → 72*
-• Main content: 16.2 s → *7.0 s*
-• Phone download: 12 MB → *2.2 MB*
+**/video-reception**
+- Score: 41 → 79\*
+- Main content: 28.5 s → 4.8 s
+- Page size: 26 MB → about 3 MB
 
-*/visitor-management*
-• Score: 69 → 95*
-• Main content: 4.7 s → *2.8 s*
-• Phone download: 5.3 MB → *3.1 MB*
+**/solutions/healthcare**
+- Score: 62 → 72\*
+- Main content: 16.2 s → 7.0 s
+- Phone download: 12 MB → 2.2 MB
 
-:hammer_and_wrench: *What we did*
-Images converted to WebP at the same sharpness (every one compared side by side before swapping), videos re-compressed and loaded only when they come into view, desktop-only media no longer downloaded on phones, fonts hosted on our own site, layout jumps removed. Every change is logged with date, time and how to undo it.
+**/visitor-management**
+- Score: 69 → 95\*
+- Main content: 4.7 s → 2.8 s
+- Phone download: 5.3 MB → 3.1 MB
 
-_* These are the best single runs. PageSpeed scores change from run to run even when nothing on the page changes: each test simulates a mid-range phone on slow 4G and loads every third-party script fresh, so results typically move by about ±10 points. Google recommends judging by the median of several runs. Across our runs after the changes the ranges were: AI receptionist 77–89, video reception 63–79, healthcare 70–72, visitor management 88–95, so a typical run is somewhat below the best. The "real users" section at the top of the report is a 28-day average and will catch up over the coming weeks._
+*\* Best single run. Lab scores change from run to run even when nothing on the page changes, typically by about ±10 points. Google recommends judging by the median of several runs. Our ranges after the changes: AI receptionist 77–89, video reception 63–79, healthcare 70–72, visitor management 88–95.*
 
-_† Google's reports earlier tonight still showed 11 MB for this page. The product video further down was set to fetch a small first chunk as the page opened; on Google's very fast test connection the whole 9.6 MB came through before the browser stopped it, while a real phone only got about 0.2 MB. Since 00:10 tonight the video downloads nothing until a visitor scrolls near it. The same Lighthouse version Google uses now measures the page at about 1.2 MB; a fresh Google run will confirm it._
+🏁 **Benchmark: Envoy**
+Envoy is our closest competitor and is also built on Webflow with similar tools (Tag Manager, Clarity, marketing forms). Their homepage scores **51** in the same test, with main content at **14.0 s**. In real-user data they're at 3.0 s and also miss Google's 2.5 s target; our site is at 3.3 s (a 28-day average, mostly from before today's changes). Background scripts are the common bottleneck across the industry. The sites that pass don't drop their tools; they control when the tools load.
 
-:point_right: *Needs your decision*
-Images and video are no longer the main issue; third-party scripts are. We tested the healthcare page as it is against the same page with tracking scripts switched off (cookie banner kept): the score went from *62–64 to 81–88*, and the time the phone is blocked dropped from about 800 ms to about 60 ms.
+🔍 **Evidence that scripts are now our bottleneck**
+We tested the healthcare page as it is against the same page with the background scripts switched off. The cookie banner kept loading first, as it must for legal reasons. The score went from **62–64 to 81–88**. The time the phone is blocked dropped from **about 800 ms to about 60 ms**. So the gain is achievable while staying compliant.
 
-The three changes that would make the biggest difference:
-1. *Google Analytics is installed twice*, once through Webflow's built-in setting and once inside Google Tag Manager, with the same ID. Page views are probably counted twice. Removing the Webflow copy saves a 212 KB script on every page and makes the numbers cleaner.
-2. *reCAPTCHA loads on every page* (353 KB, about 0.75 s delay) although it only protects forms. Turning it off would leave forms to Webflow's own spam filter. We've left it on for now.
-3. *Tag Manager and Microsoft Clarity could load a moment after the page appears* instead of before it (about 0.7 s saved). Tracking keeps working; the trade-off is that visitors who leave in the first second or two might not be recorded.
+👉 **Decisions for the weekly**
+Each of these can be done in our current Webflow and Tag Manager setup:
+1. **Remove the duplicate Google Analytics.** It's installed twice (Webflow setting and Tag Manager, same ID). We keep the Tag Manager one after checking Google Ads tracking is covered there. This saves a 212 KB script per page and stops page views being counted twice.
+2. **Switch off reCAPTCHA now; add targeted protection only if needed.** reCAPTCHA is connected through Webflow's apps, which makes Webflow load it on every page before the page can show (353 KB, about 0.75 s), and Webflow can't limit it to specific pages. Its form validation is currently switched off, so removing it doesn't reduce our protection; Webflow's built-in spam filter stays. If spam increases, we can add a lighter captcha as a small custom build, only on the two pages with important forms and only when someone starts filling a form in. It would be checked on a server so bots can't skip it. That would take about 1–2 days of setup and can run on free plans. Submissions would still arrive as email notifications, just as today.
+3. **Load Microsoft Clarity through Tag Manager** instead of the Webflow app, so it no longer holds up the page. Session recordings keep working.
+4. **Load Tag Manager right after the page appears** instead of before it (about 0.7 s saved). The trade-off: visitors who leave within the first second or two might not be counted, including in ad conversion tracking.
+5. **Review which tracking tools we still use.** Besides Analytics and Clarity, the site loads Google Ads, Bing Ads, the OpenAI pixel (for the GPT ads), Mixpanel, G2, Apollo, Ahrefs and FirstPromoter. Each one we no longer use can be removed in minutes, with less for phones to load and less personal data collected. It's also worth confirming they all wait for cookie consent.
 
-The cookie banner stays first either way for legal reasons.
+🏠 **Homepage**
+Not optimized yet, on purpose. Most of its weight is content (several video sections, a long page), so it needs a content decision first: shorter and lighter for speed, or keep the full story at a slower load.
 
-:house: *Homepage: separate topic*
-Most of its weight is content (several video sections and a long page), so the fix is a content decision as much as a technical one: a shorter, lighter page if speed is the priority, or keep the full story and accept a slower load. Worth a short conversation on which matters more there.
-
-All reports, test data and the change log are documented if you want to look closer.
+I'd suggest we go through these at the weekly. All reports, test data, the Envoy benchmark and the dated change log are documented.
