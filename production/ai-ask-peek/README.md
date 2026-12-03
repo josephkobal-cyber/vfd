@@ -25,3 +25,14 @@ Pages: homepage and /ai-receptionist only (for now). Replaces the hero "Try talk
 ## Local test (3 Dec, ~18:50 CET) — copies of the live pages, widget injected
 1440×900 AI page, 1366×768 homepage, 390×844 and 375×667 phones: card appears after 8 s, positioned bottom-right above the Crisp area; Ask a question opens the agent panel (state open), popup hides; events fired agent_peek_shown, agent_peek_click. Hero buttons hidden by `.btn_main_wrap:has(#ai-agent){display:none!important}`.
 Status: waiting for Joe's approval before uploading to Bunny or changing Webflow.
+
+## Deployed — 3 Dec 2026 (approved by Joe: "yes go ahead")
+- 19:01:18 CET (18:01:18 UTC) exact — Bunny upload: widgets/vfd-ask-peek.v1.js and widgets/vfd-ai-orb.webp (both checked 404 first; CDN copies byte-identical; cache-control max-age 30 days, so changes ship as v2, v3…).
+- 19:07 CET (18:07 UTC) exact — Webflow custom code, NOT published (Joe publishes). Only lines added, nothing else changed:
+  - Homepage (67581630da28ae25cc79b084) and /ai-receptionist (6ab617b5e41add8af5e95f08), head, appended:
+    <!-- AI popup replaces the hero "Try talking to our agent" button (3 Dec 2026) -->
+    <style>.btn_main_wrap:has(#ai-agent){display:none!important}</style>
+  - Same two pages, footer, appended:
+    <!-- AI "Ask a question" popup + launcher (3 Dec 2026) -->
+    <script src="https://cdn.virtualfrontdesk.com/widgets/vfd-ask-peek.v1.js" defer></script>
+- Rollback: delete those two comment+line pairs on each page and republish. The Bunny files can stay.
