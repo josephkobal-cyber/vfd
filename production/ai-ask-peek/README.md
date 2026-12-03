@@ -36,3 +36,10 @@ Status: waiting for Joe's approval before uploading to Bunny or changing Webflow
     <!-- AI "Ask a question" popup + launcher (3 Dec 2026) -->
     <script src="https://cdn.virtualfrontdesk.com/widgets/vfd-ask-peek.v1.js" defer></script>
 - Rollback: delete those two comment+line pairs on each page and republish. The Bunny files can stay.
+
+## Staging check — 3 Dec 2026 ≈19:11 CET, https://virtualfrontdesk.webflow.io (Joe published to staging)
+- Both pages carry the head style and footer script; agent loader uses the staging backend (vfd-staging.azurewebsites.net, config enabled).
+- 1440×900 home + AI page, 390×844 home, 375×667 AI page: card appears after 8 s at the planned position (above the Crisp area), orb loads, old button hidden; × collapses to launcher and sets the session flag; launcher opens the agent panel (state open) and the popup hides; 45 % scroll shows the card at ~2.5 s; "Ask a question" opens the agent. Events: agent_peek_shown, agent_peek_close, agent_launcher_click (agent_peek_click checked in the earlier test).
+- Layout shift: none from the popup (fixed position). Homepage CLS 0 on staging in a repeat run; production homepage has a separate pre-existing 0.152 hero shift (hero_image_wrap / hero_img_video) — homepage topic.
+- CookieYes shows "website URL has changed" on webflow.io (banner registered for the production domain only) → no banner on staging, so the card did not have to wait for it there. Expected; not related to the popup.
+- Not testable here: Crisp's real bubble (Crisp host not reachable from this environment).
