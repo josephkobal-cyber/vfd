@@ -43,3 +43,13 @@ Status: waiting for Joe's approval before uploading to Bunny or changing Webflow
 - Layout shift: none from the popup (fixed position). Homepage CLS 0 on staging in a repeat run; production homepage has a separate pre-existing 0.152 hero shift (hero_image_wrap / hero_img_video) — homepage topic.
 - CookieYes shows "website URL has changed" on webflow.io (banner registered for the production domain only) → no banner on staging, so the card did not have to wait for it there. Expected; not related to the popup.
 - Not testable here: Crisp's real bubble (Crisp host not reachable from this environment).
+
+## v2 — 3 Dec 2026, after Joe's staging review
+Joe's feedback on staging v1: launcher visible right at page load; orb not centred in its ring; dot's black stroke not wanted; reference image for the launcher (orb with soft glow, mint dot on the ring's top-right edge); animation text overlapping the input ("glitch").
+Changes in vfd-ask-peek.v2.js:
+- Launcher appears together with the card (8 s / 40 % scroll), never at page load (verified: hidden 2 s after load even after a click).
+- Orb centred with flex (v1 used 10 px offsets inside a 1 px border = 1 px off). Measured: launcher and orb centres identical.
+- Soft green glow around the orb; dot = 12 px mint #6be3a0, no outline, on the ring's top-right edge.
+- Chat answer shortened to one line ("Yes, calls ring right in Teams."); greeting and answer share one grid cell, so nothing can overlap the input (min gap 12 px over the loop); greeting fades out before the answer fades in (0 samples with both visible).
+Deploy: 19:14:42 CET widgets/vfd-ask-peek.v2.js uploaded (404 checked, CDN byte-identical, 14,503 B); 19:15 CET both page footers switched from v1 to v2 (only that line). Not published — Joe publishes (staging first).
+Rollback to v1: change the footer line back to vfd-ask-peek.v1.js (still on Bunny).
