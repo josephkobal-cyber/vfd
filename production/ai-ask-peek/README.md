@@ -1,0 +1,27 @@
+# AI "Ask a question" popup (peek card + launcher)
+
+Started 3 Dec 2026, ~18:40 CET (Budapest). Design: Figma "VFD | UX-UI Showcase 2026", node 3834:6298 (Agent floating card 3856:23295, Agent launcher 3854:1423).
+Pages: homepage and /ai-receptionist only (for now). Replaces the hero "Try talking to our agent" buttons.
+
+## Files
+- `vfd-ask-peek.v1.js` — the whole widget (HTML+CSS in a shadow root, ES5). Planned URL: https://cdn.virtualfrontdesk.com/widgets/vfd-ask-peek.v1.js
+- `vfd-ai-orb.webp` — 132×132 orb (4 KB), rendered from the site's existing ai-bubble.svg (the same "01" orb as the design). Planned URL: https://cdn.virtualfrontdesk.com/widgets/vfd-ai-orb.webp
+- `preview/` — screenshots from the local test on copies of the live pages.
+
+## Behaviour (design annotations)
+- Launcher bottom-right, green online dot, tooltip "Ask our AI receptionist". Click opens the VFD agent.
+- Card slides in above it after 8 s or 40 % scroll; waits while the CookieYes banner is open.
+- 5 s loop: visitor types "Do you work with Microsoft Teams?", AI answers. No video file (pure CSS/JS). Static under reduced-motion.
+- "Ask a question" → window.VfdAgent.open() (the agent's own public API; retries for 3 s if the agent script is still loading).
+- × collapses to the launcher; not shown again in the same browser session (sessionStorage vfdAskPeekClosed).
+- Hidden while the agent panel is open (agent opens bottom-left); fully hidden if the agent reports data-vfd-agent-state="off".
+- Sits 100 px (desktop) / 92 px (phone) from the bottom so it clears Crisp's bubble; below 700 px screen height the animation area is dropped.
+- dataLayer events: agent_peek_shown, agent_peek_click, agent_peek_close, agent_launcher_click.
+
+## Agent findings (for the agent developers)
+- Opening works: real clicks on the current buttons and VfdAgent.open() both open the panel.
+- After opening, the panel shows "CONNECTING…" for ~13–14 s: the widget waits 8 s for its reCAPTCHA v3 token, times out ("recaptcha unavailable — continuing unverified"), then posts the session (~0.5 s), then the realtime call (~5 s). Same with Webflow's own reCAPTCHA blocked, so it is not caused by Webflow. Tested from a cloud browser; to confirm on a normal browser.
+
+## Local test (3 Dec, ~18:50 CET) — copies of the live pages, widget injected
+1440×900 AI page, 1366×768 homepage, 390×844 and 375×667 phones: card appears after 8 s, positioned bottom-right above the Crisp area; Ask a question opens the agent panel (state open), popup hides; events fired agent_peek_shown, agent_peek_click. Hero buttons hidden by `.btn_main_wrap:has(#ai-agent){display:none!important}`.
+Status: waiting for Joe's approval before uploading to Bunny or changing Webflow.
