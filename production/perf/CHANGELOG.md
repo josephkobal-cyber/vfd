@@ -467,3 +467,10 @@ Remaining LCP blockers on every page: Webflow CSS (~1.05 s, platform) + CookieYe
 - Generic lazy-image hold script: tested and REJECTED (healthcare slider images failed to load, 6–8 hidden images never loaded, CLS rose to 0.09).
 - Width/height on lazy images: ~90 elements across shared components lack them; adding them is only safe where CSS height is auto — parked (risk of distorted images for ~1 point).
 - Candidates prepared for review (review-2026-12-05/): healthcare hero q82 1200 px 97,590 B (live 174,614 B, SSIM 0.962 vs live); video-reception poster WebP q82 54,144 B (live JPG 82,797 B, SSIM 0.977; q90 WebP was 82,880 B = no gain). Not uploaded — waiting for Joe's approval.
+
+## Image swaps approved by Joe ("images are good go ahead") — 5 Dec 2026
+- 23:06:47 CET Bunny upload (404 checked, CDN byte-identical): optimized/virtual-front-desk-healthcare-solution-q82.webp 97,590 B; optimized/virtual-front-desk-video-reception-poster.webp 54,144 B. Originals untouched.
+- 23:09 CET Webflow (NOT published):
+  - /solutions/healthcare hero img (4d21ec6a-a007-3d09-2d16-45be3a41a719) src → …/optimized/virtual-front-desk-healthcare-solution-q82.webp (eager + fetchpriority high unchanged). Rollback: …/optimized/virtual-front-desk-healthcare-solution.webp
+  - /video-reception VideoPlayerV3 (168ee060-02a1-44a9-70f5-b55c8f66ce42) prop Poster URL → …/optimized/virtual-front-desk-video-reception-poster.webp. Rollback: https://cdn.prod.website-files.com/67581630da28ae25cc79b080/6ae0d6522af2e3d2f6669f26_virtual-front-desk-video-reception-poster.jpg
+- The homepage uses a different file (virtual-front-desk-healthcare-solution.jpg) — left for the homepage topic.
