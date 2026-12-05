@@ -451,3 +451,19 @@ Local test (Lighthouse 13, copies of live pages, 2 runs each): /ai-receptionist 
 Functional test: nothing from GTM/Crisp before interaction; after one mouse move GTM, GA collect, Google Ads (viewthroughconversion, ccm), OpenAI pixel events, Mixpanel, G2 and Crisp all load; a dataLayer event pushed before GTM started was processed.
 Trade-off (accepted per Jeff's go-ahead): visits with zero interaction are not recorded by GTM tools.
 Rollback: paste the backup file back into Site settings → Custom code → Head and publish.
+
+## Hardened first-interaction loader — 5 Dec ≈22:45 CET, site head (NOT published at the time of writing)
+Chrome fires a synthetic mousemove on layout changes in phone emulation (observed: GTM started at 1.2 s with no interaction on /visitor-management 412 px). New helper vfdOnFirstInteraction ignores mousemove without movement and scroll at position 0; GTM and Crisp use it. Tested: phone + desktop with no action → nothing loads; tap / scroll / real mouse move → GTM + Crisp load immediately.
+
+## PSI after the GTM change (Joe, 5 Dec ~22:21–22:56 CET)
+- /ai-receptionist: 88 and 87 (FCP 1.8 s, LCP 3.8–3.9 s, TBT 0 ms, CLS 0, SI 1.8 s). Before batch 11: 80 (TBT 310 ms).
+- /video-reception: 86 (FCP 2.0, LCP 3.9, TBT 10 ms, CLS 0, SI 2.0).
+- /solutions/healthcare: 82 (FCP 1.8, LCP 4.6, TBT 0, CLS 0, SI 3.2); LCP = hero card image 170 KB (load 860 ms).
+- Field (real users, origin, 28 days): LCP 3.1 s, CLS 0.01 → "Failed" until new data accumulates.
+Remaining LCP blockers on every page: Webflow CSS (~1.05 s, platform) + CookieYes script (~0.75 s, legal, stays first).
+
+## Small tweaks investigated (5 Dec ~23:00–23:40 CET)
+- "Duplicate" video-js.css: not a duplicate — the 2nd link is inside <noscript>. No change.
+- Generic lazy-image hold script: tested and REJECTED (healthcare slider images failed to load, 6–8 hidden images never loaded, CLS rose to 0.09).
+- Width/height on lazy images: ~90 elements across shared components lack them; adding them is only safe where CSS height is auto — parked (risk of distorted images for ~1 point).
+- Candidates prepared for review (review-2026-12-05/): healthcare hero q82 1200 px 97,590 B (live 174,614 B, SSIM 0.962 vs live); video-reception poster WebP q82 54,144 B (live JPG 82,797 B, SSIM 0.977; q90 WebP was 82,880 B = no gain). Not uploaded — waiting for Joe's approval.
