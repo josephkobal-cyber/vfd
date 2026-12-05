@@ -481,3 +481,4 @@ Remaining LCP blockers on every page: Webflow CSS (~1.05 s, platform) + CookieYe
 Hero swap kept.
 Current mobile lab results: /ai-receptionist 87–88, /solutions/healthcare 87 (78 outlier), /video-reception 86 (before poster swap), /visitor-management 88–95 (before batch 11).
 - 23:13 CET run: 84 (FCP 1.8, LCP 4.3, TBT 0 ms, CLS 0, SI 2.0). Three runs after the swap: 78 / 87 / 84 → median 84 (single run before the swap: 82).
+- 23:15 CET run: 85 (FCP 1.9, LCP 4.2, TBT 20 ms, CLS 0, SI 2.0). Four runs after the swap: 78 / 87 / 84 / 85 → median 84.5, typical 84–87.
