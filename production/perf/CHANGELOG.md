@@ -491,3 +491,6 @@ Current mobile lab results: /ai-receptionist 87–88, /solutions/healthcare 87 (
 - /video-reception after poster swap: 85 (23:19; three links = one cached analysis) and 84 (23:20). FCP 2.0, LCP 4.2, TBT 10–20 ms, CLS 0, SI 2.0. (Before: 86 single run.)
 ## Mobile status end of 5 Dec (median of real runs)
 /visitor-management 93–96 · /ai-receptionist 87–88 · /solutions/healthcare 84–85 · /video-reception 84–85. TBT ≈ 0 and CLS 0 everywhere. Remaining gap on the three image-hero pages = LCP 3.8–4.3 s (Webflow CSS/JS + CookieYes ahead of the hero image). Desktop not yet measured.
+
+## /visitor-management hero video black in PSI filmstrip — explained (5 Dec ~23:30 CET)
+PSI's HeadlessChromium does not play the H.264 hero video, so the video box stays empty (black) in the filmstrip and the H1 becomes PSI's LCP. In a normal browser (Playwright Chromium, 412 px phone, live page) the video plays from ~1 s (readyState 4, canPlayType mp4 "probably", currentTime 1.1 → 3.1 s). Screenshot: review-2026-12-05/vm-live-phone-video-playing.png. Note: for real visitors the video's first frame is the LCP element, so field LCP on this page depends on the video, not the H1.
