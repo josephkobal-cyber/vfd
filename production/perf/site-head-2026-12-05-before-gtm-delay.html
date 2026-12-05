@@ -1,0 +1,24 @@
+<!-- Performance hints: warm up the image/video CDN and fetch the two above-the-fold font weights early -->
+<link rel="preconnect" href="https://cdn.virtualfrontdesk.com">
+<link rel="preload" href="https://webflow-files-prod.global.ssl.fastly.net/67581630da28ae25cc79b080/fonts/6b0f15a15e407a6d06f1848a-Manrope-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://webflow-files-prod.global.ssl.fastly.net/67581630da28ae25cc79b080/fonts/6b0f15a16c77d9fb19f4d04b-Manrope-700.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Lumi -->
+<script>
+(function(global){global.pageFunctions=global.pageFunctions||{executed:{},functions:{},addFunction:function(id,fn){if(!this.functions[id])this.functions[id]=fn},executeFunctions:function(){if(this.added)return;this.added=true;for(const id in this.functions){if(!this.executed[id]){try{this.functions[id]();this.executed[id]=true}catch(e){console.error(`Error executing function ${id}:`,e)}}}}}})(window);
+</script>
+<!-- CrispChat: loads on the visitor's first scroll/tap/keypress, or 5 s after the page has loaded -->
+<script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="7bc27e04-f1a8-4f15-bf44-1f15f322b4ac";(function(){var done=false;function load(){if(done)return;done=true;var d=document,s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);}["scroll","pointerdown","keydown","touchstart","mousemove"].forEach(function(e){window.addEventListener(e,load,{once:true,passive:true});});window.addEventListener("load",function(){setTimeout(load,5000);});})();</script>
+<!-- Start cookieyes banner --> <script id="cookieyes" type="text/javascript" src="https://cdn-cookieyes.com/client_data/ec45d66d56a69f9b648bb846/script.js"></script> <!-- End cookieyes banner -->
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-57W9VM3');</script>
+<!-- End Google Tag Manager -->
+<!-- firstpromoter -->
+<script>(function(w){w.fpr=w.fpr||function(){w.fpr.q = w.fpr.q||[];w.fpr.q[arguments[0]=='set'?'unshift':'push'](arguments);};})(window);
+fpr("init", {cid:"0jzbnlan"}); 
+fpr("click");
+</script>
+<script src="https://cdn.firstpromoter.com/fpr.js" async></script>

@@ -432,3 +432,22 @@ Conclusion: the poster made the hero video PSI's LCP element and pushed the simu
 - evidence/README.md §7: Webflow feasibility of each proposal, incl. the optional custom captcha (Cloudflare Worker + free mail service, ~1–2 days).
 - jeff-summary-2026-12-01.md: final message for Jeff (findings, Envoy benchmark, evidence with cookie banner kept, 5 decisions for the weekly). Not yet sent; two form pages not yet named.
 No site changes in this step.
+
+---
+# Batch 11 — scripts (5 Dec 2026), Jeff: "do whatever you think will improve loading speed"
+## Joe in Webflow settings, published ≈ before 22:30 CET (verified live)
+- Google tag ID G-L5SHC589JH cleared (Webflow's Analytics copy /nvhc9u4gx… gone from all pages; GTM still sends GA + Ads).
+- Microsoft Clarity Webflow app removed (render-blocking loader gone; Clarity in GTM, project m4qebrr57i, remains).
+- reCAPTCHA validation off, keys cleared (api.js gone from all pages). Cloudflare Turnstile bot blocking on (loads challenges.cloudflare.com only on /contact-us, the form page).
+- Leftover: invisible (0×0) reCAPTCHA element still in the /contact-us form — harmless, delete when convenient.
+Lighthouse 13 after this publish (mobile): TBT still 890–1,330 ms on the 4 ad pages (GTM + its tags); AI page weight 1.35 → 0.99 MB.
+
+## Site head code — 22:15 CET (21:15 UTC) exact; NOT published (Joe publishes)
+Backup of the previous block: site-head-2026-12-05-before-gtm-delay.html. Changes:
+1. Added <link rel="preconnect" href="https://cdn-cookieyes.com"> (banner still loads first, synchronously).
+2. Crisp: removed the 5 s-after-load timer; loads on first scroll/tap/key/mouse move only.
+3. Google Tag Manager: loads on first scroll/tap/key/mouse move (dataLayer created immediately; earlier pushes are queued). noscript iframe in footer unchanged.
+Local test (Lighthouse 13, copies of live pages, 2 runs each): /ai-receptionist score 56 → 73–74, TBT 930–1,060 → 110–220 ms, weight 1.13 → 0.67 MB; /visitor-management 46–50 → 65–68, TBT 830–1,110 → 120–280 ms.
+Functional test: nothing from GTM/Crisp before interaction; after one mouse move GTM, GA collect, Google Ads (viewthroughconversion, ccm), OpenAI pixel events, Mixpanel, G2 and Crisp all load; a dataLayer event pushed before GTM started was processed.
+Trade-off (accepted per Jeff's go-ahead): visits with zero interaction are not recorded by GTM tools.
+Rollback: paste the backup file back into Site settings → Custom code → Head and publish.
