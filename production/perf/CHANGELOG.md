@@ -485,3 +485,9 @@ Current mobile lab results: /ai-receptionist 87–88, /solutions/healthcare 87 (
 
 ## /visitor-management PSI after batch 11 — 5 Dec 2026 23:16 CET (Joe)
 **96** (FCP 2.3 s, LCP 2.3 s, TBT 10 ms, CLS 0, SI 2.3 s) — first green result. LCP element is the H1 text (hero video without poster is no longer the LCP element), so main content = first paint.
+
+## /visitor-management + /video-reception PSI — 5 Dec 2026 ~23:18–23:20 CET (Joe)
+- /visitor-management: 96 (23:16) and 93 (23:18; three links were the same cached analysis). FCP=LCP 2.3–2.6 s (H1), TBT 0–10 ms, CLS 0. Green.
+- /video-reception after poster swap: 85 (23:19; three links = one cached analysis) and 84 (23:20). FCP 2.0, LCP 4.2, TBT 10–20 ms, CLS 0, SI 2.0. (Before: 86 single run.)
+## Mobile status end of 5 Dec (median of real runs)
+/visitor-management 93–96 · /ai-receptionist 87–88 · /solutions/healthcare 84–85 · /video-reception 84–85. TBT ≈ 0 and CLS 0 everywhere. Remaining gap on the three image-hero pages = LCP 3.8–4.3 s (Webflow CSS/JS + CookieYes ahead of the hero image). Desktop not yet measured.
