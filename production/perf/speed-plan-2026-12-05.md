@@ -43,3 +43,11 @@ Steps 1–3 are Webflow settings (only possible in the Webflow UI). Steps 4–6 
 - Desktop: green (90+) is very likely after steps 1–4.
 - Mobile: steps 1–4 remove almost all blocking time, which is the biggest score factor left. Main-content time (LCP) is then the deciding metric; the cookie banner (legal) and Webflow's own CSS/JS still sit in front of it. Realistic target: median around 90 on the ad pages, with single runs varying ±5–10 points. The homepage stays separate (content decision).
 - What would remain if a page still misses 90: the cookie banner loading first (legal, not changeable) and Webflow's platform scripts.
+
+## Correction + Webflow settings walkthrough — 5 Dec 2026, ~22:00 CET
+Joe's screenshot of Site settings → Apps & Integrations shows:
+- Google tag ID G-L5SHC589JH still set (this is the "Webflow Analytics copy"; Jeff's removal had not happened in Webflow).
+- **reCAPTCHA validation is ON for all forms** ("Forms that do not contain a reCAPTCHA field will fail to submit"). Earlier notes said validation was off (based on a Forms-settings screenshot) — that was wrong. Only /contact-us has a reCAPTCHA field, so other forms may currently fail to submit.
+- Cloudflare Turnstile (Webflow-native) available but "Bots are not being blocked" is Off; spam filtering On.
+- Microsoft Clarity is a connected Webflow app (the render-blocking loader).
+Steps given to Joe (annotated: webflow-settings-steps-2026-12-05.png): 1 delete Google tag ID + Save; 2 remove Clarity app after Jeff confirms project; 3 Turnstile bot blocking ON; 4 reCAPTCHA OFF, clear both keys, Save; then delete the reCAPTCHA element from the /contact-us form in the Designer; 5 publish. Turnstile's own cost to be measured after publish.
