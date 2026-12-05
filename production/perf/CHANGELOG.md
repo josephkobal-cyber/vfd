@@ -474,3 +474,9 @@ Remaining LCP blockers on every page: Webflow CSS (~1.05 s, platform) + CookieYe
   - /solutions/healthcare hero img (4d21ec6a-a007-3d09-2d16-45be3a41a719) src → …/optimized/virtual-front-desk-healthcare-solution-q82.webp (eager + fetchpriority high unchanged). Rollback: …/optimized/virtual-front-desk-healthcare-solution.webp
   - /video-reception VideoPlayerV3 (168ee060-02a1-44a9-70f5-b55c8f66ce42) prop Poster URL → …/optimized/virtual-front-desk-video-reception-poster.webp. Rollback: https://cdn.prod.website-files.com/67581630da28ae25cc79b080/6ae0d6522af2e3d2f6669f26_virtual-front-desk-video-reception-poster.jpg
 - The homepage uses a different file (virtual-front-desk-healthcare-solution.jpg) — left for the homepage topic.
+
+## /solutions/healthcare PSI after the hero swap — 5 Dec 2026 (Joe)
+- 23:11 CET run: 78 (FCP 2.4, LCP 4.6, TBT 20 ms, SI 4.7) — hero download 490 ms (was 860), but render delay 1,660 ms; FCP/SI swing = run variance.
+- 23:12 CET run: **87** (FCP 1.8, LCP 3.8, TBT 0 ms, CLS 0, SI 1.8). Previous best before the swap: 82 (LCP 4.6).
+Hero swap kept.
+Current mobile lab results: /ai-receptionist 87–88, /solutions/healthcare 87 (78 outlier), /video-reception 86 (before poster swap), /visitor-management 88–95 (before batch 11).
