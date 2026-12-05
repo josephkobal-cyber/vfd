@@ -53,3 +53,10 @@ Changes in vfd-ask-peek.v2.js:
 - Chat answer shortened to one line ("Yes, calls ring right in Teams."); greeting and answer share one grid cell, so nothing can overlap the input (min gap 12 px over the loop); greeting fades out before the answer fades in (0 samples with both visible).
 Deploy: 19:14:42 CET widgets/vfd-ask-peek.v2.js uploaded (404 checked, CDN byte-identical, 14,503 B); 19:15 CET both page footers switched from v1 to v2 (only that line). Not published — Joe publishes (staging first).
 Rollback to v1: change the footer line back to vfd-ask-peek.v1.js (still on Bunny).
+
+## Production check + v3 — 5 Dec 2026
+- Joe published v2 to production; "not working" in incognito. Cause (tested live): v2 waited for the CookieYes banner, so with the banner open nothing appeared; after Accept/Reject it worked (Joe confirmed "working after cookie consent"). Many visitors never click the banner, so this was a real gap.
+- v3 (vfd-ask-peek.v3.js): no longer waits for the banner; while the banner is open the launcher+card sit 16 px above it (banner is 115 px tall, full width, at every size), then return to the normal spot above Crisp when it closes. Title changed (Joe): "Have a question about Virtual Front Desk? Ask our AI receptionist".
+- Tested on production with v3 swapped in: 1440×900, 1366×768, 390×844, 375×667 — appears at ~8 s with the banner open, gap to banner exactly 16 px, never overlapping; after Reject All moves to 100 px (desktop) / 92 px (phone) from the bottom. Hero button not covered; on large desktops the raised card overlaps the end of the hero sub-text while the banner is open.
+- 21:33:07 CET widgets/vfd-ask-peek.v3.js uploaded (404 checked, CDN byte-identical, 15,142 B); 21:34 CET both page footers switched v2 → v3 (only that line). Not published — Joe publishes.
+- Rollback: footer line back to v2 (or v1); all versions stay on Bunny.
