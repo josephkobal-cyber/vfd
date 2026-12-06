@@ -1,0 +1,29 @@
+<script>
+/* Features page (/features): sticky category nav = anchor links + scroll-spy.
+   Click: smooth-scroll to the category (Lenis-aware, honours scroll-margin-top), update the URL hash.
+   Scroll: highlight the category in view (aria-current) and, on mobile, centre its chip in the swipe row. */
+(function(){
+var nav=document.querySelector('#ft-browse [data-ft="nav"]');if(!nav)return;
+var list=nav.querySelector('[data-ft="nav-list"]'),links=[].slice.call(nav.querySelectorAll('[data-ft="nav-link"]')),secs=[],byId={};
+links.forEach(function(a){var id=a.getAttribute('data-ft-slug'),s=id&&document.getElementById(id);if(s){secs.push(s);byId[id]=a;}});
+if(!secs.length)return;
+var mq=window.matchMedia('(max-width: 991px)'),rm=window.matchMedia('(prefers-reduced-motion: reduce)'),cur=null,lock=0,ticking=false;
+function setActive(id){if(id===cur)return;cur=id;
+ links.forEach(function(a){if(a.getAttribute('data-ft-slug')===id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+ var a=byId[id];if(a&&list&&mq.matches){var left=a.offsetLeft-list.offsetLeft-(list.clientWidth-a.offsetWidth)/2;
+  if(list.scrollTo)list.scrollTo({left:left,behavior:rm.matches?'auto':'smooth'});else list.scrollLeft=left;}}
+function line(){return mq.matches?nav.getBoundingClientRect().bottom+24:(parseFloat(getComputedStyle(nav).top)||104)+48;}
+function spy(){ticking=false;if(Date.now()<lock)return;var y=line(),id=secs[0].id;
+ for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=y)id=secs[i].id;else break;}
+ setActive(id);}
+window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(spy);}},{passive:true});
+window.addEventListener('resize',function(){cur=null;spy();});
+nav.addEventListener('click',function(e){var a=e.target.closest('[data-ft="nav-link"]');if(!a)return;var id=a.getAttribute('data-ft-slug'),s=document.getElementById(id);if(!s)return;
+ e.preventDefault();e.stopPropagation();lock=Date.now()+1000;cur=null;setActive(id);
+ var m=parseFloat(getComputedStyle(s).scrollMarginTop)||0;
+ if(window.lenis&&typeof window.lenis.scrollTo==='function'){window.lenis.scrollTo(s,{offset:-m,immediate:rm.matches});}
+ else{s.scrollIntoView({behavior:rm.matches?'auto':'smooth',block:'start'});}
+ if(history.replaceState)history.replaceState(null,'','#'+id);});
+spy();
+})();
+</script>

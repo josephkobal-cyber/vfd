@@ -494,3 +494,19 @@ Current mobile lab results: /ai-receptionist 87–88, /solutions/healthcare 87 (
 
 ## /visitor-management hero video black in PSI filmstrip — explained (5 Dec ~23:30 CET)
 PSI's HeadlessChromium does not play the H.264 hero video, so the video box stays empty (black) in the filmstrip and the H1 becomes PSI's LCP. In a normal browser (Playwright Chromium, 412 px phone, live page) the video plays from ~1 s (readyState 4, canPlayType mp4 "probably", currentTime 1.1 → 3.1 s). Screenshot: review-2026-12-05/vm-live-phone-video-playing.png. Note: for real visitors the video's first frame is the LCP element, so field LCP on this page depends on the video, not the H1.
+
+## Features page (/features) — 6 Dec 2026 (Webflow, NOT published)
+Full details: production/features-page/README.md
+- ~22:05 CET Page CSS embed (14635ff3-…) replaced: copied VM CSS → trimmed hero CSS + features CSS (`features-embed.min.html`).
+- ~22:06 CET Section 4d09743d-…: removed broken aria-labelledby, set aria-label "All features by category".
+- ~22:07 CET Page head: hero video aspect-ratio style. Page footer: tab script (replaced later, see below).
+- ~22:09 CET JSON-LD (WebPage + BreadcrumbList + SoftwareApplication + ItemList of 41 features) via page schema field; OG image = homepage OG image (existing file, nothing uploaded).
+- ~22:12 CET Navbar v2 component (site-wide): hidden "All Features" item under Product (94e7e39f-…d87e) unhidden (class is-hidden removed) and linked to /features (was "/"). One structure serves desktop and mobile.
+- ~22:13 CET Footer component (site-wide): new link "All Features" → /features after API in the Product column (63495efc-7d52-504e-82e9-6d411561ea00).
+- ~22:16 CET Tabs grid bug found in the Designer snapshot (Webflow .w-tabs clearfix pseudo-elements took the first grid cell) — fixed in CSS.
+- ~22:20 CET Joe: the category menu should be anchor links with a sticky nav and scrolling content, not tabs. Rebuild:
+  - New `[data-ft=layout]` (7398ae04-…) with `<nav>` + 6 anchor links and `[data-ft=content]` (ab745b23-…).
+  - The 6 category blocks moved out of the tab panes into the content column (cards untouched, 41 verified), turned into `<section id=slug aria-labelledby=slug-title>`, H2s got ids.
+  - Native Tabs element (b3c5736e-…80222, then empty) removed.
+  - CSS rewritten for sticky nav + stacked categories (mobile: sticky swipeable chip row). Footer script replaced by scroll-spy (`features-footer.html`).
+  - 22:30 CET Local replica test (Playwright, 1440 px + 390 px): sticky ok, scroll-spy ok, click → smooth scroll + highlight + hash ok, no horizontal overflow.

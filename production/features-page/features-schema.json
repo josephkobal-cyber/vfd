@@ -1,0 +1,413 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.virtualfrontdesk.com/features#webpage",
+      "url": "https://www.virtualfrontdesk.com/features",
+      "name": "All Features: AI Reception, Visitor Check-In & More | Virtual Front Desk",
+      "description": "Every Virtual Front Desk feature in one place: AI and live video reception, visitor check-in, stations and devices, Teams and Slack notifications, admin, reporting and security.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.virtualfrontdesk.com/#website",
+        "name": "Virtual Front Desk",
+        "url": "https://www.virtualfrontdesk.com/"
+      },
+      "about": {
+        "@id": "https://www.virtualfrontdesk.com/#software"
+      },
+      "breadcrumb": {
+        "@id": "https://www.virtualfrontdesk.com/features#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.virtualfrontdesk.com/features#features"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://cdn.virtualfrontdesk.com/open-graph-homepage.png"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.virtualfrontdesk.com/features#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.virtualfrontdesk.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Features",
+          "item": "https://www.virtualfrontdesk.com/features"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.virtualfrontdesk.com/#software",
+      "name": "Virtual Front Desk",
+      "url": "https://www.virtualfrontdesk.com/",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Visitor Management Software",
+      "operatingSystem": "Web, iOS, Android, Windows",
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "USD",
+        "lowPrice": "29",
+        "highPrice": "109",
+        "offerCount": "3",
+        "availability": "https://schema.org/InStock",
+        "url": "https://www.virtualfrontdesk.com/pricing",
+        "description": "Per station per month. 30-day free trial available."
+      },
+      "provider": {
+        "@type": "Organization",
+        "name": "Virtual Front Desk",
+        "url": "https://www.virtualfrontdesk.com/"
+      },
+      "featureList": [
+        "AI receptionist",
+        "Live video reception",
+        "Call queue",
+        "Phone call routing",
+        "Screen sharing on calls",
+        "Call hours",
+        "Built-in translator",
+        "Visitor sign-in & sign-out",
+        "Pre-registration & QR sign-in",
+        "Calendar add-ins",
+        "Documents & e-signatures",
+        "Badge & document printing",
+        "ID & document scanning",
+        "Visitor screening",
+        "Employee directory",
+        "Works on your devices",
+        "Kiosk mode",
+        "Remote device management",
+        "Fully customizable branding",
+        "Custom station actions",
+        "Station scheduler",
+        "Multilingual stations",
+        "Websites & web apps",
+        "Microsoft Teams integration",
+        "SMS notifications",
+        "Email notifications",
+        "Slack integration",
+        "WhatsApp integration",
+        "API & webhooks",
+        "MCP for AI assistants",
+        "Multi-site administration",
+        "Location-specific workflows",
+        "Users & roles",
+        "Live lobby monitoring",
+        "Station offline alerts",
+        "History & reporting",
+        "Single sign-on",
+        "Security & compliance",
+        "Emergency notifications",
+        "Payment collection",
+        "Clock-in & timesheets"
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.virtualfrontdesk.com/features#features",
+      "name": "Virtual Front Desk features",
+      "numberOfItems": 41,
+      "itemListOrder": "https://schema.org/ItemListUnordered",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AI receptionist",
+          "description": "Answer common visitor questions and hand off to your team when needed.",
+          "url": "https://www.virtualfrontdesk.com/ai-receptionist"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Live video reception",
+          "description": "Visitors reach a real receptionist by video whenever they need help.",
+          "url": "https://www.virtualfrontdesk.com/video-reception"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Call queue",
+          "description": "Ring a team all at once or in order, so every visitor call gets answered.",
+          "url": "https://www.virtualfrontdesk.com/features#ai-and-live-reception"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Phone call routing",
+          "description": "Let visitors reach the right employee or team by phone from the station.",
+          "url": "https://www.virtualfrontdesk.com/features#ai-and-live-reception"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Screen sharing on calls",
+          "description": "Share your screen with visitors during a call to walk them through forms or directions.",
+          "url": "https://www.virtualfrontdesk.com/features#ai-and-live-reception"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Call hours",
+          "description": "Choose when stations can call your team and what visitors see outside those hours.",
+          "url": "https://www.virtualfrontdesk.com/features#ai-and-live-reception"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Built-in translator",
+          "description": "Help visitors and staff understand each other with the built-in translator.",
+          "url": "https://www.virtualfrontdesk.com/features#ai-and-live-reception"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Visitor sign-in & sign-out",
+          "description": "Custom sign-in forms collect the details you need, and visitors sign out when they leave.",
+          "url": "https://www.virtualfrontdesk.com/visitor-management"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "Pre-registration & QR sign-in",
+          "description": "Invite guests from Outlook or Google Calendar to check in by QR code.",
+          "url": "https://www.virtualfrontdesk.com/features#visitor-check-in"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "Calendar add-ins",
+          "description": "Hosts pre-register guests straight from an Outlook or Google Calendar invite.",
+          "url": "https://www.virtualfrontdesk.com/features#visitor-check-in"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "Documents & e-signatures",
+          "description": "Show NDAs, PDFs, and policies that visitors read and sign on screen.",
+          "url": "https://www.virtualfrontdesk.com/features#visitor-check-in"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "Badge & document printing",
+          "description": "Print visitor badges with a photo, or any document, right at the station.",
+          "url": "https://www.virtualfrontdesk.com/features#visitor-check-in"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "ID & document scanning",
+          "description": "Scan IDs and documents at the station and keep them with the visit record.",
+          "url": "https://www.virtualfrontdesk.com/features#visitor-check-in"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "Visitor screening",
+          "description": "Ask screening questions and require approval before a visitor is let in.",
+          "url": "https://www.virtualfrontdesk.com/features#visitor-check-in"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "Employee directory",
+          "description": "Help visitors find the right person, department, or team from the station.",
+          "url": "https://www.virtualfrontdesk.com/features#visitor-check-in"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "Works on your devices",
+          "description": "Run stations on iPad, Android tablets, Windows PCs, or Neat devices.",
+          "url": "https://www.virtualfrontdesk.com/devices"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "Kiosk mode",
+          "description": "Lock each device to the station app so visitors can’t leave it.",
+          "url": "https://www.virtualfrontdesk.com/features#stations-and-devices"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "Remote device management",
+          "description": "Manage and update Neat devices from anywhere with Neat Pulse.",
+          "url": "https://www.virtualfrontdesk.com/features#stations-and-devices"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "Fully customizable branding",
+          "description": "Match the station to your brand with your logo, images, or video as background.",
+          "url": "https://www.virtualfrontdesk.com/features#stations-and-devices"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "Custom station actions",
+          "description": "Add station buttons for check-in, video calls, notifications, and info.",
+          "url": "https://www.virtualfrontdesk.com/features#stations-and-devices"
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "name": "Station scheduler",
+          "description": "Set station hours and show a branded screensaver outside office hours.",
+          "url": "https://www.virtualfrontdesk.com/features#stations-and-devices"
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "name": "Multilingual stations",
+          "description": "Run stations and the dashboard in the languages your visitors speak.",
+          "url": "https://www.virtualfrontdesk.com/features#stations-and-devices"
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "name": "Websites & web apps",
+          "description": "Show a website, form, or web app right inside the station.",
+          "url": "https://www.virtualfrontdesk.com/features#stations-and-devices"
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "name": "Microsoft Teams integration",
+          "description": "Station calls ring your Teams users, call queues, or auto attendants.",
+          "url": "https://www.virtualfrontdesk.com/features#notifications-and-integrations"
+        },
+        {
+          "@type": "ListItem",
+          "position": 25,
+          "name": "SMS notifications",
+          "description": "Text hosts the moment their visitor arrives.",
+          "url": "https://www.virtualfrontdesk.com/features#notifications-and-integrations"
+        },
+        {
+          "@type": "ListItem",
+          "position": 26,
+          "name": "Email notifications",
+          "description": "Email hosts automatically when their guest signs in.",
+          "url": "https://www.virtualfrontdesk.com/features#notifications-and-integrations"
+        },
+        {
+          "@type": "ListItem",
+          "position": 27,
+          "name": "Slack integration",
+          "description": "Post arrival alerts to the right Slack channel or person.",
+          "url": "https://www.virtualfrontdesk.com/features#notifications-and-integrations"
+        },
+        {
+          "@type": "ListItem",
+          "position": 28,
+          "name": "WhatsApp integration",
+          "description": "Reach hosts on WhatsApp when their visitor checks in.",
+          "url": "https://www.virtualfrontdesk.com/features#notifications-and-integrations"
+        },
+        {
+          "@type": "ListItem",
+          "position": 29,
+          "name": "API & webhooks",
+          "description": "Send visitor, call, and station data to your systems with the API and signed webhooks.",
+          "url": "https://www.virtualfrontdesk.com/api"
+        },
+        {
+          "@type": "ListItem",
+          "position": 30,
+          "name": "MCP for AI assistants",
+          "description": "Let AI assistants look up visitor and station data through MCP, with scoped keys.",
+          "url": "https://www.virtualfrontdesk.com/api"
+        },
+        {
+          "@type": "ListItem",
+          "position": 31,
+          "name": "Multi-site administration",
+          "description": "Manage every location’s stations and settings from one dashboard.",
+          "url": "https://www.virtualfrontdesk.com/features#admin-and-reporting"
+        },
+        {
+          "@type": "ListItem",
+          "position": 32,
+          "name": "Location-specific workflows",
+          "description": "Set different visitor actions and requirements for each site or entrance.",
+          "url": "https://www.virtualfrontdesk.com/features#admin-and-reporting"
+        },
+        {
+          "@type": "ListItem",
+          "position": 33,
+          "name": "Users & roles",
+          "description": "Owner, admin, and user roles control who can change what.",
+          "url": "https://www.virtualfrontdesk.com/features#admin-and-reporting"
+        },
+        {
+          "@type": "ListItem",
+          "position": 34,
+          "name": "Live lobby monitoring",
+          "description": "View live station camera feeds to see what is happening at every entrance.",
+          "url": "https://www.virtualfrontdesk.com/features#admin-and-reporting"
+        },
+        {
+          "@type": "ListItem",
+          "position": 35,
+          "name": "Station offline alerts",
+          "description": "Get an alert as soon as a station goes offline.",
+          "url": "https://www.virtualfrontdesk.com/features#admin-and-reporting"
+        },
+        {
+          "@type": "ListItem",
+          "position": 36,
+          "name": "History & reporting",
+          "description": "Search sign-in, call, and pre-registration logs and spot trends in analytics.",
+          "url": "https://www.virtualfrontdesk.com/analytics"
+        },
+        {
+          "@type": "ListItem",
+          "position": 37,
+          "name": "Single sign-on",
+          "description": "Sign in with Microsoft, Google, or Okta, and sync teams from Azure groups.",
+          "url": "https://www.virtualfrontdesk.com/features#security-and-operations"
+        },
+        {
+          "@type": "ListItem",
+          "position": 38,
+          "name": "Security & compliance",
+          "description": "HIPAA-compliant video built on Microsoft Azure, and GDPR compliant.",
+          "url": "https://www.virtualfrontdesk.com/solutions/building-security-compliance"
+        },
+        {
+          "@type": "ListItem",
+          "position": 39,
+          "name": "Emergency notifications",
+          "description": "Push urgent alerts and instructions to station screens across your sites.",
+          "url": "https://www.virtualfrontdesk.com/features#security-and-operations"
+        },
+        {
+          "@type": "ListItem",
+          "position": 40,
+          "name": "Payment collection",
+          "description": "Send payment requests and let visitors pay securely right at the station.",
+          "url": "https://www.virtualfrontdesk.com/features#security-and-operations"
+        },
+        {
+          "@type": "ListItem",
+          "position": 41,
+          "name": "Clock-in & timesheets",
+          "description": "Staff and contractors clock in and out at the station, and timesheets are kept for you.",
+          "url": "https://www.virtualfrontdesk.com/features#security-and-operations"
+        }
+      ]
+    }
+  ]
+}
