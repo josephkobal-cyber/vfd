@@ -501,7 +501,8 @@ Full details: production/features-page/README.md
 - ~22:06 CET Section 4d09743d-…: removed broken aria-labelledby, set aria-label "All features by category".
 - ~22:07 CET Page head: hero video aspect-ratio style. Page footer: tab script (replaced later, see below).
 - ~22:09 CET JSON-LD (WebPage + BreadcrumbList + SoftwareApplication + ItemList of 41 features) via page schema field; OG image = homepage OG image (existing file, nothing uploaded).
-- ~22:12 CET Navbar v2 component (site-wide): hidden "All Features" item under Product (94e7e39f-…d87e) unhidden (class is-hidden removed) and linked to /features (was "/"). One structure serves desktop and mobile.
+- ~22:12 CET Navbar v2 component (site-wide): hidden "All Features" item under Product (94e7e39f-…d87e) unhidden (class is-hidden removed) and linked to /features (was "/"). **Correction 7 Dec:** this item is the MOBILE menu list only (classes nav_dropdown_item is-mobile).
+- 7 Dec ~00:15 CET Navbar v2 component, DESKTOP mega menu (Joe: "All Features" missing under API on desktop). The desktop Product panel is a separate structure built from "Nav / Mega link" component instances. A placeholder instance "All Features" (5dc53919-b0e5-edb6-9297-84dc89b4d9de, description "Explore every Virtual Front Desk capability") already sat after API with Show row = false and Link = "/". Set Show row = true and Link = page /features. Mobile checked on staging (iPhone 13, Playwright): "All Features" shows under API in the Product dropdown (staging published 6 Dec 22:45 UTC).
 - ~22:13 CET Footer component (site-wide): new link "All Features" → /features after API in the Product column (63495efc-7d52-504e-82e9-6d411561ea00).
 - ~22:16 CET Tabs grid bug found in the Designer snapshot (Webflow .w-tabs clearfix pseudo-elements took the first grid cell) — fixed in CSS.
 - ~22:20 CET Joe: the category menu should be anchor links with a sticky nav and scrolling content, not tabs. Rebuild:
