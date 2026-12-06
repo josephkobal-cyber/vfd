@@ -32,7 +32,7 @@ Linked cards (8): AI receptionist → /ai-receptionist · Live video reception �
 ## SEO / AI visibility
 - SEO title: "All Features: AI Reception, Visitor Check-In & More | Virtual Front Desk"
 - Meta description: "Every Virtual Front Desk feature in one place: AI and live video reception, visitor check-in, stations and devices, Teams and Slack notifications, admin, reporting and security."
-- Open Graph: title/description copied from SEO; image = existing homepage OG image https://cdn.virtualfrontdesk.com/open-graph-homepage.png (no upload; a dedicated OG image can replace it later).
+- Open Graph: title/description copied from SEO; image = dedicated features OG image https://cdn.virtualfrontdesk.com/open%20graph%20images/open-graph-virtual-front-desk-features.png (1200×630, provided by Joe, uploaded 7 Dec; was the homepage OG image). JSON-LD primaryImageOfPage points to the same file.
 - JSON-LD (Webflow page schema field): `features-schema.json` — @graph with WebPage, BreadcrumbList (Home › Features), SoftwareApplication (same facts as the homepage: AggregateOffer $29–$109/station/month, 30-day trial; featureList = 41 features), ItemList of the 41 features (name, description, url = linked page or /features#category).
 - All 41 features are real HTML text (H2 per category, H3 per feature) visible without JS: crawlable by Google and AI crawlers. Canonical is automatic.
 - Navbar Product dropdown + footer Product column link to /features (internal linking from every page). The navbar has TWO Product lists: desktop mega menu ("Nav / Mega link" instance 5dc53919-…, Show row on, 7 Dec) and mobile list (ListItem 94e7e39f-…d87e, 6 Dec).

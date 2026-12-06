@@ -25,7 +25,9 @@
       },
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://cdn.virtualfrontdesk.com/open-graph-homepage.png"
+        "url": "https://cdn.virtualfrontdesk.com/open%20graph%20images/open-graph-virtual-front-desk-features.png",
+        "width": 1200,
+        "height": 630
       }
     },
     {
