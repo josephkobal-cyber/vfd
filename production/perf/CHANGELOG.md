@@ -510,3 +510,8 @@ Full details: production/features-page/README.md
   - Native Tabs element (b3c5736e-…80222, then empty) removed.
   - CSS rewritten for sticky nav + stacked categories (mobile: sticky swipeable chip row). Footer script replaced by scroll-spy (`features-footer.html`).
   - 22:30 CET Local replica test (Playwright, 1440 px + 390 px): sticky ok, scroll-spy ok, click → smooth scroll + highlight + hash ok, no horizontal overflow.
+- ~22:45 CET Joe: the left categories don't stick; anchors must keep the category title visible.
+  - Cause: the site-wide `.u-container` class has `overflow: hidden` (confirmed on live /visitor-management), which disables `position: sticky` inside it. My first replica test didn't include that class.
+  - Fix (page CSS embed only): `#ft-browse > .u-container { overflow-x: clip; overflow-y: visible }`. Mobile anchor offset raised to navbar + 5.5rem.
+  - Replica re-test with real conditions (u-container overflow hidden, fixed 65 px navbar, --nav--height 4rem): nav sticks at 104 px (desktop) / 64 px (mobile); after a click the H2 sits 39 px under the navbar (desktop) and 23 px under the sticky chip row (mobile).
+  - Note: the Designer preview does not run page custom code, so click-scrolling there uses Webflow's default jump. Judge the click behaviour on staging.

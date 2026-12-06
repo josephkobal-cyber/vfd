@@ -42,6 +42,6 @@ Linked cards (8): AI receptionist → /ai-receptionist · Live video reception �
 - To measure after Joe publishes: PSI mobile + desktop.
 
 ## To check after publishing (staging)
-- Real navbar height on mobile → tune the chip-row offset / heading scroll offset (in the replica test the heading landed 3 px under the chip row with a 72 px navbar).
+- Navbar measured on live: fixed, 65 px, --nav--height 4rem (offsets set accordingly, 6 Dec).
 - Sticky works with the live page wrapper (no ancestor with overflow:hidden).
 - PSI mobile + desktop.

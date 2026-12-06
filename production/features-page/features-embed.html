@@ -212,6 +212,11 @@
     background: #edeff1;
     padding: 6.25rem 0;
   }
+  /* .u-container has overflow:hidden site-wide, which breaks position:sticky; clip only horizontally here */
+  #ft-browse > .u-container {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
   #ft-browse [data-ft='layout'] {
     display: grid;
     grid-template-columns: 16.3125rem minmax(0, 1fr);
@@ -449,7 +454,7 @@
       gap: 3rem;
     }
     #ft-browse [data-ft='group'] {
-      scroll-margin-top: calc(var(--ft-top) + 4.25rem);
+      scroll-margin-top: calc(var(--ft-top) + 5.5rem);
     }
     #ft-browse [data-ft='grid'] {
       grid-template-columns: repeat(2, minmax(0, 1fr));
