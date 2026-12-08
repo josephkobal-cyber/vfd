@@ -598,6 +598,22 @@ Pre-change test (live page with the same src swap + lazy + style injected by Pla
 - Images in hidden tabs/slides load when their tab/slide is shown (expected with lazy).
 Script: `evidence/home-layout-test-2026-12-08.js`.
 
+### Batch 10 — published by Joe ≈20:49 UTC · verified live 2026-12-08 ≈21:10 UTC
+
+Live "Last Published: Tue Dec 08 2026 20:49:08 GMT". Playwright on https://www.virtualfrontdesk.com/ (cache-busted), 6 s after load, then a full scroll:
+
+| Viewport | First screen | After full scroll | CLS (load / total) | Broken images | Videos playing |
+|---|---|---|---|---|---|
+| Phone (Pixel 7) | **18.0 MB** (was 165.6 MB) | **24.2 MB** (was 194.3 MB) | 0.000 / 0.019 | 0 | 11 / 11 |
+| Tablet 820×1180 | 18.5 MB | 22.8 MB | 0.015 / 0.018 | 0 | 11 / 11 |
+| Desktop 1440×900 | 19.1 MB | 23.7 MB | 0.000 / 0.002 | 0 | 11 / 11 |
+
+- 51 images now come from `/optimized/` WebP. No 4xx or failed requests for site media (the only failures are analytics and ad pixels that this test sandbox blocks).
+- Images still unloaded after scrolling are lazy images inside hidden tabs or slider slides plus the duplicate logo-marquee set. They load when shown, as expected.
+- `platform-features.png` (4.1 MB, Designer only) is not in the live HTML.
+- Biggest remaining first-screen items on phone: hero-video-1-720 11.0 MB, hero-video-2-720 2.6 MB, the Webflow-hosted "virtual-front-desk-ai-pro…" image 1.8 MB.
+- **New finding:** the two VideoPlayerV3 instances (`home_ai_vid`, `home_intro_vid`) render `poster=""`. An empty poster makes the browser request the homepage URL itself as an image, which wastes about 1.1 MB per visit (two requests of 1,047 KB and 116 KB, seen in CDP with type Image and URL `/`). Fix it as part of option 5 by giving each one a real poster. Not changed yet; waiting on Joe.
+
 ---
 
 ## /features — MCP card hidden · 2026-12-08 20:59 UTC · NOT YET PUBLISHED
