@@ -556,3 +556,17 @@ Review page: https://claude.ai/artifact/RmcmZVvT1UGVGbpc4T3AvM
 - open-graph-homepage.png stays PNG (it's the social preview).
 - Expected phone first view: 165.6 MB → about 22 MB.
 - Not in this review: player videos (option 5) and small cleanups (option 6).
+
+## Device videos round 2 — 8 Dec ≈20:55 UTC (21:55 CET) · nothing uploaded or changed
+Joe: "you can even more compress the device videos without the sound". The round-1 candidates were already audio-free, so the picture is now compressed harder too: H.264 CRF 30, veryslow preset, no audio, faststart. Review page updated (version 2, same link).
+| Video | Live | Round 1 | Round 2 | Similarity (at candidate size) |
+|---|---|---|---|---|
+| device-video-hero (shown up to 1440 px) | 6,200,787 B | 1,164,113 B (1920 px CRF 26) | 1920 px: 740,715 B | 0.982 |
+| device-video-1 | 3,024,087 B | 171,539 B | 960 px: 82,619 B | 0.994 |
+| device-video-2 | 6,132,213 B | 488,430 B | 960 px: 159,956 B | 0.975 |
+| device-video-3 | 3,194,208 B | 372,210 B | 960 px: 143,371 B | 0.990 |
+| device-video-4 | 2,178,876 B | 377,214 B | 960 px: 184,075 B | 0.993 |
+| device-video-5 | 2,443,128 B | 368,259 B | 960 px: 148,689 B | 0.994 |
+| device-video-6 | 7,812,674 B | 476,428 B | 960 px: 166,125 B | 0.988 |
+Round-2 total: 31.0 MB → 1.63 MB. Other options tried: 960 px CRF 28 (≈1.1 MB in total), 1440 px CRF 30 for the hero (503,131 B, 0.980).
+Expected phone first view, all options approved: 165.6 MB → about 20 MB.
