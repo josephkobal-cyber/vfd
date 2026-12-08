@@ -733,7 +733,7 @@ No broken images, no failing site requests, the page is no longer fetched as an 
 Scripts: `evidence/lh-local-var2.js` (builds variants), `evidence/lh-local-srv.mjs`, `evidence/lh-local-run4.mjs`. Nothing changed in Webflow or on Bunny while testing. Next step waits for Joe's decision.
 
 
-### Round 4 — fixes 1 + 2 · approved by Joe ("go ahead with 1 and 2") · Designer changes 23:00–23:20 UTC · NOT YET PUBLISHED
+### Round 4 — fixes 1 + 2 · approved by Joe ("go ahead with 1 and 2") · Designer changes 23:00–23:20 UTC · published by Joe 23:35:55 UTC · verified live 23:36 UTC
 
 Review page (side by side, before upload): https://claude.ai/artifact/S58aSvNBDJNbA8aNEYXPhN
 
@@ -754,6 +754,38 @@ Review page (side by side, before upload): https://claude.ai/artifact/S58aSvNBDJ
 - Also affects the other page that uses Partner Logos Element and wherever the 4 logo components appear (same visual result).
 
 ---
+
+### Round 4 — live check + PageSpeed · 2026-12-08 23:36–23:50 UTC · nothing changed
+
+Live check (curl + Playwright, 23:36 UTC): every round 4 change is present. Homepage HTML is down from 1,034 KB to 392 KB raw, and from 362 KB to 95 KB transferred.
+
+| Device | First view | Hero file / LCP | CLS |
+|---|---|---|---|
+| Phone (Pixel 7) | 4.34 MB | homepage-mobile-hero-951.webp, LCP 1.73 s | 0 |
+| iPhone SE | 4.26 MB | homepage-mobile-hero-640.webp | 0 |
+| Tablet / desktop | 18.6 / 18.9 MB | unchanged (phone hero not fetched) | 0 |
+
+There are no broken images and no failed requests.
+
+PageSpeed mobile, three runs by Joe (Lighthouse 13.7, Moto G Power):
+
+| Run (UTC) | Score | FCP | LCP | TBT | CLS | SI |
+|---|---|---|---|---|---|---|
+| 23:36 lft5pkjl88kziqw64rpfvn | 80 | 2.0 s | 4.9 s | 40 ms | 0 | 2.6 s |
+| 23:39 ktbodne6yl0d21uicyalzb | 78 | 2.0 s | 5.5 s | 40 ms | 0 | 2.5 s |
+| 23:40 qikil3vikpll1e5h5lq9yi | 77 | 2.0 s | 5.6 s | 40 ms | 0 | 2.6 s |
+
+Compared with round 3 (68, FCP 3.4 s, LCP 7.7 s): the score is up 9–12 points, FCP is 1.4 s faster and LCP is 2–2.8 s faster.
+
+Real-user data (CrUX, 28 days, includes days before these fixes): LCP 3 s, FCP 2.3 s, CLS 0, TTFB 1 s. Core Web Vitals assessment: failed, because LCP 3 s is above the 2.5 s limit.
+
+LCP breakdown (run 3): TTFB 10 ms · load delay 120 ms · load duration 990 ms · render delay 10 ms. The hero is now found early. The simulated 5.6 s comes from Slow 4G bandwidth that is shared with:
+- the 1.88 MB `virtual-front-desk-ai-promo.png`, a CSS background on `.neat_card_6_col.cc-clear_display.cc_size`; PSI estimates a 1,194 KiB saving
+- about 1.5 MB of autoplay device videos.
+
+The total page weight is 4,356 KiB.
+
+Local Lighthouse 12 on the live HTML (3 runs each): live 89–93, ai-promo as WebP 88–91, lazy device videos 91, both 90–91, with LCP 3.0–3.6 s in every variant. The local harness doesn't reproduce PSI's bandwidth sharing on this page, so these numbers are not used as evidence for fix 3.
 
 ## /features — MCP card hidden · 2026-12-08 20:59 UTC · NOT YET PUBLISHED
 
