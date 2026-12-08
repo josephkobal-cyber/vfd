@@ -3,6 +3,25 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Design only: nothing on Webflow or Bunny has changed for this page.
 
+## 8 Dec 2026 ~19:50 CET — Dedicated Microsoft Teams FAQ item (Joe: VFD has a native Teams integration)
+
+- **Teams item** (`3977:2762`), now item 2 directly under "What integrations…":
+  - Question: "Does Virtual Front Desk integrate with Microsoft Teams?"
+  - The answer says it is a **native** integration: calls and SMS go straight into Teams, there is no separate app or third-party connector, and users can sign in with Microsoft and sync from Azure groups.
+  - Link: Book a demo.
+- **Highlight:** turned on the item's existing hidden "Tag 2" pill (`3977:2768`) and labelled it "Native integration". It sits next to the FAQ pill and uses the design's own light blue tag style.
+- **Slack/WhatsApp:** moved out into their own item (`3979:57`, item 3): "Can I get visitor alerts in Slack or WhatsApp?" → Contact sales.
+- **FAQ now has 9 items, in this order:**
+  1. Integrations overview
+  2. Microsoft Teams
+  3. Slack/WhatsApp
+  4. Connect
+  5. Developer
+  6. Calendars
+  7. Security
+  8. Build your own
+  9. Not listed
+
 ## 8 Dec 2026 ~19:36 CET — FAQ section added to "INTEGRATIONS · OPTION 2"
 
 - **What:** I cloned the Visitor Management FAQ section (`3558:46284`, page `3382:8684`) into
