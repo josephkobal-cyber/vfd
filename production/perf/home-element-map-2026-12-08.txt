@@ -1,0 +1,71 @@
+# Homepage element map — 8 Dec 2026 (page 67581630da28ae25cc79b084)
+# Rollback: set src back to the 'before' value and remove the loading attribute (none of these had one before).
+
+## Images (DOM img, set_attributes)
+element_id | before src | after src | loading
+fccaae60-3500-19d5-203f-dea233607f95 | https://cdn.virtualfrontdesk.com/neat-frame.png | https://cdn.virtualfrontdesk.com/optimized/neat-frame.webp | eager (unchanged)
+5ecad0bf-9fe9-eacb-6162-60b9f12f8cdd | https://cdn.virtualfrontdesk.com/neat-frame.png | https://cdn.virtualfrontdesk.com/optimized/neat-frame.webp | eager (unchanged)
+8539f0bd-3281-5541-7633-bf4e8167c00d | https://cdn.virtualfrontdesk.com/ai-bubble-3.png | https://cdn.virtualfrontdesk.com/optimized/ai-bubble-3.webp | lazy (added)
+8a6fa849-8e41-d1de-91b7-79b322deaaec | https://cdn.virtualfrontdesk.com/ai-bubble-4.png | https://cdn.virtualfrontdesk.com/optimized/ai-bubble-4.webp | lazy (added)
+1f2755b4-685c-a944-bf48-ee88009b15af | https://cdn.virtualfrontdesk.com/virtual-fornt-desk-professional-offices-solution.jpg | https://cdn.virtualfrontdesk.com/optimized/virtual-fornt-desk-professional-offices-solution.webp | lazy (added)
+1f2755b4-685c-a944-bf48-ee88009b15bd | https://cdn.virtualfrontdesk.com/virtual-front-desk-healthcare-solution.jpg | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-healthcare-solution.webp | lazy (added)
+1f2755b4-685c-a944-bf48-ee88009b15cb | https://cdn.virtualfrontdesk.com/public-agencies-virtual-front-desk-2.jpg | https://cdn.virtualfrontdesk.com/optimized/public-agencies-virtual-front-desk-2.webp | lazy (added)
+1f2755b4-685c-a944-bf48-ee88009b15d9 | https://virtualfrontdesk.b-cdn.net/virtual-fornt-desk-visitor-badge-solution.png | https://cdn.virtualfrontdesk.com/optimized/virtual-fornt-desk-visitor-badge-solution.webp | lazy (added)
+1f2755b4-685c-a944-bf48-ee88009b15e7 | https://cdn.virtualfrontdesk.com/coworking-virtual-front-desk.jpg | https://cdn.virtualfrontdesk.com/optimized/coworking-virtual-front-desk.webp | lazy (added)
+1f2755b4-685c-a944-bf48-ee88009b15f5 | https://cdn.virtualfrontdesk.com/virtual-fornt-desk-hospitality-solution.jpg | https://cdn.virtualfrontdesk.com/optimized/virtual-fornt-desk-hospitality-solution.webp | lazy (added)
+1f2755b4-685c-a944-bf48-ee88009b1603 | https://cdn.virtualfrontdesk.com/retail-environment-virtual-front-desk.jpg | https://cdn.virtualfrontdesk.com/optimized/retail-environment-virtual-front-desk.webp | lazy (added)
+1f2755b4-685c-a944-bf48-ee88009b1611 | https://cdn.virtualfrontdesk.com/virtual-fornt-desk-government-support.jpg | https://cdn.virtualfrontdesk.com/optimized/virtual-fornt-desk-government-support.webp | lazy (added)
+1f2755b4-685c-a944-bf48-ee88009b161f | https://cdn.virtualfrontdesk.com/outdoor-stations-virtual-front-desk.jpg | https://cdn.virtualfrontdesk.com/optimized/outdoor-stations-virtual-front-desk.webp | lazy (added)
+246bf53a-9709-9a46-5936-b5adb81dacda | https://cdn.virtualfrontdesk.com/virtual-front-desk-partnership-with-neat.png | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-partnership-with-neat.webp | lazy (added)
+d314af11-8b58-f6c6-bd61-d5ba7e1dcac9 | https://cdn.virtualfrontdesk.com/virtual-front-desk-all-in-one-virtual-reception-platform.jpg | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-all-in-one-virtual-reception-platform.webp | lazy (added)
+0fb83add-68b4-3c44-af39-1c85151b0c79 | https://cdn.virtualfrontdesk.com/virtual-front-desk-sign-in-workflow.jpg | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-sign-in-workflow.webp | lazy (added)
+36f6d1ce-7460-4083-fa52-f22a5fa79da3 | https://cdn.virtualfrontdesk.com/virtual-front-desk-application-ui.jpg | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-application-ui.webp | lazy (added)
+99e80779-6877-44cd-99a9-59dc0be0ad31 | https://cdn.virtualfrontdesk.com/virtual-front-desk-application-ui-1.jpg | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-application-ui-1.webp | lazy (added)
+eb7bda2d-2332-48fb-55fe-adeeb1e30728 | https://cdn.virtualfrontdesk.com/virtual-front-desk-application-ui-2.jpg | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-application-ui-2.webp | lazy (added)
+061b9f2f-0570-eb92-51bc-83d25094116a | https://cdn.virtualfrontdesk.com/team-integration-virtual-front-desk.jpg | https://cdn.virtualfrontdesk.com/optimized/team-integration-virtual-front-desk.webp | lazy (added)
+a32cfd26-8eb1-4cbd-6164-b5331cc74fcb | https://cdn.virtualfrontdesk.com/virtual-front-desk-core-features.png | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-core-features.webp | lazy (added)
+6d64ac1c-efa9-239f-d1fb-070bae50b99f | https://cdn.virtualfrontdesk.com/virtual-front-desk-ai-agent-1.png | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-ai-agent-1.webp | lazy (added)
+5ea00b7d-723b-1354-000d-b556c99084d3 | https://cdn.virtualfrontdesk.com/virtual-front-desk-ai-agent-2.png | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-ai-agent-2.webp | lazy (added)
+c2c04df1-8ba7-0ecc-ce6d-f19df0d3f83a | https://cdn.virtualfrontdesk.com/virtual-front-desk-ai-agent-3.png | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-ai-agent-3.webp | lazy (added)
+8c19e199-78ca-31c0-b049-453a7e9427b3 | https://cdn.virtualfrontdesk.com/virtual-front-desk-live-streaming-1.png | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-live-streaming-1.webp | lazy (added)
+8c19e199-78ca-31c0-b049-453a7e9427b6 | https://cdn.virtualfrontdesk.com/virtual-front-desk-live-streaming-2.png | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-live-streaming-2.webp | lazy (added)
+8c19e199-78ca-31c0-b049-453a7e9427b9 | https://cdn.virtualfrontdesk.com/virtual-front-desk-live-streaming-3.png | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-live-streaming-3.webp | lazy (added)
+01eae596-5ee2-6335-6502-28da2f7db83c | https://cdn.virtualfrontdesk.com/manufacturing-signing-nda-virtual-front-desk.jpg | https://cdn.virtualfrontdesk.com/optimized/manufacturing-signing-nda-virtual-front-desk.webp | lazy (added)
+a4d9ffa6-e5d2-cf66-5dc9-43cb120e92f8 | https://cdn.virtualfrontdesk.com/badge-printing-virtual-front-desk.jpg | https://cdn.virtualfrontdesk.com/optimized/badge-printing-virtual-front-desk.webp | lazy (added)
+02fd9da9-915f-3870-9f89-eec330245ae4 | https://cdn.virtualfrontdesk.com/virtual-front-desk-scanner-feature.jpg | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-scanner-feature.webp | lazy (added)
+9b06e1e1-270b-b78d-f0dc-ce8b0fdb5fe0 | https://cdn.virtualfrontdesk.com/vfd-stripe-integrated-pos.png | https://cdn.virtualfrontdesk.com/optimized/vfd-stripe-integrated-pos.webp | lazy (added)
+9e808c3c-ce21-a4f0-3839-abc6498ed0d0 | https://cdn.virtualfrontdesk.com/vfd-pos-terminal.png | https://cdn.virtualfrontdesk.com/optimized/vfd-pos-terminal.webp | lazy (added)
+b000a2d9-8f45-2ee8-5f46-81ccc5b901f6 | https://cdn.virtualfrontdesk.com/vfd-send-payment-request-to-pos.png | https://cdn.virtualfrontdesk.com/optimized/vfd-send-payment-request-to-pos.webp | lazy (added)
+fcf8961e-b71c-d268-6573-9ca15948d0f7 | https://cdn.virtualfrontdesk.com/vfd-mobile-application.jpg | https://cdn.virtualfrontdesk.com/optimized/vfd-mobile-application.webp | lazy (added)
+1ab6bdd4-77b9-f684-68a4-062b865a6fba | https://cdn.virtualfrontdesk.com/iframe-feature-1-virtual-front-desk.jpg | https://cdn.virtualfrontdesk.com/optimized/iframe-feature-1-virtual-front-desk.webp | lazy (added)
+1ab6bdd4-77b9-f684-68a4-062b865a6fbe | https://cdn.virtualfrontdesk.com/iframe-feature-2-virtual-front-desk.jpg | https://cdn.virtualfrontdesk.com/optimized/iframe-feature-2-virtual-front-desk.webp | lazy (added)
+1ab6bdd4-77b9-f684-68a4-062b865a6fc2 | https://cdn.virtualfrontdesk.com/iframe-feature-3-virtual-front-desk.jpg | https://cdn.virtualfrontdesk.com/optimized/iframe-feature-3-virtual-front-desk.webp | lazy (added)
+1ab6bdd4-77b9-f684-68a4-062b865a6fc6 | https://cdn.virtualfrontdesk.com/iframe-feature-4-virtual-front-desk.jpg | https://cdn.virtualfrontdesk.com/optimized/iframe-feature-4-virtual-front-desk.webp | lazy (added)
+1ab6bdd4-77b9-f684-68a4-062b865a6fca | https://cdn.virtualfrontdesk.com/iframe-feature-5-virtual-front-desk.jpg | https://cdn.virtualfrontdesk.com/optimized/iframe-feature-5-virtual-front-desk.webp | lazy (added)
+1ab6bdd4-77b9-f684-68a4-062b865a6fce | https://cdn.virtualfrontdesk.com/airport-embed-frame-virtual-front-desk.jpg | https://cdn.virtualfrontdesk.com/optimized/airport-embed-frame-virtual-front-desk.webp | lazy (added)
+87269949-65b3-d0a8-fa57-61fd842b23d9 | https://cdn.virtualfrontdesk.com/virtual-front-desk-slack-integration-1.jpg | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-slack-integration-1.webp | lazy (added)
+41515565-8bf9-9969-2414-47053e2eab98 | https://cdn.virtualfrontdesk.com/virtual-front-desk-slack-integration.jpg | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-slack-integration.webp | lazy (added)
+9265a205-5d13-4194-9020-15f06a358e15 | https://cdn.virtualfrontdesk.com/virtual-front-desk-sms-for-microsoft-teams.jpg | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-sms-for-microsoft-teams.webp | lazy (added)
+a6317e5d-f437-ad2d-27b8-48fb49f9f07c | https://cdn.virtualfrontdesk.com/virtual-front-desk-sms-for-microsoft-teams-1.jpg | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-sms-for-microsoft-teams-1.webp | lazy (added)
+4fb14b23-8c7b-fe00-34d1-3f684fe8dc5f | https://cdn.virtualfrontdesk.com/virtual-front-desk-outlook-integration.png | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-outlook-integration.webp | lazy (added)
+4fb14b23-8c7b-fe00-34d1-3f684fe8dc62 | https://cdn.virtualfrontdesk.com/virtual-front-desk-google-integration.png | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-google-integration.webp | lazy (added)
+e2c89313-c91d-6d21-524b-c25c98af3cf0 | https://cdn.virtualfrontdesk.com/virtual-front-desk-whatsapp-integration.png | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-whatsapp-integration.webp | lazy (added)
+43e1cb0a-3aca-9143-8041-ae0874ba885c | https://cdn.virtualfrontdesk.com/why-choose-virtual-front-desk.png | https://cdn.virtualfrontdesk.com/optimized/why-choose-virtual-front-desk.webp | lazy (added)
+f8b0cef9-d852-7a55-aafd-786bfa371cd5 | https://cdn.virtualfrontdesk.com/ms-teams-display.jpg | https://cdn.virtualfrontdesk.com/optimized/ms-teams-display.webp | lazy (added)
+fda7b529-7365-2514-e3ee-64755b0eb052 | https://cdn.virtualfrontdesk.com/virtual-front-desk-all-in-one-platform.jpg | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-all-in-one-platform.webp | lazy (added)
+e4033c42-9b56-b306-9a90-8e83754fb680 | https://cdn.virtualfrontdesk.com/virtual-front-desk-all-features.jpg | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-all-features.webp | lazy (added)
+
+## Videos (component Global / Video / Native, prop Src 3af8067e-5083-d649-3d73-07ef8c7e6bca)
+element_id | before | after
+e48bf4fa-fe07-1001-4333-81dda5314d0c | https://cdn.virtualfrontdesk.com/Hero-video-2.mp4 | https://cdn.virtualfrontdesk.com/optimized/hero-video-2-720.mp4
+4470dba7-5337-4e0e-d926-11b91dd157e3 | https://cdn.virtualfrontdesk.com/Hero-video-1.mp4 | https://cdn.virtualfrontdesk.com/optimized/hero-video-1-720.mp4
+b140420f-1f3e-b388-8203-cfc43428e9d7 | https://cdn.virtualfrontdesk.com/virtual-front-desk-device-video-hero.mp4 | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-device-video-hero.mp4
+6d3a2bf5-ffb3-c94b-7f4c-6580627b6d06 | https://cdn.virtualfrontdesk.com/virtual-front-desk-device-video-1.mp4 | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-device-video-1.mp4
+6a121677-ed6c-d026-1151-4d408463d6a7 | https://cdn.virtualfrontdesk.com/virtual-front-desk-device-video-2.mp4 | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-device-video-2.mp4
+80b87aa8-cf82-cefa-ed27-9191cee7ded1 | https://cdn.virtualfrontdesk.com/virtual-front-desk-device-video-3.mp4 | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-device-video-3.mp4
+b38e5a23-0803-064c-0fd4-01603082c8c1 | https://cdn.virtualfrontdesk.com/virtual-front-desk-device-video-4.mp4 | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-device-video-4.mp4
+df0a5692-5661-e6e9-e93c-df0b67580912 | https://cdn.virtualfrontdesk.com/virtual-front-desk-device-video-5.mp4 | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-device-video-5.mp4
+fa9abf44-5d2f-1646-f195-2e85fad5412c | https://cdn.virtualfrontdesk.com/virtual-front-desk-device-video-6.mp4 | https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-device-video-6.mp4
+
+## Page head code
+before: home-head-original-2026-12-08.html  after: home-head-new-2026-12-08.html (reserved-space <style> appended at the end)

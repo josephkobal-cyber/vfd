@@ -525,14 +525,14 @@ Full details: production/features-page/README.md
 
 Trigger: Jeff reported the homepage loads very poorly on mobile.
 
-## Baseline — PageSpeed mobile, 8 Dec 19:28 UTC (20:28 CET), Joe
+## Baseline — PageSpeed mobile, 8 Dec, report time 7:28 PM as shown in the report (time zone not shown), Joe
 Report: https://pagespeed.web.dev/analysis/https-virtualfrontdesk-com/9vggw6c6bypk3pznlh025g?form_factor=mobile
 - Lab: Performance 92, FCP 3.4 s, LCP 3.4 s, TBT 60 ms, CLS 0.025, **Speed Index 24.2 s**. Accessibility 92, Best Practices 100.
 - Field (real users): Core Web Vitals **failed** (LCP 3 s).
 - Flagged: render-blocking 1,010 ms; image delivery could save about 20,506 KiB; total payload 100,170 KiB; images without width/height; more than 4 preconnects; 33 KiB unused CSS.
 - Local Lighthouse 12 mobile, 3 runs: 57 / 42 / 60. CLS reached 0.279 in one run. LCP element is a text `<p>`.
 
-## Analysis — 8 Dec ≈19:30–20:20 UTC · nothing changed
+## Analysis — 8 Dec, finished before 19:40 UTC (20:40 CET) · nothing changed
 - A phone with no interaction downloads **165.6 MB** (194.3 MB after scrolling the whole page). Breakdown:
   - Hero videos: 92.5 MB. Hero-video-1.mp4 is 75 MB (1080×1920, 36 Mbps, shown 115/170/310 px wide); Hero-video-2.mp4 is 17 MB. Phones download both.
   - 6 device videos: 24.2 MB (1920×1080 with a near-empty audio track, shown 360–425 px).
@@ -540,7 +540,7 @@ Report: https://pagespeed.web.dev/analysis/https-virtualfrontdesk-com/9vggw6c6by
 - The VideoPlayerV3 videos (home_ai_vid 38.2 MB, home_intro_vid 83.5 MB) have `preload="auto"` and `poster=""`, but they did not download in the headless test.
 - CookieYes is render-blocking but stays first (legal).
 
-## Review prepared — 8 Dec 20:40 UTC (21:40 CET) · nothing uploaded or changed
+## Review prepared — 8 Dec ≈19:40 UTC (≈20:40 CET) · nothing uploaded or changed (time corrected)
 Review page: https://claude.ai/artifact/RmcmZVvT1UGVGbpc4T3AvM
 
 | Item | Live | Candidate | Similarity |
@@ -557,7 +557,7 @@ Review page: https://claude.ai/artifact/RmcmZVvT1UGVGbpc4T3AvM
 - Expected phone first view: 165.6 MB → about 22 MB.
 - Not in this review: player videos (option 5) and small cleanups (option 6).
 
-## Device videos round 2 — 8 Dec ≈20:55 UTC (21:55 CET) · nothing uploaded or changed
+## Device videos round 2 — 8 Dec ≈19:45 UTC (≈20:45 CET) · nothing uploaded or changed (time corrected)
 Joe: "you can even more compress the device videos without the sound". The round-1 candidates were already audio-free, so the picture is now compressed harder too: H.264 CRF 30, veryslow preset, no audio, faststart. Review page updated (version 2, same link).
 | Video | Live | Round 1 | Round 2 | Similarity (at candidate size) |
 |---|---|---|---|---|
@@ -570,3 +570,30 @@ Joe: "you can even more compress the device videos without the sound". The round
 | device-video-6 | 7,812,674 B | 476,428 B | 960 px: 166,125 B | 0.988 |
 Round-2 total: 31.0 MB → 1.63 MB. Other options tried: 960 px CRF 28 (≈1.1 MB in total), 1440 px CRF 30 for the hero (503,131 B, 0.980).
 Expected phone first view, all options approved: 165.6 MB → about 20 MB.
+
+## Approved by Joe — 8 Dec ≈19:46 UTC (≈20:46 CET)
+"hero 720, devices and images approved, go ahead" (hero-video-1 720 px CRF 23; device videos round 2; the 43 new WebP images).
+
+## Batch 10 — homepage changes · 8 Dec 19:47–20:40 UTC (20:47–21:40 CET) · Status: NOT YET PUBLISHED (Joe publishes)
+Element map with every before/after value (rollback): `home-element-map-2026-12-08.txt`. Head code backup: `home-head-original-2026-12-08.html`, new: `home-head-new-2026-12-08.html`.
+
+| Time UTC (CET) | # | Change | Where | Scope | Before (rollback) → After |
+|---|---|---|---|---|---|
+| 19:47:01–19:47:38 (20:47) exact | 10.1 | 51 approved files uploaded to Bunny `optimized/`: hero-video-1-720.mp4, 7 device videos, 43 WebP. 404 checked before each PUT (none existed, nothing overwritten); all PUT 201; every CDN copy sha256-identical to the local file | Bunny storage zone website-images-and-video | — | — |
+| ≈20:05 (21:05) | 10.2 | 2 hero videos → optimized | Global / Video / Native instances e48bf4fa… (Hero-video-2), 4470dba7… (Hero-video-1), prop Src | homepage only (instance overrides) | `Hero-video-2.mp4` → `optimized/hero-video-2-720.mp4`; `Hero-video-1.mp4` → `optimized/hero-video-1-720.mp4` |
+| ≈20:05 (21:05) | 10.3 | 7 device videos → optimized (no audio, CRF 30) | Global / Video / Native instances (see map), prop Src | homepage only | `virtual-front-desk-device-video-{hero,1…6}.mp4` → `optimized/` same names |
+| ≈20:38 (21:38) | 10.4 | Reserved image space: `<style>` with aspect-ratio rules (by optimized src, `!important` because `.card_image.cc-small-radius` etc. set aspect-ratio:auto) appended after the existing code | Homepage → Page settings → Custom code → Head | homepage only | original head (backup file) → original + style block |
+| ≈20:39 (21:39) | 10.5 | 51 images → `optimized/*.webp`; `loading="lazy"` on 49 (not on the 2 Neat Frame hero images, first screen) | 51 DOM img elements on the page (none in components) | homepage only | old Bunny PNG/JPG src, no loading attribute → see map |
+
+Not changed:
+- width/height attributes. Tested: the site CSS sets only width (or fixed boxes), so height attributes stretched 5–47 images per breakpoint. The aspect-ratio style (10.4) reserves the space instead.
+- cta-bg and profiles images (inside components, not on the review list); the open-graph image.
+- VideoPlayerV3 videos (option 5).
+- Found in the Designer, not by me: a new img `virtual-front-desk-platform-features.png` (4.1 MB, element f6825fe7-4225-2c36-1f3d-bdf19fea9774) that is not on the live site yet. It will go live with the next publish. Left untouched, flagged to Joe.
+- Uploaded but not used on the page: optimized/neat-frame-bot-virtual-front-desk.webp (the image is not on the homepage; harmless).
+
+Pre-change test (live page with the same src swap + lazy + style injected by Playwright, phone/tablet/desktop):
+- Final layout identical (only 1–3 px rounding).
+- With image downloads held back, every lazy image keeps its final height (0 unreserved, was 31–33 per breakpoint).
+- Images in hidden tabs/slides load when their tab/slide is shown (expected with lazy).
+Script: `evidence/home-layout-test-2026-12-08.js`.
