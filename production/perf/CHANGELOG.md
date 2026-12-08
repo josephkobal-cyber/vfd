@@ -597,3 +597,12 @@ Pre-change test (live page with the same src swap + lazy + style injected by Pla
 - With image downloads held back, every lazy image keeps its final height (0 unreserved, was 31–33 per breakpoint).
 - Images in hidden tabs/slides load when their tab/slide is shown (expected with lazy).
 Script: `evidence/home-layout-test-2026-12-08.js`.
+
+---
+
+## /features — MCP card hidden · 2026-12-08 20:59 UTC · NOT YET PUBLISHED
+
+- Joe asked to hide the "MCP for AI assistants" card in Notifications & integrations. His class with `display: none` didn't work because the page style `#ft-browse [data-ft='card'] { display: flex }` uses an ID selector, which outranks any class.
+- Change: Webflow element settings, **Visibility → Hidden** on the Link block `ce49d4be-98e9-daf6-677d-2aaed2530ec3` (page 6b15d074373379e3f208fec1, href /api). A hidden element is left out of the published HTML entirely, so no CSS fight.
+- Rollback: select the card in the Navigator → Settings → Visibility → Visible (or set_visibility true on that element id).
+- The /api page itself and the "API & webhooks" card are untouched.
