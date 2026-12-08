@@ -3,7 +3,37 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Design only: nothing on Webflow or Bunny has changed for this page.
 
-## 8 Dec 2026 ~20:30 CET — Integration detail page (PDP) template: Microsoft Teams
+## 8 Dec 2026 ~21:30 CET — Teams page rebuilt (v2) in VFD's own dark visual language; v1 removed
+
+- **Joe's feedback on v1:** poor UI, weak UX thinking, a white hero under a dark navbar, and Envoy was meant as content/structure reference only.
+- **v1 removed:** my rejected frame `3983:57` is deleted. It was my own work; none of Joe's frames were affected.
+- **Before rebuilding,** I studied the live site (visitor-management, api, home). The language is:
+  - Black pages under the dark navbar, with a dashed dot-matrix pattern.
+  - Geist Mono tag pills, big white Manrope headlines, green CTAs.
+  - Dark `#1a1a1a` tiles, numbered step cards, a green CTA band, and a dark FAQ.
+  - The API page is the closest sibling to an integration page.
+- **v2:** "INTEGRATION · MICROSOFT TEAMS (v2)" (`3991:103`), 1440 × ~7360, at v1's old position.
+  - Built from clones of the API page (`3570:1262`) sections. Only copy, icons and the hero visual changed.
+- **Structure follows the visitor's questions:**
+  1. **Navbar + hero** "Answer visitors right inside Microsoft Teams", with Start Free Trial and Talk to our team.
+     - The hero visual `3994:108` replaces the API code windows (hidden, not deleted).
+     - It shows the Teams "Virtual Front Desk is calling you" glass window (from the VM laptop visual, scaled up), a "Lobby station · Visitor is calling" status pill, and a glass visitor SMS chip.
+  2. **How it works:** the API diagram re-labelled, with stations on the left (video calls, visitor SMS, lobby station, team sign-in) → Virtual Front Desk → Microsoft Teams on the right (answer video calls, reply to SMS, sign in with Microsoft).
+     - Teams and Microsoft logos replace the API icons.
+     - It's followed by 3 "What your team gets" cards.
+  3. **Built for IT** chapter, with 4 tiles: Microsoft sign-in, Azure group sync, Native integration, SOC 2 certified (Type 1, as stated in the site footer).
+  4. **Getting started:** 4 steps (trial → connect Teams → choose who answers → go live).
+  5. **Green CTA band:** "Answer your next visitor in Microsoft Teams".
+  6. **Dark FAQ:** 5 Teams questions. The answer bodies still need writing.
+  7. **More integrations:** Slack, WhatsApp, Outlook Calendar, Google Calendar, with logos.
+  8. **Footer.**
+- **To verify with the product team:**
+  - Setup steps 2–3 (admin consent, choosing who answers).
+  - "Desktop / Mobile / Web" chips.
+  - The SOC 2 Type 1 wording.
+  - FAQ answers.
+
+## 8 Dec 2026 ~20:30 CET — Integration detail page (PDP) template: Microsoft Teams (v1, rejected and removed at ~21:30)
 
 - **What:** new frame "INTEGRATION PAGE · MICROSOFT TEAMS (TEMPLATE)" (`3983:57`), 1440 wide.
   - It sits 400px to the right of Option 2, at the same y.
