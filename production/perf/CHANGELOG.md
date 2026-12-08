@@ -519,3 +519,40 @@ Full details: production/features-page/README.md
   - Replica re-test with real conditions (u-container overflow hidden, fixed 65 px navbar, --nav--height 4rem): nav sticks at 104 px (desktop) / 64 px (mobile); after a click the H2 sits 39 px under the navbar (desktop) and 23 px under the sticky chip row (mobile).
   - Note: the Designer preview does not run page custom code, so click-scrolling there uses Webflow's default jump. Judge the click behaviour on staging.
 - ~22:55 CET Joe: menu still scrolls with the content. Test with the real site CSS (live /visitor-management page, features section + current CSS + script injected, Playwright 1440 px and 390 px): the nav stays fixed at 104 px / 64 px while scrolling 200 → 2,400 px into the section; scroll-spy follows (screenshot scratchpad inject-1440.png). Only ancestor with non-visible overflow is the u-container, now clip/visible. Likely Joe's Designer view still had the earlier CSS (needs a reload), or the Designer canvas differs; check on webflow.io staging.
+
+---
+# Homepage (/) mobile speed — started 8 Dec 2026
+
+Trigger: Jeff reported the homepage loads very poorly on mobile.
+
+## Baseline — PageSpeed mobile, 8 Dec 19:28 UTC (20:28 CET), Joe
+Report: https://pagespeed.web.dev/analysis/https-virtualfrontdesk-com/9vggw6c6bypk3pznlh025g?form_factor=mobile
+- Lab: Performance 92, FCP 3.4 s, LCP 3.4 s, TBT 60 ms, CLS 0.025, **Speed Index 24.2 s**. Accessibility 92, Best Practices 100.
+- Field (real users): Core Web Vitals **failed** (LCP 3 s).
+- Flagged: render-blocking 1,010 ms; image delivery could save about 20,506 KiB; total payload 100,170 KiB; images without width/height; more than 4 preconnects; 33 KiB unused CSS.
+- Local Lighthouse 12 mobile, 3 runs: 57 / 42 / 60. CLS reached 0.279 in one run. LCP element is a text `<p>`.
+
+## Analysis — 8 Dec ≈19:30–20:20 UTC · nothing changed
+- A phone with no interaction downloads **165.6 MB** (194.3 MB after scrolling the whole page). Breakdown:
+  - Hero videos: 92.5 MB. Hero-video-1.mp4 is 75 MB (1080×1920, 36 Mbps, shown 115/170/310 px wide); Hero-video-2.mp4 is 17 MB. Phones download both.
+  - 6 device videos: 24.2 MB (1920×1080 with a near-empty audio track, shown 360–425 px).
+  - About 50 images: about 49 MB, all eager, served at 1,180–2,880 px but shown at 360–440 px.
+- The VideoPlayerV3 videos (home_ai_vid 38.2 MB, home_intro_vid 83.5 MB) have `preload="auto"` and `poster=""`, but they did not download in the headless test.
+- CookieYes is render-blocking but stays first (legal).
+
+## Review prepared — 8 Dec 20:40 UTC (21:40 CET) · nothing uploaded or changed
+Review page: https://claude.ai/artifact/RmcmZVvT1UGVGbpc4T3AvM
+
+| Item | Live | Candidate | Similarity |
+|---|---|---|---|
+| Hero-video-1 (recommended) | 77,034,029 B | 720 px CRF 23, no audio, faststart: 11,494,799 B | 0.961 |
+| Hero-video-1 options | | 720 px CRF 20: 18,508,775 B / 540 px CRF 23: 6,652,998 B | 0.972 / 0.950 |
+| Hero-video-2 | 17,672,815 B | already on Bunny: optimized/hero-video-2-720.mp4, 2,749,586 B | 0.979 |
+| device-video-hero (shown up to 1440 px) | 6,200,787 B | 1920 px CRF 26, no audio: 1,164,113 B (1280 px option 656,585 B, 0.980) | 0.988 |
+| device-video-1…6 | 3.02 / 6.13 / 3.19 / 2.18 / 2.44 / 7.81 MB | 1280 px CRF 26, no audio: 172 / 488 / 372 / 377 / 368 / 476 KB | 0.992 / 0.973 / 0.990 / 0.992 / 0.995 / 0.988 |
+| 43 new images → WebP q90 (at most 2× largest display size) | 40.4 MB | 2.43 MB | 0.939–0.998 (3 grainy solution photos < 0.96) |
+| 10 images with approved WebP already in optimized/ | 12.1 MB | 1.05 MB | approved earlier |
+
+- open-graph-homepage.png stays PNG (it's the social preview).
+- Expected phone first view: 165.6 MB → about 22 MB.
+- Not in this review: player videos (option 5) and small cleanups (option 6).
