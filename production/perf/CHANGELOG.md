@@ -670,6 +670,28 @@ Review page: https://claude.ai/artifact/L8RSArxdqTKmFmx1794MJb
   - Page head CSS: `@media (max-width:767px){.hero_image_wrap_wrap{display:none!important}.hero_mobile_img{display:block!important;width:77%;max-width:340px;height:auto;aspect-ratio:951/1164;order:-1;margin:0 auto 33px}}.hero_mobile_img{display:none}`.
 - **Mock on the live page:** Pixel 7 and iPhone SE look like Joe's frame. Tablet at 820 px is unchanged.
 
+### Round 3 — mobile hero image · approved by Joe ("go ahead") · Designer changes 22:24–22:35 UTC · NOT YET PUBLISHED
+
+| Time (UTC) | # | Change | Where | Before → after | Rollback |
+|---|---|---|---|---|---|
+| 22:24:31 | 12.1 | Uploaded `optimized/homepage-mobile-hero.webp` (280 KB, 951×1164, alpha). 404 checked first; CDN bytes identical. | Bunny | new file | — |
+| ≈22:27 | 12.2 | Hero videos load only at 768 px and up | Homepage · Global / Video / Native `e48bf4fa-fe07-1001-4333-81dda5314d0c` (hero-video-2) and `4470dba7-5337-4e0e-d926-11b91dd157e3` (hero-video-1) → prop **Media** | `all` → `(min-width: 768px)` | Set Media back to `all` |
+| ≈22:29 | 12.3 | Phone hero image added | Homepage · new DOM `<picture data-hero-mobile="1">` `a8e5bdae-1e43-df1c-4ada-679a7c38b877`, directly after `.hero_image_wrap_wrap` `8a58ed92-…` | `<source media="(max-width: 767px)" srcset="…/optimized/homepage-mobile-hero.webp">` + `<img>` with a 1×1 transparent placeholder src, width 951, height 1164, fetchpriority high. Desktop and tablet download nothing. | Delete the picture element |
+| ≈22:33 | 12.4 | Phone-only style appended to the homepage head code (everything above it unchanged) | Homepage → Custom code → Head | `picture[data-hero-mobile]{display:none}` + at ≤767px: hide `.hero_image_wrap_wrap`, show the picture (order -1, 77% wide, max 340px, centred, 33px gap) | Paste `home-head-before-round3-2026-12-08.html` back. New version: `home-head-round3-2026-12-08.html` |
+
+**Test before publish:** the live HTML with the exact new markup injected (`evidence/home-mobile-hero-test-2026-12-08.js`).
+
+| Viewport | First view | Hero videos | Phone image | CLS | LCP |
+|---|---|---|---|---|---|
+| Pixel 7 | **5.4 MB** (was 18.0) | none | 273 KB | 0.000 | the hero image at 0.8 s |
+| iPhone SE | 5.3 MB | none | yes | 0.000 | 0.5 s |
+| 767 px | 5.3 MB | none | yes | 0.000 | 0.5 s |
+| Tablet 820 px | unchanged | both play | not downloaded | 0.002 | — |
+| Desktop 1440 | unchanged | both play | not downloaded | 0.000 | — |
+
+- The phone figure does not yet include items 11.2–11.3 (player Preload none + posters). Those only show up once published.
+- Still downloaded on phones but hidden: `neat-frame.webp` (83 KB, eager inside the hidden card). Left as is because it is small.
+
 ---
 
 ## /features — MCP card hidden · 2026-12-08 20:59 UTC · NOT YET PUBLISHED

@@ -1,0 +1,102 @@
+<meta property="og:url" content="https://www.virtualfrontdesk.com" />
+
+<!-- CSS overwrights for native Webfloe silde element-->
+<style>
+  /* Helps stretching inside each slide */
+  .client-slider,
+  .slider-mask,
+  .w-slide,
+  .slider-slide {
+    height: auto;
+  }
+/* Hide cloned nav dots (show only the first 16) */
+.client-slider .w-slider-nav .w-slider-dot:nth-child(n+17) {
+  display: none !important;
+}
+
+/* remove margin-based spacing */
+.client-review-card { margin-right: 0 !important; }
+
+/* add spacing via slide padding instead */
+.client-slider .w-slide { padding-right: 1rem; box-sizing: border-box; }
+
+  .client-review-card {
+    width: auto;
+  }
+</style>
+
+<!-- Clones the 16-slide sequence multiple times before Webflow initializes the slider, and hides nav dots beyond the first 16. -->
+<style>
+  /* Show only the first 16 nav dots, hide the cloned dots */
+  .client-slider .w-slider-nav .w-slider-dot:nth-child(n+17) {
+    display: none !important;
+  }
+</style>
+
+<script>
+(function () {
+  var SLIDER_SELECTOR = '.client-slider';
+  var REPEAT_COPIES = 3;            // clones of the full 16-slide sequence
+  var CLONE_CLASS = 'wf-seq-clone';
+
+  function cloneSequence(sliderEl) {
+    if (!sliderEl || sliderEl.getAttribute('data-wf-seqcloned') === '1') return;
+
+    var mask = sliderEl.querySelector('.w-slider-mask');
+    if (!mask) return;
+
+    // Avoid double cloning
+    if (mask.querySelector('.' + CLONE_CLASS)) {
+      sliderEl.setAttribute('data-wf-seqcloned', '1');
+      return;
+    }
+
+    var originals = Array.prototype.slice.call(mask.querySelectorAll('.w-slide'));
+    if (!originals.length) return;
+
+    // Append full sequence REPEAT_COPIES times
+    for (var r = 0; r < REPEAT_COPIES; r++) {
+      for (var i = 0; i < originals.length; i++) {
+        var c = originals[i].cloneNode(true);
+        c.classList.add(CLONE_CLASS);
+        c.setAttribute('aria-hidden', 'true');
+        mask.appendChild(c);
+      }
+    }
+
+    sliderEl.setAttribute('data-wf-seqcloned', '1');
+  }
+
+  function init() {
+    var sliders = document.querySelectorAll(SLIDER_SELECTOR);
+    if (!sliders || !sliders.length) return false;
+
+    for (var i = 0; i < sliders.length; i++) cloneSequence(sliders[i]);
+    return true;
+  }
+
+  // Run ASAP; if slider isn't in DOM yet, observe until it appears
+  if (!init()) {
+    var obs = new MutationObserver(function () {
+      if (init()) obs.disconnect();
+    });
+    obs.observe(document.documentElement, { childList: true, subtree: true });
+  }
+})();
+</script>
+<!-- AI popup replaces the hero "Try talking to our agent" button (3 Dec 2026) -->
+<style>.btn_main_wrap:has(#ai-agent){display:none!important}</style>
+<style>/* homepage: reserve image space before lazy images load (8 Dec 2026) */
+img[src$="/optimized/ai-bubble-3.webp"],img[src$="/optimized/ai-bubble-4.webp"]{aspect-ratio:750/724!important}
+img[src$="/optimized/neat-frame.webp"]{aspect-ratio:800/1612!important}
+img[src$="/optimized/virtual-front-desk-application-ui-1.webp"],img[src$="/optimized/virtual-front-desk-application-ui-2.webp"],img[src$="/optimized/virtual-front-desk-application-ui.webp"]{aspect-ratio:820/690!important}
+img[src$="/optimized/airport-embed-frame-virtual-front-desk.webp"],img[src$="/optimized/badge-printing-virtual-front-desk.webp"],img[src$="/optimized/iframe-feature-1-virtual-front-desk.webp"],img[src$="/optimized/iframe-feature-2-virtual-front-desk.webp"],img[src$="/optimized/iframe-feature-3-virtual-front-desk.webp"],img[src$="/optimized/iframe-feature-4-virtual-front-desk.webp"],img[src$="/optimized/iframe-feature-5-virtual-front-desk.webp"],img[src$="/optimized/manufacturing-signing-nda-virtual-front-desk.webp"],img[src$="/optimized/vfd-mobile-application.webp"],img[src$="/optimized/vfd-pos-terminal.webp"],img[src$="/optimized/vfd-send-payment-request-to-pos.webp"],img[src$="/optimized/vfd-stripe-integrated-pos.webp"],img[src$="/optimized/virtual-front-desk-ai-agent-1.webp"],img[src$="/optimized/virtual-front-desk-ai-agent-2.webp"],img[src$="/optimized/virtual-front-desk-ai-agent-3.webp"],img[src$="/optimized/virtual-front-desk-google-integration.webp"],img[src$="/optimized/virtual-front-desk-live-streaming-1.webp"],img[src$="/optimized/virtual-front-desk-live-streaming-2.webp"],img[src$="/optimized/virtual-front-desk-live-streaming-3.webp"],img[src$="/optimized/virtual-front-desk-outlook-integration.webp"],img[src$="/optimized/virtual-front-desk-scanner-feature.webp"],img[src$="/optimized/virtual-front-desk-slack-integration-1.webp"],img[src$="/optimized/virtual-front-desk-slack-integration.webp"],img[src$="/optimized/virtual-front-desk-sms-for-microsoft-teams-1.webp"],img[src$="/optimized/virtual-front-desk-sms-for-microsoft-teams.webp"],img[src$="/optimized/virtual-front-desk-whatsapp-integration.webp"]{aspect-ratio:850/672!important}
+img[src$="/optimized/why-choose-virtual-front-desk.webp"]{aspect-ratio:1082/873!important}
+img[src$="/optimized/virtual-front-desk-sign-in-workflow.webp"]{aspect-ratio:1082/1205!important}
+img[src$="/optimized/ms-teams-display.webp"],img[src$="/optimized/virtual-front-desk-all-in-one-platform.webp"]{aspect-ratio:1242/644!important}
+img[src$="/optimized/team-integration-virtual-front-desk.webp"]{aspect-ratio:1718/984!important}
+</style>
+<style>/* homepage: phone hero image instead of hero videos (8 Dec 2026) */
+picture[data-hero-mobile]{display:none}
+@media (max-width:767px){.hero_image_wrap_wrap{display:none!important}picture[data-hero-mobile]{display:block;order:-1;width:77%;max-width:340px;margin:0 auto 33px}picture[data-hero-mobile] img{display:block;width:100%;height:auto;aspect-ratio:951/1164}}
+</style>
