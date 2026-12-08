@@ -732,6 +732,27 @@ No broken images, no failing site requests, the page is no longer fetched as an 
 
 Scripts: `evidence/lh-local-var2.js` (builds variants), `evidence/lh-local-srv.mjs`, `evidence/lh-local-run4.mjs`. Nothing changed in Webflow or on Bunny while testing. Next step waits for Joe's decision.
 
+
+### Round 4 — fixes 1 + 2 · approved by Joe ("go ahead with 1 and 2") · Designer changes 23:00–23:20 UTC · NOT YET PUBLISHED
+
+Review page (side by side, before upload): https://claude.ai/artifact/S58aSvNBDJNbA8aNEYXPhN
+
+| Time (UTC) | # | Change | Where | Before → after | Rollback |
+|---|---|---|---|---|---|
+| 23:00:26 | 13.1 | 23 new files on Bunny `optimized/`. 404 checked first, sha256 identical through the CDN, SVG served with brotli. Files: `homepage-mobile-hero-480/640/800/951.webp` (45/77/116/162 KB, q78, alpha) and 19 svgo-optimised logos (`logo-microsoft-partner`, `logo-neat`, `badge-app-store`, `badge-google-play`, `logo-customer-01…15`). Copies in `evidence/round4-logos/`. | Bunny | new files | — |
+| ≈23:03 | 13.2 | Phone hero becomes responsive | Homepage · picture source `152dd796-4990-e7f8-9c6e-9102fdd78743` | `srcset` = the single 951 px file → 480w/640w/800w/951w; added `sizes="min(77vw, 340px)"` | Set `srcset` back to `https://cdn.virtualfrontdesk.com/optimized/homepage-mobile-hero.webp` and remove `sizes` |
+| ≈23:05 | 13.3 | Phone-only preload of the hero, first line after og:url in the homepage head code | Homepage → Custom code → Head | `<link rel="preload" as="image" media="(max-width: 767px)" imagesrcset=… imagesizes=… fetchpriority="high">` | Paste `home-head-round3-2026-12-08.html` back. New version: `home-head-round4-2026-12-08.html` |
+| ≈23:08 | 13.4 | Hero logos as image files: new DOM `<img class="logo_wrap_img cc_stretch_fix">` after the SVG, SVG set to **Hidden** (Webflow leaves hidden elements out of the published HTML) | Components: Logo / Microsoft `4cf38136…` (img `80dd6f18-1790-b097-6788-171ad5c91ae9`, svg `4cf38136-…-ad03`); Logo / Neat `0e516e03…` (img `bce21b61-9f89-9712-b690-eba176e2fb7c`, svg `…-4953`); Logo / Apple Store `61df78cb…` (img `85e11635-8614-ea56-9588-d3bc75e3408c`, svg `…-e7db`); Logo / Play Store `96863d1c…` (img `eda4fa1e-29c9-27bd-2a55-ffb6d7144ef2`, svg `03266280-49a2-d8a7-e486-a4f51c0805f7`) | inline SVG (124 / 18.5 / 15 / 8 KB) → `<img>` with alt text and width/height | Per component: set the SVG Visible, delete the img |
+| ≈23:12–23:18 | 13.5 | Customer logo strip: 30 images (15 logos × 2 loop copies) with `loading="lazy"`, 30 SVGs set to Hidden. The Airlines for America Image was already an image and is untouched. | Component Global / Loop / Logos `d1b27f4c-ea0f-6985-0d6b-71321de2fe94` (used inside Partner Logos Element, 2 instances on the site). New img ids: copy A `a6b2f4eb, e8e38335, 4d3b5b0e, d0d4451b, bce4a738, 94c0aa10, a20495ac, f522eba4, ff9df08b, 3b2cd82e, 39a1cdde, 140baa7f, c88ec873, 70d5a467, 2d2b2254`; copy B `061c82b3, 63986fdf, 73a4cadd, 1123c89f, 0d22ea00, c2fbef48, cb324020, a57acab7, 0c7e2b53, 3e293a99, ec75f6e8, 6211ec0b, 2fe34ca6, 420d3011, bc33c815` (prefixes) | inline SVG ≈340 KB → img | Set the 30 SVGs Visible, delete the 30 imgs (query style `logo_wrap_img` + tag img inside the component) |
+
+**Alt text added** (the SVGs had none, so the Microsoft and store links had no accessible name): Microsoft Solutions Partner · Neat Official Partner · Download on the App Store · Get it on Google Play · Los Angeles Metro · City of Tampa · Government of Canada · Ricoh · EmergeOrtho · Ports America · City of Palo Alto · Allstate · Siemens · Levi's · Grant Thornton · University of Kentucky · Neat · MasterCraft · CCM (each "… logo").
+
+**Tests before publish:**
+- Visual: svgo-only pixel difference mean ≤ 0.64/255 per logo; inline vs image differs only in edge anti-aliasing (checked by eye on the 4 highest).
+- Layout (`evidence/home-logo-swap-test-2026-12-08.js`, live HTML with the exact new markup): every logo the same width × height at 1440, 820 and Pixel 7; same page height; no broken images.
+- Lab score (local Lighthouse, see round 3 entry): fixes 1 + 2 = 78–81, LCP 4.3–4.5 s, vs 53–63 / 7.3 s live. Expected HTML ≈ 1034 → ≈ 390 KB raw.
+- Also affects the other page that uses Partner Logos Element and wherever the 4 logo components appear (same visual result).
+
 ---
 
 ## /features — MCP card hidden · 2026-12-08 20:59 UTC · NOT YET PUBLISHED
