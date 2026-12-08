@@ -3,6 +3,20 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Design only: nothing on Webflow or Bunny has changed for this page.
 
+## 8 Dec 2026 ~22:20 CET — Copy filled in Joe's "INTEGRATIONS · OPTION 3" Teams PDP (text only)
+
+- Joe asked for the About and Benefits copy in his own PDP frame (`3999:2901`). I changed **only these two text nodes**. Joe's heading, tag, visual and layout are untouched.
+- **About** (`4002:6680`, was "Lorem ispum..."): "Virtual Front Desk integrates natively with Microsoft Teams. When a visitor taps Call at a lobby station, the video call rings straight in Teams, so your team answers in the app they already use, from the office or from home. Send calls to individual employees, call queues or auto attendants. There is no separate app to install and no third-party connector to maintain."
+- **Benefits** (`4006:6753`, was placeholder bullets): 5 bullets, still a single bulleted text node.
+  - Answer lobby video calls in Microsoft Teams, from any location
+  - Route calls to individual users, call queues or auto attendants
+  - Reply to visitor text messages without leaving Teams
+  - Sign in with Microsoft and sync users from Azure groups
+  - No extra app or third-party connector to install or maintain
+- **Layout:** both text nodes now wrap at 751 px, the width of Joe's title, using fixed width and auto height. The Header frame grows from 245 to 365 px.
+- **Copy sources:** the live /features Teams card (users, call queues, auto attendants) and the earlier native-integration FAQ (SMS, Microsoft sign-in, Azure groups).
+- **To verify with the product team:** that SMS replies are handled from inside Teams.
+
 ## 8 Dec 2026 ~21:30 CET — Teams page rebuilt (v2) in VFD's own dark visual language; v1 removed
 
 - **Joe's feedback on v1:** poor UI, weak UX thinking, a white hero under a dark navbar, and Envoy was meant as content/structure reference only.
