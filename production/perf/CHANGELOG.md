@@ -614,6 +614,37 @@ Live "Last Published: Tue Dec 08 2026 20:49:08 GMT". Playwright on https://www.v
 - Biggest remaining first-screen items on phone: hero-video-1-720 11.0 MB, hero-video-2-720 2.6 MB, the Webflow-hosted "virtual-front-desk-ai-pro…" image 1.8 MB.
 - **New finding:** the two VideoPlayerV3 instances (`home_ai_vid`, `home_intro_vid`) render `poster=""`. An empty poster makes the browser request the homepage URL itself as an image, which wastes about 1.1 MB per visit (two requests of 1,047 KB and 116 KB, seen in CDP with type Image and URL `/`). Fix it as part of option 5 by giving each one a real poster. Not changed yet; waiting on Joe.
 
+### Round 3 — videos · review prepared 2026-12-08 ≈21:30 UTC · NOTHING CHANGED YET
+
+Joe: "lets optimize the videos, but on mobile in the hero I would use a static image (I will prepare the image)".
+Review page: https://claude.ai/artifact/L8RSArxdqTKmFmx1794MJb
+
+- **Measured on phone (Pixel 7), first view 18.0 MB:**
+  - hero-video-1-720 11.0 MB (shows at 115×205 px)
+  - hero-video-2-720 2.6 MB (shows at 97×172 px)
+  - `virtual-front-desk-ai-promo.png` 1.9 MB: a CSS background on `neat_card_6_col.cc-clear_display.cc_size` in the shared CSS. WebP q90 test = 143 KB. Not part of this round.
+- **Hero video display size:** at most 310×550 CSS px at 1440 and 1920 wide, 216×384 at 1024, and 166×295 at 800.
+- **Proposed changes:**
+  1. Phone hero:
+     - Set the **Global / Video / Native** Media prop to `(min-width: 768px)` on both hero video instances (it is `all` today), so phones download no hero video.
+     - Add Joe's static image, shown at 767 px and below. The Neat Frame + video composition is hidden there.
+     - Waits on Joe's image, and both go in together.
+  2. **VideoPlayerV3 players** `home_ai_vid` and `home_intro_vid`:
+     - Poster = each video's first frame as a 1600×900 WebP (106 KB / 71 KB). Fixes the `poster=""` re-download of the page.
+     - Preload auto → none (same as /ai-receptionist).
+     - AI video → the already-approved `optimized/virtual-front-desk-ai-receptionist.mp4`.
+  3. **Product feature video:** 83.5 MB → 25.5 MB candidate (1080p30 H.264, audio kept, SSIM 0.975 over the full 2:48).
+  4. **Hero video 1 on desktop, optional:**
+
+     | Version | Size | SSIM at 720p |
+     |---|---|---|
+     | Live (CRF 23) | 11.5 MB | 0.956 |
+     | CRF 26 | 7.65 MB | 0.941 |
+     | CRF 28 | 5.5 MB | 0.925 |
+
+     I suggest keeping the live version.
+- **Estimate:** phone first view 18.0 → ≈4.5 MB.
+
 ---
 
 ## /features — MCP card hidden · 2026-12-08 20:59 UTC · NOT YET PUBLISHED
