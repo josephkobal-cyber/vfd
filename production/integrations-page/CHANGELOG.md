@@ -3,6 +3,37 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Design only: nothing on Webflow or Bunny has changed for this page.
 
+## 8 Dec 2026 ~20:30 CET — Integration detail page (PDP) template: Microsoft Teams
+
+- **What:** new frame "INTEGRATION PAGE · MICROSOFT TEAMS (TEMPLATE)" (`3983:57`), 1440 wide.
+  - It sits 400px to the right of Option 2, at the same y.
+  - It's modelled on Envoy's app pages and built with the vfd-feature-cards skill.
+- **Sections, top to bottom:**
+  1. **Header** (white):
+     - "← All integrations" breadcrumb.
+     - App icon tile with the Teams logo.
+     - "Microsoft Teams by Virtual Front Desk".
+     - Tags: "Native integration" (green) and "Communication".
+     - One-line pitch.
+     - Buttons cloned from the site: "Book a demo" and "Contact sales".
+  2. **Overview** (white):
+     - Explainer visual `3985:69`: Lobby station (Neat Frame, "Call reception") → Teams hub → "Anna Lee answered · Video call in Teams" and "Visitor SMS".
+     - "About the integration" and "Benefits" (6 checks).
+     - Right sidebar: Category, Works with, Requirements, Resources, Support.
+  3. **How it works with Teams** (`#EDEFF1`): 3 feature cards.
+     - "Answer video calls in Teams": reuses the existing MacBook "is calling you" visual from the VM page card `3576:59912`.
+     - "Reply to visitor SMS" (`3985:115`): new Teams chat visual with a "Reply sent as SMS" toast.
+     - "Microsoft sign-in & Azure groups" (`3985:232`): new synced-groups visual with a "Sign in with Microsoft" button.
+  4. **FAQ** (`3983:250`): cloned from the Option 2 FAQ, 3 Teams questions.
+  5. **More integrations:** Slack, WhatsApp, Outlook Calendar, and Microsoft sign-in cards cloned from Option 2.
+  6. **Footer:** cloned.
+- **Not touched:** Option 1, Option 2, and the VM page. All other elements are clones.
+- **To verify with the product team:**
+  - Sidebar "Requirements" (Microsoft 365 with Teams, VFD admin access).
+  - The setup FAQ wording (admin connects the Microsoft 365 tenant, approves access, chooses recipients).
+  - Whether "Stations on Neat devices" belongs under "Works with".
+  - Resource link targets.
+
 ## 8 Dec 2026 ~19:50 CET — Dedicated Microsoft Teams FAQ item (Joe: VFD has a native Teams integration)
 
 - **Teams item** (`3977:2762`), now item 2 directly under "What integrations…":
