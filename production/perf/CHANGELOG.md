@@ -692,6 +692,46 @@ Review page: https://claude.ai/artifact/L8RSArxdqTKmFmx1794MJb
 - The phone figure does not yet include items 11.2–11.3 (player Preload none + posters). Those only show up once published.
 - Still downloaded on phones but hidden: `neat-frame.webp` (83 KB, eager inside the hidden card). Left as is because it is small.
 
+
+### Round 3 — published by Joe 22:30:27 UTC · verified live 22:36 UTC · PageSpeed mobile score DROPPED 92 → 68
+
+**Live check (Playwright, 22:36 UTC):** all of 11.1–12.4 are in the published HTML.
+
+| Viewport | First view | After scroll | LCP element | CLS | Notes |
+|---|---|---|---|---|---|
+| Pixel 7 | **4.67 MB** (was 18.0) | 8.39 MB | phone hero image | 0.000 / 0.019 | no hero video requests; image 289 px wide |
+| iPhone SE | 4.67 MB | 8.39 MB | phone hero image | 0.000 / 0.027 | |
+| Tablet 820 | 18.79 MB | 21.75 MB | neat-frame.webp | 0.029 / 0.033 | hero videos play; phone image not downloaded |
+| Desktop 1440 | 19.11 MB | 22.36 MB | neat-frame.webp | 0.000 / 0.002 | unchanged |
+
+No broken images, no failing site requests, the page is no longer fetched as an image (empty poster fixed).
+
+**PageSpeed mobile (Joe's link, captured 22:31 UTC):** 68 (was 92). FCP 3.4 s (same), **LCP 7.7 s (was 3.4)**, TBT 60 ms, CLS 0, SI 3.4 s (was 24.2), payload 4,778 KiB (was 100,170).
+
+**Why it dropped:** before, the largest element on the phone first screen was the headline text, which paints with the page (LCP = FCP = 3.4 s). The new hero image is now the LCP element, and Lighthouse waits for it.
+- It is 274 KB at 951 px while shown at 505 px on the test phone.
+- It sits 279 KB deep in the HTML, behind 208 KB of inline logo SVG, so it is found late.
+- It downloads at the same time as 1.9 MB ai-promo.png and seven autoplay device videos (≈1.5 MB).
+
+**Why the HTML is 1 MB:** 147 inline SVGs = 838 KB.
+- The Microsoft partner logo SVG is 124 KB and appears 2×.
+- The customer logo marquee is duplicated, with each logo 16–30 KB.
+- The Neat logo is 18 KB and the App Store badge 14 KB.
+
+**Lab tests (Lighthouse 12, mobile, real hostname mapped to a local server, 2 runs each):**
+
+| Variant | Score | FCP | LCP | Bytes |
+|---|---|---|---|---|
+| A · live as is | 53–63 | 3.5 s | 7.3 s | 4.7 MB |
+| P · + head preload of the hero only | 63–64 | 3.5 s | 7.3 s | 4.7 MB |
+| S · responsive hero 480/640/800/951 w (q78, 46–166 KB) + preload | 67–72 | 3.5 s | 4.8–5.8 s | 4.5 MB |
+| SV · S + ai-promo WebP + lazy device videos | 66–70 | 3.5 s | 5.1–6.1 s | **1.2 MB** |
+| G · logos as image files instead of inline SVG | 68–70 | **2.2 s** | 6.1 s | 4.6 MB (HTML 319 → 65 KB) |
+| SG · S + G | **78–81** | 2.2 s | 4.3–4.5 s | 4.4 MB |
+| SVG · all of the above | 77–91 | 2.2 s | 2.7–4.9 s | **1.0 MB** |
+
+Scripts: `evidence/lh-local-var2.js` (builds variants), `evidence/lh-local-srv.mjs`, `evidence/lh-local-run4.mjs`. Nothing changed in Webflow or on Bunny while testing. Next step waits for Joe's decision.
+
 ---
 
 ## /features — MCP card hidden · 2026-12-08 20:59 UTC · NOT YET PUBLISHED
