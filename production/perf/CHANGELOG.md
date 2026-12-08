@@ -645,6 +645,31 @@ Review page: https://claude.ai/artifact/L8RSArxdqTKmFmx1794MJb
      I suggest keeping the live version.
 - **Estimate:** phone first view 18.0 → ≈4.5 MB.
 
+### Round 3 — approved by Joe ≈22:05 UTC ("2 and 3 approved, keep hero live, 767 is fine") · Designer changes · NOT YET PUBLISHED
+
+| Time (UTC) | # | Change | Where | Before → after | Rollback |
+|---|---|---|---|---|---|
+| 22:11:23–22:11:25 | 11.1 | Uploaded 3 files to Bunny `optimized/`. 404 checked first; CDN bytes identical (sha256). | Bunny | `virtual-front-desk-ai-receptionist-poster.webp` (106 KB), `virtual-front-desk-product-feature-video-poster.webp` (71 KB), `virtual-front-desk-product-feature-video.mp4` (25.5 MB) | Files are new; originals untouched |
+| ≈22:14 | 11.2 | AI Receptionist player | Homepage · Global / VideoPlayerV3 `38499124-679f-2383-7ecf-b456e262d64d` (ID home_ai_vid) | Poster URL `""` → `…/optimized/virtual-front-desk-ai-receptionist-poster.webp`; Preload auto → none; Video URL `…/Virtual%20Front%20Desk%20-%20AI%20Receptionist.mp4` → `…/optimized/virtual-front-desk-ai-receptionist.mp4` | Poster `""`, Preload `auto`, old URL |
+| ≈22:14 | 11.3 | Product Feature player | Homepage · Global / VideoPlayerV3 `8797c093-091d-8506-13a8-f39127152173` (ID home_intro_vid) | Poster `""` → `…/optimized/virtual-front-desk-product-feature-video-poster.webp`; Preload auto → none; Video URL `…/Virtual Front Desk - Product Feature Video_6.mp4` → `…/optimized/virtual-front-desk-product-feature-video.mp4` | Poster `""`, Preload `auto`, old URL |
+
+- Hero video 1 stays as it is live (Joe).
+- Not touched: a third VideoPlayerV3 instance in the Designer (`dbbf6ead-…`, `home_neat_video.webm`). It is not in the live HTML.
+
+### Round 3 — mobile hero image (Joe's design, Figma `4014:22785`) · prepared ≈22:40 UTC · waiting for Joe's OK
+
+- **Source:** Joe's export frame "homepage-mobile-hero" `4014:33404` (317×388, transparent).
+  - Rendered at 3× (951×1164) through a temporary scaled clone, which was deleted straight after. Joe's frames were not changed.
+- **Fade:** the bottom fade from Joe's design (Rectangle 12 gradient) is baked into the alpha channel: opaque to 45% of the height, then linear to transparent at 98%.
+  - It works on any dark background, with no CSS mask needed.
+- **Encode:** WebP q90 with alpha = 280 KB (PSNR 44.8 dB vs lossless).
+- **Plan for Webflow:**
+  - Video / Native Media prop `all` → `(min-width: 768px)` on both hero video instances.
+    - Tested: no requests at 767 px and below, normal playback at 768 px and above (needs the site's viewport meta, which is present).
+  - A new `<img class="hero_mobile_img">` after `.hero_image_wrap_wrap`.
+  - Page head CSS: `@media (max-width:767px){.hero_image_wrap_wrap{display:none!important}.hero_mobile_img{display:block!important;width:77%;max-width:340px;height:auto;aspect-ratio:951/1164;order:-1;margin:0 auto 33px}}.hero_mobile_img{display:none}`.
+- **Mock on the live page:** Pixel 7 and iPhone SE look like Joe's frame. Tablet at 820 px is unchanged.
+
 ---
 
 ## /features — MCP card hidden · 2026-12-08 20:59 UTC · NOT YET PUBLISHED
