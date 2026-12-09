@@ -11,3 +11,4 @@ Live check, 9 Dec: `/integrations` and `/integrations/microsoft-teams` both retu
 ## Answers
 
 1. **First launch:** the overview page plus the Microsoft Teams detail page. Other integrations come later.
+2. **All 12 integrations get their own detail page.** Each one is designed in Figma first, from Joe's Teams PDP, without images. The content is prepared now: see `CONTENT.md`, sourced from help.virtualfrontdesk.com, the knowledge base and the site.
