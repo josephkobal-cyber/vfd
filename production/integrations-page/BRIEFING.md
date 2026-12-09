@@ -35,3 +35,4 @@ Live check, 9 Dec: `/integrations` and `/integrations/microsoft-teams` both retu
 8. **Fact check:** build now with the current text and check the ⚠ items before Joe publishes. The open list lives in CONTENT.md.
 9. **CTAs:** hard-coded on the template page, with no CMS fields. Start free trial → `/free-demo-trial`, Contact sales → `/contact-us`, Privacy Policy → `/privacy-policy`.
 10. **More integrations row:** a `Related integrations` multi-reference field pointing to its own collection, with 3 hand-picked items per page, filled from CONTENT.md. The template page shows it as a native nested Collection List.
+11. **SEO:** add `SEO title` and `Meta description` (about 150 characters) fields, and Claude writes all 12. They're bound in the template page's native SEO settings. The Open Graph image comes from Image 1.
