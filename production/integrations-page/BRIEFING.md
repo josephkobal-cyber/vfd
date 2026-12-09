@@ -38,3 +38,8 @@ Live check, 9 Dec: `/integrations` and `/integrations/microsoft-teams` both retu
 11. **SEO:** add `SEO title` and `Meta description` (about 150 characters) fields, and Claude writes all 12. They're bound in the template page's native SEO settings. The Open Graph image comes from Image 1.
 12. **Linking:** add "Integrations" → `/integrations` to the main nav dropdown and to the footer, both shared components edited in the Designer.
     - Not chosen for now: re-pointing the homepage Teams button (it stays on `#ms_integration`), cross-links with /api and /neat, and a link from /features.
+13. **Images for the first build:**
+    - The 12 partner logos are exported from Figma as SVG into Webflow Assets.
+    - Image 1 gets a neutral placeholder (logo on brand background) so preview looks complete; Joe swaps it later.
+    - Image 2–4 fields are created now and left empty.
+    - Standing rule: Joe sees all logos and placeholders side by side before anything is uploaded.
