@@ -20,3 +20,12 @@ Live check, 9 Dec: `/integrations` and `/integrations/microsoft-teams` both retu
 5. **URLs:** the overview is at `/integrations`, and each detail page is at `/integrations/<slug>`.
    - Slugs: microsoft-teams, slack, whatsapp, outlook-calendar, google-calendar, okta, microsoft-entra-id, stripe-terminal, neat, rest-api, webhooks, mcp.
    - From now on, Joe wants questions as cards with suggested answers.
+6. **Categories (front end):** works like /features. A sticky category list sits on the left; clicking a category scrolls the right-hand content to that category's group.
+   **Build plan, Webflow-native with no custom code** (the live /features page uses a custom code embed with `data-ft` CSS and a scroll script; this page won't):
+   - CMS: one `Category` **option field** with 5 options: Communication, Calendars, Sign-in, Hardware & payments, Developers.
+     - Add an `Order` number field for sorting inside a group.
+   - Page: 5 static sections with IDs (`#communication`, `#calendars`, `#sign-in`, `#hardware-payments`, `#developers`).
+     - Each section holds a native Collection List filtered by Category and sorted by Order. That's 5 lists, well under Webflow's per-page limit.
+   - Left nav: a native sticky column (position: sticky) holding 5 link blocks with link type "Section".
+     - Webflow scrolls smoothly to the section and applies its native **Current** state (`w--current`) to the link while that section is in view. The active highlight is styled in the Designer, with no script.
+   - A reference collection was not chosen: it would need nested lists (plan limits), and element IDs can't be bound to CMS fields. With 5 fixed categories it isn't worth it.
