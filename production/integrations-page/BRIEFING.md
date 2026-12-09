@@ -34,3 +34,4 @@ Live check, 9 Dec: `/integrations` and `/integrations/microsoft-teams` both retu
    - Before publishing, the ⚠ lines in CONTENT.md must be checked: 8 open items covering Teams auto attendants and plan, Slack/WhatsApp card lines, the Entra prerequisite, API key roles and the webhook event list.
 8. **Fact check:** build now with the current text and check the ⚠ items before Joe publishes. The open list lives in CONTENT.md.
 9. **CTAs:** hard-coded on the template page, with no CMS fields. Start free trial → `/free-demo-trial`, Contact sales → `/contact-us`, Privacy Policy → `/privacy-policy`.
+10. **More integrations row:** a `Related integrations` multi-reference field pointing to its own collection, with 3 hand-picked items per page, filled from CONTENT.md. The template page shows it as a native nested Collection List.
