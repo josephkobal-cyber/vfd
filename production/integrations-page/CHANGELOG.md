@@ -181,3 +181,27 @@ Text layers only; no layout, size or style changes. The Teams frame 3999:2901 gr
 **Review images:**
 - review-teams-text-2026-12-09.png (before left, after right).
 - review-overview-cards-2026-12-09.png.
+
+## 9 Dec 2026 · 19:48 UTC — Webflow CMS collection "Integrations" created (not published)
+- **Collection:** id `6b19b088ae44d27fbbc564f1`, slug `integrations` (template URL `/integrations/<slug>`).
+- **Fields (22 custom), with Webflow field IDs:**
+  - Category (Option, required) `76ae5e6f…` with options Communication · Calendars · Sign-in · Hardware & payments · Developers
+  - Order (Number) `25cebc7d…`
+  - Card line `052bab55…`
+  - Breadcrumb label `fee06626…`
+  - H1 `70b7cec6…`
+  - About heading `e5c1faaf…`
+  - About body (RichText) `b7347ab3…`
+  - Benefits (RichText) `c048e169…`
+  - Requirement 1 `2b6aa3a0…`
+  - Requirement 2 `c066e5b5…`
+  - Plan `b7683121…`
+  - User guide (Link) `ff61eb01…`
+  - Partner website (Link) `99f90013…`
+  - Logo (Link, Bunny) `449248e7…`
+  - Logo for dark background (Link, Bunny) `3ed2ab64…`
+  - Image 1–4 (Link, Bunny): `68e9f8b2…`, `ef613665…`, `27314f6f…`, `7bfa815b…`
+  - Related integrations (MultiReference → Integrations) `63f27064…`
+  - SEO title `109d3d08…`
+  - Meta description `c5cad0ca…`
+- **Rollback:** delete the collection in Webflow → CMS. Nothing references it yet.
