@@ -51,3 +51,29 @@ Live check, 9 Dec: `/integrations` and `/integrations/microsoft-teams` both retu
       - The later 4-image slider uses the same embed per slide.
     - The Open Graph image (updates answer 11): Webflow's OG binding only accepts Image fields, so `og:image` is set in the template page's head custom code using the `{Image 1}` field.
     - Logos: see answer 16.
+16. **Logos from Bunny too.** `Logo` and `Logo for dark background` are Link fields pointing to SVGs at cdn.virtualfrontdesk.com/optimized/integrations/, shown with the same CMS embed pattern. Every image on these pages is served from Bunny.
+
+### CMS collection "Integrations" — draft schema (from answers 1–16)
+| Field | Type | Notes |
+|---|---|---|
+| Name | Plain text (built-in) | e.g. Microsoft Teams |
+| Slug | built-in | see answer 5 |
+| Category | Option | Communication · Calendars · Sign-in · Hardware & payments · Developers |
+| Order | Number | sort within category |
+| Card line | Plain text | overview card + hero sub line |
+| Breadcrumb label | Plain text | |
+| H1 | Plain text | |
+| About heading | Plain text | |
+| About body | Rich text | |
+| Benefits | Rich text | 5 bullets |
+| Requirement 1 / 2 | Plain text | sidebar checks |
+| Plan | Plain text | |
+| User guide | Link | help.virtualfrontdesk.com article |
+| Partner website | Link | |
+| Logo | Link (Bunny SVG) | cards |
+| Logo for dark background | Link (Bunny SVG) | hero tile, optional, falls back to Logo |
+| Image 1–4 | Link (Bunny) | Image 1 = placeholder now; 2–4 for slider later |
+| Related integrations | Multi-reference → Integrations | 3 hand-picked |
+| SEO title | Plain text | |
+| Meta description | Plain text | ~150 chars |
+| MCP item | — | kept as **draft** |
