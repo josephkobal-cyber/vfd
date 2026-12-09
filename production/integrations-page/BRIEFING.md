@@ -43,3 +43,5 @@ Live check, 9 Dec: `/integrations` and `/integrations/microsoft-teams` both retu
     - Image 1 gets a neutral placeholder (logo on brand background) so preview looks complete; Joe swaps it later.
     - Image 2–4 fields are created now and left empty.
     - Standing rule: Joe sees all logos and placeholders side by side before anything is uploaded.
+13b. **Joe: placeholder images must load from Bunny** (cdn.virtualfrontdesk.com/optimized/). Bunny upload rules apply: new files only, 404 check before each PUT, sha check after. How the CMS references them is Q15.
+14. **Logo colours:** no pick; Joe answered with 13b instead. Going with two fields: `Logo` for cards and the optional `Logo for dark background` for the hero tile, falling back to `Logo`. Joe can override.
