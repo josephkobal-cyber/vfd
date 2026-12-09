@@ -156,3 +156,28 @@ Design only: nothing on Webflow or Bunny has changed for this page.
   7. Can I build my own integration? (REST API, webhooks, MCP) → Explore the API
   8. What if my tool isn't listed? → Contact sales
 - **Left out on purpose:** pricing/plans and certifications such as SOC 2. I could not confirm either from the page.
+
+## 9 Dec 2026 · 19:45 UTC — Figma text fixes in Joe's Teams PDP and on the overview cards (briefing Q17/Q18)
+Text layers only; no layout, size or style changes. The Teams frame 3999:2901 grew from 3226 to 3250 px tall because the About body auto-heightened from 3 to 4 lines.
+
+| Node | Where | Before | After |
+|---|---|---|---|
+| 4002:6680 | Teams PDP · About body, last sentence | "There is no separate app to install and no third-party connector to maintain." | "Video calls need no extra app or connector. For text notifications, install the free Virtual Front Desk SMS app in Teams. Everyone who answers must be a Microsoft Entra ID user." |
+| 4006:6753 | Teams PDP · Benefits, bullet 5 | "No extra app or third-party connector to install or maintain" | "No third-party connector: video works out of the box, texts via the free VFD SMS app" |
+| 4006:6710 | Teams PDP · Install requirement 1 | "MS Teams admin" | "Teams Phone licence" |
+| 4006:6716 | Teams PDP · Install requirement 2 | "VFD Admin Role" | "Entra ID users + SSO" (56 px clear of the check icon) |
+| 4011:6936 | Teams PDP · More-in-category Slack card | "Send an instant message to a channel or person when a visitor taps a station button." | "Get a Slack message, and an optional channel post, when a visitor taps your station button." |
+| 4011:6952 | Teams PDP · More-in-category WhatsApp card | "Get a visitor’s SMS or a video call link in WhatsApp and answer from your phone." | "Get a WhatsApp alert, or a tap-to-join video call link, when a visitor calls you." |
+| 3969:167 | Overview (PLP) · Slack card | as 4011:6936 | as 4011:6936 |
+| 3969:183 | Overview (PLP) · WhatsApp card | as 4011:6952 | as 4011:6952 |
+| 3969:238 | Overview (PLP) · Okta card | "Let your team sign in with Okta, require SSO, and enforce MFA." | "Let your team sign in with Okta, require SSO, and enforce MFA through your Okta policy." |
+
+**Not changed:**
+- The H1 "Virtual front Desk and Microsoft Teams" (capitalisation suggestion still open).
+- The sidebar ".PDF 1Mb".
+- The "auto attendants" mention, still ⚠ for the pre-publish check.
+- The call-limitations point, kept for an FAQ rather than the main page.
+
+**Review images:**
+- review-teams-text-2026-12-09.png (before left, after right).
+- review-overview-cards-2026-12-09.png.
