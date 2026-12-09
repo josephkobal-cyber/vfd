@@ -205,3 +205,17 @@ Text layers only; no layout, size or style changes. The Teams frame 3999:2901 gr
   - SEO title `109d3d08…`
   - Meta description `c5cad0ca…`
 - **Rollback:** delete the collection in Webflow → CMS. Nothing references it yet.
+
+## 9 Dec 2026 · 19:57 UTC — CMS: Category field recreated, 12 items added (nothing published)
+- **Category field.** Deleted the 5-option field (it had no data) and recreated it with the **6 categories from the Figma overview** (3969:34): Communication, Calendars, Sign-in & security, Payments, Devices, Developer tools. The new field ID is `17fd0427…` and its slug is `category-2`, because Webflow keeps the old slug reserved.
+- **12 items.** Copy comes from the Figma PDP frames, with the Teams text as corrected at 19:45 UTC.
+  - 11 are staged, not drafts. They go live only when Joe publishes.
+  - **MCP is a draft** (`6b19b2a23608279d8fd091fc`).
+  - Item IDs share the prefix `6b19b2a23608279d8fd091` and end in: Teams e6, Slack e8, WhatsApp ea, Outlook ec, Google ee, Okta f0, Entra f2, Stripe f4, Neat f6, REST f8, Webhooks fa, MCP fc.
+- **Order within each category** follows the Figma overview.
+- **Related integrations** match the Figma "More in …" rows: Teams↔Slack/WhatsApp, Outlook↔Google, Okta↔Entra, Stripe→Neat+Webhooks, Neat→Teams+Stripe, and REST/Webhooks/MCP point to each other.
+- **Plan:** Slack, WhatsApp, Outlook, Google, Okta, Entra and Neat are "All plans"; Stripe is "Enterprise"; Teams, REST, Webhooks and MCP are "Professional or Enterprise" (the Teams plan is still ⚠).
+- **Partner website:** REST, Webhooks and MCP point to /api (the "API reference").
+- **SEO title and meta description** written for all 12 (134–155 characters).
+- **CMS-only copy fix:** Joe's Figma H1 "Virtual front Desk and Microsoft Teams" and about heading "…Microsoft teams…" are capitalised correctly in the CMS. Figma is left as is.
+- **Empty for now:** Logo, Logo for dark background, Image 1–4. These are Bunny uploads, which need Joe's side-by-side approval first.

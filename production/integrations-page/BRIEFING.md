@@ -20,7 +20,7 @@ Live check, 9 Dec: `/integrations` and `/integrations/microsoft-teams` both retu
 5. **URLs:** the overview is at `/integrations`, and each detail page is at `/integrations/<slug>`.
    - Slugs: microsoft-teams, slack, whatsapp, outlook-calendar, google-calendar, okta, microsoft-entra-id, stripe-terminal, neat, rest-api, webhooks, mcp.
    - From now on, Joe wants questions as cards with suggested answers.
-6. **Categories (front end):** works like /features. A sticky category list sits on the left; clicking a category scrolls the right-hand content to that category's group.
+6. **Categories (front end)** (corrected 19:57 UTC: the Figma overview has **6** categories — Communication, Calendars, Sign-in & security, Payments, Devices, Developer tools — and the CMS uses those): works like /features. A sticky category list sits on the left; clicking a category scrolls the right-hand content to that category's group.
    **Build plan, Webflow-native with no custom code** (the live /features page uses a custom code embed with `data-ft` CSS and a scroll script; this page won't):
    - CMS: one `Category` **option field** with 5 options: Communication, Calendars, Sign-in, Hardware & payments, Developers.
      - Add an `Order` number field for sorting inside a group.
