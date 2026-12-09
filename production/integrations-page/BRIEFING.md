@@ -32,3 +32,4 @@ Live check, 9 Dec: `/integrations` and `/integrations/microsoft-teams` both retu
 7. **Launch scope (updates answer 1):** publish all 11 detail pages together with the overview. MCP stays a CMS draft.
    - Every category section is full at launch.
    - Before publishing, the ⚠ lines in CONTENT.md must be checked: 8 open items covering Teams auto attendants and plan, Slack/WhatsApp card lines, the Entra prerequisite, API key roles and the webhook event list.
+8. **Fact check:** build now with the current text and check the ⚠ items before Joe publishes. The open list lives in CONTENT.md.
