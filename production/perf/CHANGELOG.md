@@ -813,6 +813,19 @@ Live check (Playwright, 00:11 UTC, a fresh page load each time): no failed reque
 
 The desktop hero screenshot looks the same as before: there is no empty box.
 
+PageSpeed mobile after round 5, run by Joe (y7nj25cnqcjc09awx8bpih, captured 00:11 UTC 9 Dec, Lighthouse 13.7, single run):
+
+| Score | FCP | LCP | TBT | CLS | SI |
+|---|---|---|---|---|---|
+| **88** | 2.0 s | **3.6 s** | 30 ms | 0 | 2.7 s |
+
+- Round 4 runs were 77–80 with LCP 4.9–5.6 s.
+- LCP breakdown: TTFB 10 ms, load delay 360 ms, load duration 580 ms.
+- "Avoid enormous network payloads" is no longer flagged.
+- What PageSpeed still reports:
+  - Render-blocking requests, 1,020 ms: the Webflow shared CSS, plus CookieYes, which must stay.
+  - Image delivery, 136 KiB: AI receptionist poster 106 KiB (save 88); hero-640 77 KiB (save 29).
+
 Not covered: in the Designer's phone view, the hero videos still show next to the phone picture, because hiding them is still done in head code CSS (`.hero_image_wrap_wrap`). The live site is correct.
 
 ## /features — MCP card hidden · 2026-12-08 20:59 UTC · NOT YET PUBLISHED
