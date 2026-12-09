@@ -787,7 +787,7 @@ The total page weight is 4,356 KiB.
 
 Local Lighthouse 12 on the live HTML (3 runs each): live 89–93, ai-promo as WebP 88–91, lazy device videos 91, both 90–91, with LCP 3.0–3.6 s in every variant. The local harness doesn't reproduce PSI's bandwidth sharing on this page, so these numbers are not used as evidence for fix 3.
 
-### Round 5 — AI promo WebP + Designer fix · 2026-12-08 23:54 – 2026-12-09 00:10 UTC · NOT YET PUBLISHED
+### Round 5 — AI promo WebP + Designer fix · 2026-12-08 23:54 – 2026-12-09 00:10 UTC · published by Joe 00:09:46 UTC · verified live 00:11 UTC
 
 Joe approved: "go ahead, upload and add the CSS", after reviewing the images side by side (https://claude.ai/artifact/9dq4NbgRwiTwVon1JY3pnx).
 
@@ -801,6 +801,17 @@ Test (Playwright, the live page plus these changes, 00:09 UTC):
 - Phone: the picture shows at 289×353, the same as live.
 - Tablet and desktop: the picture is display none.
 - All three: the AI card uses the WebP and the PNG is no longer requested.
+
+Live check (Playwright, 00:11 UTC, a fresh page load each time): no failed requests on any device; the 1.9 MB PNG is no longer requested anywhere.
+
+| Device | Phone picture | Hero videos | AI card | LCP (local, no throttling) |
+|---|---|---|---|---|
+| Pixel 7 | shown, 289×353 | hidden | WebP | 1.80 s, homepage-mobile-hero-951.webp |
+| iPhone SE | shown, 222×271 | hidden | WebP | 1.50 s, homepage-mobile-hero-640.webp |
+| Tablet 900 px | hidden | shown | WebP | 1.61 s, neat-frame.webp |
+| Desktop 1440 px | hidden | shown | WebP | 3.11 s, neat-frame.webp |
+
+The desktop hero screenshot looks the same as before: there is no empty box.
 
 Not covered: in the Designer's phone view, the hero videos still show next to the phone picture, because hiding them is still done in head code CSS (`.hero_image_wrap_wrap`). The live site is correct.
 
