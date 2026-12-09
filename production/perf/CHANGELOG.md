@@ -787,6 +787,23 @@ The total page weight is 4,356 KiB.
 
 Local Lighthouse 12 on the live HTML (3 runs each): live 89–93, ai-promo as WebP 88–91, lazy device videos 91, both 90–91, with LCP 3.0–3.6 s in every variant. The local harness doesn't reproduce PSI's bandwidth sharing on this page, so these numbers are not used as evidence for fix 3.
 
+### Round 5 — AI promo WebP + Designer fix · 2026-12-08 23:54 – 2026-12-09 00:10 UTC · NOT YET PUBLISHED
+
+Joe approved: "go ahead, upload and add the CSS", after reviewing the images side by side (https://claude.ai/artifact/9dq4NbgRwiTwVon1JY3pnx).
+
+| # | Time (UTC) | Change | Rollback |
+|---|---|---|---|
+| 14.1 | 23:54:10 | Bunny upload `optimized/virtual-front-desk-ai-promo.webp`: 143,270 B, 2752×1536, q90, from the live PNG (sha1 50fd0567…, 1,927,272 B), SSIM 0.992, no alpha. Name 404-checked first; sha256 30bd1422… matches on storage and CDN | Delete the file on Bunny |
+| 14.2 | ≈00:07 | Homepage head code: appended one `<style>` that sets `.neat_card_6_col.cc-clear_display.cc_size{background-image:url(…webp)!important}`. The PNG stays in Webflow and in the shared CSS, but the browser no longer downloads it. Full head code: `home-head-round5-2026-12-09.html` | Paste `home-head-round4-2026-12-08.html` back |
+| 14.3 | ≈00:02 | **Designer fix (Jeff, critical client feedback):** the phone hero `<picture>` from round 3 drew as a huge empty box on the desktop canvas. The Designer doesn't run head code CSS, and the `<img>` is a 1×1 placeholder with width 951 / height 1164. New class `hero_mobile_picture` (id 03affcc3-520c-9e13-8ff1-7a5740ca6b22) on Picture `a8e5bdae-1e43-df1c-4ada-679a7c38b877`: display none by default; at mobile landscape and below (≤767 px): block, order −1, width 77%, max-width 340px, margin 0 auto 33px. New class `hero_mobile_picture_img` (id 853bbba4-801c-fdfc-78b4-032c168bd0d4) on Img `0f55ce04-6b2b-4410-7ff9-b0e3c4b842af`: block, width 100%, height auto, aspect-ratio 951/1164. These rules match the head code CSS, so the live site doesn't change | Remove both classes from the two elements |
+
+Test (Playwright, the live page plus these changes, 00:09 UTC):
+- Phone: the picture shows at 289×353, the same as live.
+- Tablet and desktop: the picture is display none.
+- All three: the AI card uses the WebP and the PNG is no longer requested.
+
+Not covered: in the Designer's phone view, the hero videos still show next to the phone picture, because hiding them is still done in head code CSS (`.hero_image_wrap_wrap`). The live site is correct.
+
 ## /features — MCP card hidden · 2026-12-08 20:59 UTC · NOT YET PUBLISHED
 
 - Joe asked to hide the "MCP for AI assistants" card in Notifications & integrations. His class with `display: none` didn't work because the page style `#ft-browse [data-ft='card'] { display: flex }` uses an ID selector, which outranks any class.
