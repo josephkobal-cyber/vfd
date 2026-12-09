@@ -45,3 +45,9 @@ Live check, 9 Dec: `/integrations` and `/integrations/microsoft-teams` both retu
     - Standing rule: Joe sees all logos and placeholders side by side before anything is uploaded.
 13b. **Joe: placeholder images must load from Bunny** (cdn.virtualfrontdesk.com/optimized/). Bunny upload rules apply: new files only, 404 check before each PUT, sha check after. How the CMS references them is Q15.
 14. **Logo colours:** no pick; Joe answered with 13b instead. Going with two fields: `Logo` for cards and the optional `Logo for dark background` for the hero tile, falling back to `Logo`. Joe can override.
+15. **All product images come from Bunny, placeholders now and real images later.** In the CMS, `Image 1`–`Image 4` are **Link fields** holding cdn.virtualfrontdesk.com/optimized/ URLs. No Webflow Image fields are used for them.
+    - Display: a native Image element can't bind to a Link field, so the template uses one small CMS-bound Code Embed: `<img src="{Image 1}" alt="{Name}" width height loading="lazy">`.
+      - It's hidden natively (conditional visibility) when the field is empty.
+      - The later 4-image slider uses the same embed per slide.
+    - The Open Graph image (updates answer 11): Webflow's OG binding only accepts Image fields, so `og:image` is set in the template page's head custom code using the `{Image 1}` field.
+    - Logos: see answer 16.
