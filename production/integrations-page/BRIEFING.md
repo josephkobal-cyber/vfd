@@ -77,3 +77,4 @@ Live check, 9 Dec: `/integrations` and `/integrations/microsoft-teams` both retu
 | SEO title | Plain text | |
 | Meta description | Plain text | ~150 chars |
 | MCP item | — | kept as **draft** |
+17. **Teams text:** the CMS uses the corrected CONTENT.md text. Claude also updates the **text layers only** in Joe's Teams frame 3999:2901, with no layout changes, logged in the CHANGELOG with node IDs. The unclear points (auto attendant, plan) stay ⚠ for the pre-publish check.
