@@ -3,6 +3,15 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Design only: nothing on Webflow or Bunny has changed for this page.
 
+## 9 Dec 2026 ~19:45 CET — Teams texting corrected (Jeff's feedback, text only)
+
+- **Jeff:** "For MS Teams you cannot reply by text to the station. You can receive a text that someone clicked your button from the station but you cannot send back a text."
+- **I scanned the whole Integrations page** for SMS, text, reply and message wording, and changed only the 5 Teams text nodes that implied two-way texting. Styles, bullets, layout and frame titles are unchanged.
+  - PDP Benefits `4006:6753`, bullet 3: "Reply to visitor text messages without leaving Teams" → "Get a text in Teams when a visitor taps your button at a station".
+  - PDP card text `3999:2921`, the hidden copy `4011:6923`, and the PLP Teams card `3969:154`: "Route visitor video calls and SMS into Teams, so staff answer from the app they already use." → "Answer visitor video calls in Teams, and get a text when someone taps your station button."
+  - PLP FAQ Teams answer `3977:2782`: "Visitor video calls and SMS go straight into Teams, so staff answer…" → "Visitor video calls ring straight in Teams, so staff answer… When a visitor taps your button at a station, you also get a text in Teams." The item grows by one line, from 48 to 72 px; the screenshot checked fine.
+- **Left as they are:** the Slack and WhatsApp texts (`4011:6936`, `4011:6952`, `3969:167`, `3969:183`, `3979:77`). They aren't about Teams. "Get a visitor's SMS … in WhatsApp and answer from your phone" may need the same check with Jeff.
+
 ## 8 Dec 2026 ~22:20 CET — Copy filled in Joe's "INTEGRATIONS · OPTION 3" Teams PDP (text only)
 
 - Joe asked for the About and Benefits copy in his own PDP frame (`3999:2901`). I changed **only these two text nodes**. Joe's heading, tag, visual and layout are untouched.
