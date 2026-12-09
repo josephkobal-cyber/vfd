@@ -231,3 +231,11 @@ Text layers only; no layout, size or style changes. The Teams frame 3999:2901 gr
   - `…/integration-logo-<slug>-white.svg`
   - `…/integration-placeholder-<slug>.webp`
 - **Review sheet:** review-logos-placeholders-2026-12-09.png
+
+## 9 Dec 2026 · 20:07 UTC — Bunny upload + CMS image fields filled (Joe approved; nothing published)
+- **Upload:** 29 new files at `website-images-and-video/optimized/integrations/`.
+  - Each path returned 404 before its PUT, every PUT returned 201, and every storage sha256 matched the local file. Hashes are in the session log (first 16 characters).
+  - CDN spot check: the Teams logo SVG, the Okta placeholder WebP and the Neat white SVG all return 200 with the correct content-type.
+- **CMS items:** all 12 now have `Logo` and `Image 1` (`cdn.virtualfrontdesk.com/optimized/integrations/...`).
+  - `Logo for dark background` is set for Okta, Neat, REST API, Webhooks and MCP only. The others fall back to `Logo`.
+- **Rollback:** clear the fields in the CMS. The Bunny files can stay, since nothing else references them.
