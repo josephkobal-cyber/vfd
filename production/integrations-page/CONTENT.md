@@ -178,7 +178,7 @@ This is Joe's page. The content is already in his frame, and I haven't changed i
   - Invoice and receipt emailed automatically
   - Every transaction logged in VFD and in Stripe
   - Card data handled end to end by Stripe; VFD never stores it
-- **Install requirements:** Stripe account + Terminal S700 · Enterprise plan
+- **Install requirements:** Stripe Terminal S700 · Enterprise plan
 - **User guide:** https://help.virtualfrontdesk.com/en/article/stripe-terminal-credit-and-debit-card-reader-pos-point-of-sales
 - **Partner website:** https://stripe.com/terminal
 - **More in Payments:** no other payment integration. Show "More integrations" with Neat and Webhooks, or hide the section; Joe to decide.
@@ -215,7 +215,7 @@ This is Joe's page. The content is already in his frame, and I haven't changed i
   - Scoped keys: full access, read only, write only or custom
   - Optional expiry dates, replace a secret, or revoke a key instantly
   - Usage and errors by endpoint for the last 14 days
-- **Install requirements:** Professional or Enterprise plan · Owner, Admin or Manager role
+- **Install requirements:** Professional or Enterprise · Owner, Admin or Manager role
 - **User guide:** https://help.virtualfrontdesk.com/en/article/virtual-front-desk-api-overview-and-getting-started
 - **Partner website:** replace with **API reference** and link the /api page.
 - **More in Developer tools:** Webhooks, MCP for AI assistants
@@ -234,7 +234,7 @@ This is Joe's page. The content is already in his frame, and I haven't changed i
   - Send events to the tools your team already uses
   - Managed in the same place as your API keys
   - Combine with the API to build complete workflows
-- **Install requirements:** Professional or Enterprise plan · An HTTPS endpoint
+- **Install requirements:** Professional or Enterprise · An HTTPS endpoint
 - **User guide:** https://help.virtualfrontdesk.com/en/article/virtual-front-desk-api-overview-and-getting-started
 - **Partner website:** replace with **API reference**.
 - **More in Developer tools:** REST API, MCP for AI assistants
@@ -253,7 +253,7 @@ This is Joe's page. The content is already in his frame, and I haven't changed i
   - Ready-to-copy setup for Claude Code, Cursor and VS Code
   - Use a dedicated API key with an expiry date
   - No code needed
-- **Install requirements:** Professional or Enterprise plan · A compatible AI assistant
+- **Install requirements:** Professional or Enterprise · A compatible AI assistant
 - **User guide:** https://help.virtualfrontdesk.com/en/article/virtual-front-desk-api-overview-and-getting-started
 - **Partner website:** replace with **API reference**.
 - **More in Developer tools:** REST API, Webhooks

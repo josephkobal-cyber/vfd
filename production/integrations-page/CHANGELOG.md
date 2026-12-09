@@ -3,6 +3,30 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Design only: nothing on Webflow or Bunny has changed for this page.
 
+## 9 Dec 2026 ~20:40 CET: 11 integration detail pages built from Joe's Teams PDP (no images)
+
+- **Joe:** "all should have their pages in Figma first just without the images, please prepare the content now".
+- **Content:** written for all 12 integrations in `CONTENT.md`.
+  - Sources: help.virtualfrontdesk.com (newest, wins when sources differ), the older knowledge base on virtualfrontdesk.com, and the /features, /api, /visitor-management and /neat pages.
+  - To reach the help center, I added `help.virtualfrontdesk.com` to the environment's allowed hosts (approved).
+- **11 new frames,** each a clone of Joe's "INTEGRATIONS · OPTION 2 · PDP" (`3999:2901`), which I didn't touch.
+  - They sit in one row at y 6400, starting at x −11128, 1640 px apart, below the PLP and PDP, so nothing overlaps.
+  - Names: "INTEGRATIONS · OPTION 2 · PDP · <name>".
+  - IDs: Slack `4034:46`, WhatsApp `4035:58`, Outlook Calendar `4035:552`, Google Calendar `4035:1052`, Okta `4035:1552`, Microsoft sign-in & Azure groups `4035:2032`, Stripe Terminal `4036:74`, Neat `4036:560`, REST API `4036:1043`, Webhooks `4036:1532`, MCP for AI assistants `4036:2021`.
+- **What changed in each clone:**
+  - Text only: breadcrumb, H1, hero line, category tag, About heading and body, Benefits (still a bulleted list), sidebar partner-website row, two install requirements, and the "More in …" title and subtitle.
+  - The ".PDF 1Mb" label next to User guide now reads "Help center".
+- **Hero logo:**
+  - The Teams icon in the second dark tile is replaced with a copy of the partner logo from that integration's overview card.
+  - On the dark tile, the copies of the Okta, REST API, Webhooks and MCP icons and the Neat wordmark are recoloured white. The overview cards keep their originals.
+- **Image panel:** the laptop/Neat visual and the carousel dots are hidden, not deleted, so the grey panel is an empty placeholder.
+- **"More in …" cards:** copies of the matching overview cards, with the corrected card lines for Slack, WhatsApp and Okta.
+  - Payments and Devices have no siblings, so they get "More integrations": Stripe shows Neat + Webhooks; Neat shows Teams + Stripe.
+- **Sidebar fit:** I shortened "Stripe account + Terminal S700" → "Stripe Terminal S700" and "Professional or Enterprise plan" → "Professional or Enterprise", so the check icon no longer overlaps. All other rows measured clear.
+- **Not touched:**
+  - Joe's Teams PDP.
+  - The PLP. Its WhatsApp, Slack and Okta card lines still use the old wording; `CONTENT.md` has the proposed replacements.
+
 ## 9 Dec 2026 ~19:45 CET — Teams texting corrected (Jeff's feedback, text only)
 
 - **Jeff:** "For MS Teams you cannot reply by text to the station. You can receive a text that someone clicked your button from the station but you cannot send back a text."
