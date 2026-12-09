@@ -12,3 +12,5 @@ Live check, 9 Dec: `/integrations` and `/integrations/microsoft-teams` both retu
 
 1. **First launch:** the overview page plus the Microsoft Teams detail page. Other integrations come later.
 2. **All 12 integrations get their own detail page.** Each one is designed in Figma first, from Joe's Teams PDP, without images. The content is prepared now: see `CONTENT.md`, sourced from help.virtualfrontdesk.com, the knowledge base and the site.
+3. **MCP for AI assistants isn't live yet.** Add it to the Webflow CMS as a **draft** item: built and ready, but not published. Because the overview cards will come from the CMS, it won't appear there either until it's published.
+   - Note: the live /api page and the help center already describe MCP. Joe may want to check whether that's intended.
