@@ -29,3 +29,6 @@ Live check, 9 Dec: `/integrations` and `/integrations/microsoft-teams` both retu
    - Left nav: a native sticky column (position: sticky) holding 5 link blocks with link type "Section".
      - Webflow scrolls smoothly to the section and applies its native **Current** state (`w--current`) to the link while that section is in view. The active highlight is styled in the Designer, with no script.
    - A reference collection was not chosen: it would need nested lists (plan limits), and element IDs can't be bound to CMS fields. With 5 fixed categories it isn't worth it.
+7. **Launch scope (updates answer 1):** publish all 11 detail pages together with the overview. MCP stays a CMS draft.
+   - Every category section is full at launch.
+   - Before publishing, the ⚠ lines in CONTENT.md must be checked: 8 open items covering Teams auto attendants and plan, Slack/WhatsApp card lines, the Entra prerequisite, API key roles and the webhook event list.
