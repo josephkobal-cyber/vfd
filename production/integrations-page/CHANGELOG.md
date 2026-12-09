@@ -219,3 +219,15 @@ Text layers only; no layout, size or style changes. The Teams frame 3999:2901 gr
 - **SEO title and meta description** written for all 12 (134–155 characters).
 - **CMS-only copy fix:** Joe's Figma H1 "Virtual front Desk and Microsoft Teams" and about heading "…Microsoft teams…" are capitalised correctly in the CMS. Figma is left as is.
 - **Empty for now:** Logo, Logo for dark background, Image 1–4. These are Bunny uploads, which need Joe's side-by-side approval first.
+
+## 9 Dec 2026 · 20:10 UTC — Logos + Image 1 placeholders prepared (NOT uploaded yet; awaiting Joe's OK)
+- **17 logo SVGs** in `assets/`: 12 card logos, exported from the Figma overview cards (3969:34), plus 5 white versions for the dark hero tile: Okta, Neat, REST API, Webhooks, MCP.
+  - The MCP icon wouldn't export as SVG (a stroke-only vector), so its SVG was rebuilt from the vector path using the same stroke 1.733 and round caps.
+  - Stripe's icon is a bitmap in Figma. It's rendered at 240 px and embedded as WebP inside the SVG (1.5 KB).
+  - The Figma file is unchanged. A temporary copy made for the Stripe render (4050:90) was deleted right away.
+- **12 Image 1 placeholders,** `integration-placeholder-<slug>.webp`, 1958×1246: 2× the 979×623 image panel, on its grey #EDEFF1, with the VFD tile · dots · partner tile. 13–18 KB each.
+- **Planned Bunny paths** (new files only: a 404 check before each PUT and a sha check after):
+  - `https://cdn.virtualfrontdesk.com/optimized/integrations/integration-logo-<slug>.svg`
+  - `…/integration-logo-<slug>-white.svg`
+  - `…/integration-placeholder-<slug>.webp`
+- **Review sheet:** review-logos-placeholders-2026-12-09.png
