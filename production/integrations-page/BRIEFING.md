@@ -17,3 +17,6 @@ Live check, 9 Dec: `/integrations` and `/integrations/microsoft-teams` both retu
 4. **Images:** one static image per integration for now. Later, up to 4 images each in a native Webflow slider.
    - CMS plan: create 4 image fields now, Image 1–4, where Image 1 is the main static image. Then the slider can be added later without changing the collection.
    - A native Webflow slider can't loop over a multi-image field, so each slide binds to one image field and is hidden when that field is empty.
+5. **URLs:** the overview is at `/integrations`, and each detail page is at `/integrations/<slug>`.
+   - Slugs: microsoft-teams, slack, whatsapp, outlook-calendar, google-calendar, okta, microsoft-entra-id, stripe-terminal, neat, rest-api, webhooks, mcp.
+   - From now on, Joe wants questions as cards with suggested answers.
