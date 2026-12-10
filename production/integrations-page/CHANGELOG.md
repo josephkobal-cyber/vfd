@@ -3,6 +3,24 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 10 Dec 2026 19:35 UTC: Webflow `/integrations` hero: live logo chips, spacing as in Figma (not published)
+
+- **Joe:** "the hero also not matching with my original Figma design"; chose "Build chips as live HTML".
+- **Chips layer added:** `div.int_hero_art` (`2552bf0e-…ca0e`), first child of the hero section. It holds 5 chips (Microsoft Teams, Slack, Google Calendar, Okta, WhatsApp) at the Figma `3969:60` positions.
+  - Chip: black `#010101`, radius 10px, blur 6.8px, a white 31px logo tile (radius 7px) and a 21px logo. The 12px label fades white → black.
+  - The builder turned the `<img>` tags into empty Image elements, so they were replaced with plain `img` elements that load the existing Bunny logos (`cdn.virtualfrontdesk.com/optimized/integrations/integration-logo-<name>.svg`, already live, nothing new uploaded). Empty elements removed.
+  - Tablet: art pinned to the left. Phone: art scaled to 60%.
+- **Spacing:** text starts 446px from the top of the page, as in Figma. The nav sits over the top of the art, as in Figma.
+  - `.hero_wrap.int_hero`: `position: relative`; `padding-top: 0` (this page only; other heroes keep the nav padding).
+  - `.int_hero_art`: `top: 0`.
+  - `.int_hero_container`: `position: relative; z-index: 2`. `padding-top`: 6rem → 27.875rem (446px) on desktop; 4rem → 26rem on tablet; 16rem on phone.
+- **Dashes background: waiting for Joe's approval.**
+  - File: `assets/integrations-hero-dashes.webp`, 2880×820, 15.4 KB. It has the dashes only, because the chips and text are now HTML.
+  - Exported from temporary copy `4063:2` with chips and text hidden; the copy was deleted straight after.
+  - Review sheet: `review-hero-dashes-2026-12-10.png`.
+  - Not uploaded to Bunny yet. After approval it goes in `optimized/integrations/`, then becomes `.int_hero_art`'s background image.
+- `assets/integrations-hero-art.webp` is deleted (it was never uploaded).
+
 ## 10 Dec 2026 19:20 UTC: Webflow `/integrations` page: copy says 11, no "All integrations" button, active count white, hero restyled (not published)
 
 - **Copy: 11 integrations; MCP not mentioned until it's live.**
@@ -24,10 +42,7 @@ Figma entries are design only. Entries marked **Webflow** changed the Webflow si
   - `.int_hero_text`: max-width 34rem; gap 1.25rem → 1.5rem (24px, as in Figma).
   - `.int_hero_btns`: margin-top 0.5rem → 0.
   - `.int_hero_container`: padding-bottom 4.75rem → 3.5rem.
-  - **Artwork (dashes + 5 logo chips) waiting for approval.**
-    - Exported from a temporary copy of `3969:35` with the text hidden; the copy (`4059:2`) was deleted straight after. Joe's frames are untouched.
-    - File: `assets/integrations-hero-art.webp`, 2880×820, 23.7 KB.
-    - Review sheet: `review-hero-art-2026-12-10.png`.
+  - **Artwork (dashes + 5 logo chips):** first exported as one flat image (`assets/integrations-hero-art.webp`, 23.7 KB, from temporary copy `4059:2`, deleted straight after). Joe chose "Build chips as live HTML" instead, so that file is deleted (see 19:35 entry). Review sheet kept: `review-hero-art-2026-12-10.png`.
 
 ## 10 Dec 2026 18:55 UTC: Webflow `/integrations` page fixes (FAQ, sticky nav, filters, logos)
 
