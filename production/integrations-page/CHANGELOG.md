@@ -3,6 +3,20 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 10 Dec 2026 20:20 UTC: Webflow `/integrations`: active tab follows the section at the top of the screen (not published)
+
+- **Joe:** "in designer it is still jumps … i scrolled on sign in but the menu shows that i am on payments" (screenshot: Sign-in & security heading at the top, Payments tab black).
+- **Cause:** Webflow's built-in active state (`w--current`) treats a section as current only while it crosses the **middle** of the screen. The groups are shorter than half the screen, so the section at the top was already above the middle, and the next group got the highlight. Confirmed in the site's own `webflow.js` (links module: `offset = 0.5 * viewport height`). The 20:05 fix removed the gaps but couldn't change this rule.
+- **Fix:** a small script in the page's **Footer custom code** (Page settings → Custom code). It is also saved in the repo as `int-nav-scrollspy.js`.
+  - It adds `hreflang="en"` to the 6 `.int_nav_link` links. Webflow's own code skips any link with `hreflang`, so its middle-line highlighting stops for these links only. Webflow's smooth scroll on click still works, because it doesn't check `hreflang`.
+  - The active tab is the group under a line 30% down the screen (at least 140px, below the nav and the tablet tab row). It uses the same `w--current` class, so the black "Current" style in the Designer still applies. It also sets `aria-current="location"`.
+  - On click, the tab you clicked stays black through the whole smooth scroll. Before, it ran through every tab on the way.
+  - On tablet and phone, the horizontal tab row scrolls the active tab into view.
+- **Tested locally** with the site's real jQuery and `webflow.js`, groups at the real heights (~360px), at 1440×945 and 390×844:
+  - Built-in highlighting: with Sign-in & security at the top, **Payments** was active (your bug reproduced). Calendars at the top showed Sign-in & security, and so on. Scrolling slowly gave 4 moments with no tab active.
+  - New script: the tab matches the section at the top for all 6 groups. No moment without a tab, never two tabs, and clicking Developer tools shows only Developer tools during the scroll. No console errors.
+- **Note:** Webflow doesn't run custom code in the Designer or in Preview. Preview still shows the old middle-line behaviour. The fix shows on the staging (`.webflow.io`) or live site after publishing.
+
 ## 10 Dec 2026 20:05 UTC: Webflow `/integrations`: category nav active state no longer blinks (not published)
 
 - **Joe:** "sometime scrolling through the page the active state is dissapearing … one second it is active black the other it is not selected" (screenshots: Sign-in & security heading at the top, no tab active).
