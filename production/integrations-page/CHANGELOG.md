@@ -14,11 +14,14 @@ Figma entries are design only. Entries marked **Webflow** changed the Webflow si
   - `.hero_wrap.int_hero`: `position: relative`; `padding-top: 0` (this page only; other heroes keep the nav padding).
   - `.int_hero_art`: `top: 0`.
   - `.int_hero_container`: `position: relative; z-index: 2`. `padding-top`: 6rem → 27.875rem (446px) on desktop; 4rem → 26rem on tablet; 16rem on phone.
-- **Dashes background: waiting for Joe's approval.**
+- **Dashes background: approved and live in the Designer (19:45 UTC).** Joe: "Upload and set it".
+  - Bunny: pre-check 404 (storage and CDN), PUT 201, sha256 `3ac2a17b13f6dbae` matches on local, storage and CDN; served as `image/webp`.
+  - URL: `https://cdn.virtualfrontdesk.com/optimized/integrations/integrations-hero-dashes.webp`.
+  - `.int_hero_art`: `background-image` set to that URL, position 0 0, size 100% auto, no-repeat.
+- **Dashes background details:**
   - File: `assets/integrations-hero-dashes.webp`, 2880×820, 15.4 KB. It has the dashes only, because the chips and text are now HTML.
   - Exported from temporary copy `4063:2` with chips and text hidden; the copy was deleted straight after.
   - Review sheet: `review-hero-dashes-2026-12-10.png`.
-  - Not uploaded to Bunny yet. After approval it goes in `optimized/integrations/`, then becomes `.int_hero_art`'s background image.
 - `assets/integrations-hero-art.webp` is deleted (it was never uploaded).
 
 ## 10 Dec 2026 19:20 UTC: Webflow `/integrations` page: copy says 11, no "All integrations" button, active count white, hero restyled (not published)
