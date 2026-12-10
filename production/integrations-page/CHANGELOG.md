@@ -3,6 +3,20 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 10 Dec 2026 21:05 UTC: Outlook logo v2 live in CMS; Neat, REST API and Webhooks logos sized to Figma (for review) (not published)
+
+- **Outlook Calendar v2 uploaded and set.** Joe: "Upload and set it".
+  - Bunny: pre-check 404 (storage and CDN), PUT 201, sha256 `46e1b4500eb763b2` matches on local, storage and CDN; served as `image/svg+xml`.
+  - CMS item Outlook Calendar (`6b19b2a23608279d8fd091ec`): `logo` → `…/integration-logo-outlook-calendar-v2.svg`. Staged only; read back OK.
+- **Neat logo.** **Joe:** "match the neat logo size with figma".
+  - Figma `3969:263`: the "neat." wordmark is 43×23 in the 63px circle. Live, it's only ~32px wide, because every logo is drawn in a 32×32 box (`.int_card_logo_img` 2rem × 2rem) and the Neat SVG is a wide 41×12.
+  - Proposed: `.int_card_logo_img` width 2rem → 2.75rem; height stays 2rem; `object-fit: contain` unchanged. The wordmark then draws ~44×13, as in Figma. Square logos are limited by the height, so they stay 32px. Slack (canvas 25×24) gets ~1px wider.
+- **REST API and Webhooks icons.** **Joe:** "those icons are way too big".
+  - Figma `3969:272` / `3969:283`: icon box 26×26. Live, the 26×26 SVGs are stretched to 32px (+23%).
+  - New `assets/integration-logo-rest-api-v2.svg`, `…-webhooks-v2.svg` and `…-mcp-v2.svg` (MCP is still a draft; same icon family, ready for when it goes live): same paths, canvas `-3 -3 32 32`, so they draw at exactly 26px. The stroke stays 1.73px, as in Figma.
+- Review sheet: `review-logo-neat-devtools-2026-12-10.png`: Figma | live now | proposed, plus every other logo with the wider box.
+- **Waiting for Joe's approval.** Nothing for these three is uploaded yet; the CMS and the class are unchanged.
+
 ## 10 Dec 2026 20:50 UTC: Webflow `/integrations`: hero pill matches Figma; Outlook Calendar logo v2 ready for review (not published)
 
 - **Hero "INTEGRATIONS" pill.** **Joe:** "the chip in hero not matching with figma, have no stroke or border color".
