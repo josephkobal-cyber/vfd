@@ -3,6 +3,32 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 10 Dec 2026 19:20 UTC: Webflow `/integrations` page: copy says 11, no "All integrations" button, active count white, hero restyled (not published)
+
+- **Copy: 11 integrations; MCP not mentioned until it's live.**
+  - **Joe:** "we should add 12 when 12 will be live".
+  - Hero sub (`…0138c4`): "…build your own with the API, webhooks, and MCP." → "…with the API and webhooks."
+  - Developer tools description (`…013929`): "…with the API, webhooks, and MCP." → "…with the API and webhooks."
+  - FAQ 1: "12 tools … (REST API, webhooks, MCP)" → "11 tools … (REST API, webhooks)".
+  - FAQ 5: "…with the API, webhooks, or MCP." → "…with the API or webhooks."
+  - FAQ 8 answer: the MCP clause is removed. Next step: "…to see the endpoints, webhooks, and MCP server." → "…to see the endpoints and webhooks." (new paragraph `80fbfafa-…8368`, old one removed).
+  - The page FAQPage JSON-LD is updated to match.
+- **"All integrations" button removed from the left nav** (`…0138cf`). **Joe:** "i do not think we need all integration button on the left".
+- **Active tab count now visible.**
+  - **Joe:** "on active black tab the number of integrations should be white".
+  - `.int_nav_count`: `color: rgba(9,9,9,0.35)` → `color: inherit; opacity: 0.7`. The count follows the tab text: grey on white tabs, white on the black active tab.
+- **Hero matched to Figma `3969:35` (text styles).** **Joe:** "the hero also not matching with my original Figma design".
+  - `.int_eyebrow`: background `#232323` → `rgba(255,255,255,0.1)`; 0.5px `rgba(255,255,255,0.2)` border; backdrop blur 6.8px; padding 8/12; 10px; letter-spacing 0. JetBrains Mono stays: Geist Mono isn't loaded on the site.
+  - `.int_h1`: 46px (2.875rem), line-height 1.19, weight 700; 36px on small screens.
+  - `.int_hero_sub`: colour `#ababab`, weight 500, max-width 34rem.
+  - `.int_hero_text`: max-width 34rem; gap 1.25rem → 1.5rem (24px, as in Figma).
+  - `.int_hero_btns`: margin-top 0.5rem → 0.
+  - `.int_hero_container`: padding-bottom 4.75rem → 3.5rem.
+  - **Artwork (dashes + 5 logo chips) waiting for approval.**
+    - Exported from a temporary copy of `3969:35` with the text hidden; the copy (`4059:2`) was deleted straight after. Joe's frames are untouched.
+    - File: `assets/integrations-hero-art.webp`, 2880×820, 23.7 KB.
+    - Review sheet: `review-hero-art-2026-12-10.png`.
+
 ## 10 Dec 2026 18:55 UTC: Webflow `/integrations` page fixes (FAQ, sticky nav, filters, logos)
 
 Page "Integrations" (`6b19ccb2b49873dccd47445c`, slug `integrations`, created 9 Dec 21:48 UTC). Not published.
