@@ -3,6 +3,13 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 10 Dec 2026 20:35 UTC: Webflow `/integrations` hero background matches the dashes image (not published)
+
+- **Joe:** "change the bg color on the hero to match the uploaded bg image … just on this hero to avoid changing the color globally". His screenshot (wide screen) showed the 1440px artwork box as a darker block on the lighter hero background.
+- The dashes image background is `#010101` (sampled from `assets/integrations-hero-dashes.webp`; a few edge pixels are `#000000`).
+- Set `background-color: #010101` **on the combo class `.hero_wrap.int_hero` only**. It is used on this page only, so the edges of the artwork are no longer visible.
+- **Not changed:** the base `.hero_wrap` class keeps its colour variable (`variable-b6de3dc8-…`), and the variable itself is untouched. Every other hero on the site keeps its colour.
+
 ## 10 Dec 2026 20:20 UTC: Webflow `/integrations`: active tab follows the section at the top of the screen (not published)
 
 - **Joe:** "in designer it is still jumps … i scrolled on sign in but the menu shows that i am on payments" (screenshot: Sign-in & security heading at the top, Payments tab black).
