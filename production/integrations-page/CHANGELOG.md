@@ -1,7 +1,38 @@
 # Integrations landing page (Figma) — change log
 
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
-Design only: nothing on Webflow or Bunny has changed for this page.
+Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
+
+## 10 Dec 2026 18:55 UTC: Webflow `/integrations` page fixes (FAQ, sticky nav, filters, logos)
+
+Page "Integrations" (`6b19ccb2b49873dccd47445c`, slug `integrations`, created 9 Dec 21:48 UTC). Not published.
+
+- **FAQ replaced with the homepage version (light theme).**
+  - **Joe:** "you need the light theme version of the faq", then "no you grabbed the worng faq", then "try one from homepage".
+  - Removed my custom details/summary FAQ section (`630eb4e6-…a56c`) and its `int_faq_*` classes.
+  - New section `f38cf748-…503b1e` (`section.int_faq_section`, `data-theme="light"`), placed after the browse section. It uses the homepage classes and markup:
+    - `u-container`, `section_heading_centered` and `accordion_wrap_new`, with 9 `.accordion` items.
+    - Each item has a real `<button class="accordion-header">` (ids `int-faq-btn-1…9`) and the FAQ badge, with the closed/open SVGs, the Answer / Why it matters / What to do next tags, and `u_link_brand` links.
+  - The builder first turned `<button>` into Link blocks, so I replaced them with DOM `button` elements, exactly as on the homepage.
+  - Added the homepage accordion style embed (`5f0de5f4-…350b`) at the top of the section.
+  - The open/close script already runs site-wide in the footer code.
+  - Copy: the 9 Figma Q&As. The Slack/WhatsApp answer is the corrected one. ⚠ The first answer says "12 tools … MCP", but MCP is a draft CMS item, so only 11 are live (fact check before publishing).
+- **Sticky category nav fixed.**
+  - **Joe:** "the categories is not sticking when scrolling the page".
+  - Cause: the shared `.u-container` class has `overflow: hidden`, which stops `position: sticky` from working inside it.
+  - Fix: the combo `.u-container.int_browse_container` is now `overflow: visible`, and I removed `overflow-x: clip` from the base `.int_browse_container`. The global `u-container` is untouched.
+- **Cards now filtered by category.**
+  - **Joe:** "cards are not filtered in categories".
+  - All 6 Collection Lists are filtered on Category (`category-2`) and sorted by Order ascending. The filter, for example, is `[{"fieldSlug":"category-2","operator":"equals","value":"<option id>"}]`.
+  - Communication `f4e0a72e-…efa1`, Calendars `d5976b4d-…46c6`, Sign-in & security `f4152321-…d40a`, Payments `c236ec63-…2ff8`, Devices `8fda5a94-…d21a`, Developer tools `60551e98-…31a4`.
+  - Earlier attempts failed with a server "component map" conflict; these writes went through and read back correctly.
+- **Card logos load.**
+  - **Joe:** "thge icons are not loading", "on each card".
+  - The HTML-embed logos are replaced by a native DOM `img.int_card_logo_img` in each card. `src` is bound to the CMS Logo field and `alt` to Name, with width/height 32 and lazy loading.
+- **Microsoft sign-in and Stripe logos too big.**
+  - **Joe:** "microsoft sign in and stripe icons are too big in comparison to thers".
+  - Made padded v2 SVGs, `assets/integration-logo-microsoft-entra-id-v2.svg` and `assets/integration-logo-stripe-terminal-v2.svg`, plus the comparison `review-logo-sizes-2026-12-09.png`.
+  - **Not uploaded yet:** they wait for Joe's OK. Bunny and the CMS are unchanged.
 
 ## 9 Dec 2026 ~20:40 CET: 11 integration detail pages built from Joe's Teams PDP (no images)
 
