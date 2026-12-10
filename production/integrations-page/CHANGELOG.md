@@ -3,6 +3,26 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 10 Dec 2026 22:16 UTC: Webflow Integrations CMS template page built; Teams Image 1 from Figma; dark-hero logos filled (not published)
+
+- **Template page built.** **Joe:** "lets build the template page". Page "Integrations Template" (`6b19b088ae44d27fbbc564f7`, slug `detail_integrations`), built to the Figma PDP `3999:2901`. All new classes are `intd_*` (page-specific). Shared classes (`pages`, `int_page`, `hero_wrap`, `int_hero`, `int_hero_art`, `u-container`, `int_card*`) are reused, not modified. No global style changed.
+  - Body order: Custom Code component (first), Navbar v2, page wrapper `.pages.int_page.intd_page`, Footer.
+  - **Hero** (`.hero_wrap.int_hero`, dark): dashes art on the right (combo `.intd_hero_art`, 55% wide, 100% on tablet); breadcrumb "Integration hub" → `/integrations` › {Breadcrumb label} (caret icon from Figma); VFD tile (inline SVG logo) + partner tile (img bound to **Logo for dark background**, alt = Name); H1 = {H1}; sub = {Card line}.
+  - **Body**: two columns (main + 15rem sidebar), one column on tablet and phone.
+    - Main: Image 1 panel (979/623, radius 20, `#edeff1`, alt = H1, `fetchpriority=high`); category tag = {Category}; H2 = {About heading}; rich text {About body}; "Benefits" + rich text {Benefits}.
+    - Sidebar (sticky 6.5rem on desktop, static on tablet/phone): "Start free trial" → `/free-demo-trial`; Helpful resources: User guide → {User guide} and Company website → {Partner website} (both new tab, `rel=noopener`); Install requirements: {Requirement 1}, {Requirement 2} with check icons; Need more information?: Contact sales → `/contact-us`, Privacy Policy → `/privacy-policy`. Icons are inline SVGs exported from Figma (FilePdf, Globe, Check, Headset, Link).
+  - **More section** (`#edeff1`): Collection List on the item's **Related integrations** multi-reference, 4 / 2 / 1 columns, cards reuse `.int_card` and link to each item's page.
+  - **Deviations from Figma (for Joe):** heading "More integrations" / "Explore other integrations that work with Virtual Front Desk" instead of "More in communication" (related items cross categories, e.g. Stripe → Neat, Webhooks); the ".PDF 1Mb" label on User guide is dropped, because the guides are help-centre web pages, not PDFs.
+  - Not done yet: page SEO title / meta description bindings and og:image; Designer visual check (reload the Designer).
+- **Broken hero logos fixed.** **Joe:** "all the logos are broken" (partner tile showed alt text "Micr…"). The tile is bound to **Logo for dark background**, which was empty on 7 items.
+  - CMS: `logo-for-dark-background` set to the item's existing Logo URL on Microsoft Teams, Slack, WhatsApp, Outlook Calendar (v2), Google Calendar, Microsoft Entra (v2), Stripe (v2). All 7 logos are colour logos that read on the dark tile.
+  - Field help text: "Required for the detail page: logo on the dark hero tile. Use the same URL as Logo, or a white version if the colour logo does not read on dark."
+- **Microsoft Teams Image 1 from Figma.** **Joe:** "on ms teams integration template page you can use the figma image". Approved with "Upload and set it".
+  - Source: Figma panel `3999:3012` exported at 2× (1958×1246). Slider dots removed (flat `#edeff1` behind them), corners filled `#edeff1` (Webflow's panel clips them to radius 20 anyway). WebP q82, 62 KB. Copy in `assets/integration-image-microsoft-teams.webp`.
+  - Review sheet: `review-teams-image-2026-12-10.png` (current logos placeholder | new).
+  - Bunny: pre-check 404 (storage and CDN), PUT 201, sha256 `3d2bca7efa6d54bd` matches on local, storage and CDN; served as `image/webp`. The old placeholder file stays on Bunny (never overwritten).
+  - CMS item Microsoft Teams (`6b19b2a23608279d8fd091e6`): `image-1` → `https://cdn.virtualfrontdesk.com/optimized/integrations/integration-image-microsoft-teams.webp`. Staged only.
+
 ## 10 Dec 2026 21:05 UTC: Outlook logo v2 live in CMS; Neat, REST API and Webhooks logos sized to Figma (for review) (not published)
 
 - **Outlook Calendar v2 uploaded and set.** Joe: "Upload and set it".
