@@ -15,7 +15,10 @@ Figma entries are design only. Entries marked **Webflow** changed the Webflow si
   - Figma `3969:272` / `3969:283`: icon box 26×26. Live, the 26×26 SVGs are stretched to 32px (+23%).
   - New `assets/integration-logo-rest-api-v2.svg`, `…-webhooks-v2.svg` and `…-mcp-v2.svg` (MCP is still a draft; same icon family, ready for when it goes live): same paths, canvas `-3 -3 32 32`, so they draw at exactly 26px. The stroke stays 1.73px, as in Figma.
 - Review sheet: `review-logo-neat-devtools-2026-12-10.png`: Figma | live now | proposed, plus every other logo with the wider box.
-- **Waiting for Joe's approval.** Nothing for these three is uploaded yet; the CMS and the class are unchanged.
+- **Applied 21:15 UTC.** Joe: "Apply all".
+  - Bunny: pre-check 404 for all 3 (storage and CDN), PUT 201. sha256 matches on local, storage and CDN: REST API `c419a89bbc685971`, Webhooks `50b893cfa4c8c784`, MCP `f3a0aeccb4eb6e05`; all served as `image/svg+xml`.
+  - CMS `logo` field set to the `-v2.svg` URLs for REST API (`…91f8`), Webhooks (`…91fa`) and MCP (`…91fc`, **still a draft**). The dark-background (`-white`) logos are unchanged. Staged only.
+  - `.int_card_logo_img`: `width` 2rem → 2.75rem (height 2rem, `object-fit: contain`).
 
 ## 10 Dec 2026 20:50 UTC: Webflow `/integrations`: hero pill matches Figma; Outlook Calendar logo v2 ready for review (not published)
 
