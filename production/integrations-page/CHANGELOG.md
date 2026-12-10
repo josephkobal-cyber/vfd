@@ -3,6 +3,23 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 10 Dec 2026 23:22 UTC: About H2 phrased as a question on every integration page, for AI visibility (not published)
+
+- **Joe:** "fro AI visibility perspective it would be cool if the H2 would be phrased like a question on each page". Joe chose option A (a question per page) over one uniform pattern.
+- CMS field `about-heading` (the template page's About H2), all 12 items, staged only. The first sentence of each About body already answers its question.
+  - Microsoft Teams: "About the Virtual Front Desk and Microsoft Teams integration" → "How does Virtual Front Desk work with Microsoft Teams?"
+  - Slack: → "How does Virtual Front Desk notify you in Slack?"
+  - WhatsApp: → "How do WhatsApp alerts from Virtual Front Desk work?"
+  - Outlook Calendar: → "How do I pre-register visitors from Outlook Calendar?"
+  - Google Calendar: → "How do I pre-register visitors from Google Calendar?"
+  - Okta: → "How does Okta single sign-on work with Virtual Front Desk?"
+  - Microsoft sign-in & Azure groups: "About Microsoft sign-in and Azure groups" → "How do Microsoft sign-in and Azure group sync work with Virtual Front Desk?"
+  - Stripe Terminal: → "How does Virtual Front Desk take card payments with Stripe Terminal?"
+  - Neat: → "How does Virtual Front Desk run on Neat Frame and Neat Board?"
+  - REST API: "About the Virtual Front Desk API" → "What can you do with the Virtual Front Desk API?"
+  - Webhooks: "About Virtual Front Desk webhooks" → "What are Virtual Front Desk webhooks?"
+  - MCP (still a draft): "About the Virtual Front Desk MCP connection" → "What is the Virtual Front Desk MCP connection?"
+
 ## 10 Dec 2026 23:40 UTC: card links corrected (22:30 change reverted); Benefits list shows bullets (not published)
 
 - **Card links: my 22:30 change was wrong and is reverted.**
