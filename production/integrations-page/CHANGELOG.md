@@ -3,6 +3,15 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 10 Dec 2026 20:05 UTC: Webflow `/integrations`: category nav active state no longer blinks (not published)
+
+- **Joe:** "sometime scrolling through the page the active state is dissapearing … one second it is active black the other it is not selected" (screenshots: Sign-in & security heading at the top, no tab active).
+- **Cause:** the black tab is Webflow's built-in "current" state for in-page links. It marks a section as current only while that section crosses the **middle line of the screen**. The category groups had a 64px gap between them (48px on tablet). Whenever that gap was on the middle line, no group was current, so the tab went white and came back.
+- **Fix (native, no code):** the groups now touch, so one of them is always on the middle line. The space between them looks the same.
+  - `.int_content`: gap 4rem → 0 (tablet: 3rem → 0).
+  - `.int_group`: `padding-bottom: 4rem` (tablet 3rem). `:last-child` gets `padding-bottom: 0`, so the space before the FAQ doesn't change.
+- Expected behaviour: no tab is black above the first group or once the last group (Developer tools) has scrolled past the middle line into the FAQ. That's how Webflow's native active state works.
+
 ## 10 Dec 2026 19:35 UTC: Webflow `/integrations` hero: live logo chips, spacing as in Figma (not published)
 
 - **Joe:** "the hero also not matching with my original Figma design"; chose "Build chips as live HTML".
