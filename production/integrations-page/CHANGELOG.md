@@ -3,7 +3,22 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
-## 10 Dec 2026 22:30 UTC: Webflow integration cards now link to the CMS template page (not published)
+## 10 Dec 2026 23:40 UTC: card links corrected (22:30 change reverted); Benefits list shows bullets (not published)
+
+- **Card links: my 22:30 change was wrong and is reverted.**
+  - **Joe:** "nothing happening in the designer the page just reloading" / "it is not navigating to the template page".
+  - I first claimed the Designer's Preview mode doesn't follow links. **That was wrong.** Webflow's help page says links work in Preview (help.webflow.com, "Preview mode").
+  - Evidence from staging (published 23:11 UTC): the 8 cards with my 22:30 setting (Page → Integrations Template) rendered `href="/integrations"`. That's the overview page itself, which is why clicking just reloaded. 3 cards (Communication list) rendered the correct `/integrations/<slug>`. The template page `/integrations/microsoft-teams` returns 200.
+  - Reference: the working blog cards on `/blog` (`card_w_img`, `4e220efe…4815`) store the link as `{mode: "collectionPage"}` (Collection page → Current item) and render `/post/<slug>`.
+  - Fix: all 7 card links set back to `{mode: "collectionPage"}`, the same as the blog: the 6 on `/integrations` (`ac8740f5…4870`, `aecf64be…35c7`, `ceba1ba3…1221`, `97aa2c8a…1878`, `7b02c9fb…6913`, `ca6e1666…cd58`) and the "More integrations" card on the template (`357f698d…4dda`).
+  - Why staging showed `href="#"` earlier (before 22:30) is not proven. Most likely that publish predates the Collection page link.
+- **Benefits list shows bullets.** **Joe:** "make those as bulletpoints".
+  - Cause: the global reset `ul, ol { list-style: "" }` hides list markers site-wide. The CMS text is already a `<ul>`.
+  - Fix, using native classes only: the Benefits rich text (`f52565f1…44d4`) went from `intd_rich intd_rich_list` to `intd_rich u-rich-text`. `.u-rich-text ul` is the site's existing utility that turns disc bullets back on (`list-style-position: inside`; `li` margin-bottom 0.5rem, padding-left 0.25rem). New combo `.intd_rich.u-rich-text` (padding-left 0), the same pattern as `.faq-content.u-rich-text` and `.blog_txt.u-rich-text`. No global style changed.
+  - Checked in Chromium with the site's published CSS: `list-style-type: disc`, bullets render.
+  - `intd_rich_list` is now unused (it can be deleted later).
+
+## 10 Dec 2026 22:30 UTC: ~~Webflow integration cards now link to the CMS template page~~ WRONG, reverted at 23:40 (see above) (not published)
 
 - **Joe:** "when i click on an integration card nothing happening, it seems the cards not linked to the template page".
 - Cause: every `.int_card` link was in "Collection page" mode with no page chosen, so it rendered `href="#"`. Checked on staging (`virtualfrontdesk.webflow.io/integrations`): all cards were `href="#"`.
