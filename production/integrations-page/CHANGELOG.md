@@ -3,6 +3,17 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 10 Dec 2026 20:50 UTC: Webflow `/integrations`: hero pill matches Figma; Outlook Calendar logo v2 ready for review (not published)
+
+- **Hero "INTEGRATIONS" pill.** **Joe:** "the chip in hero not matching with figma, have no stroke or border color".
+  - Figma pill `3969:51`: no stroke; fill white 10%; backdrop blur 3.4px; radius 50; padding 8/12; Geist Mono Medium 10px `#ababab`.
+  - `.int_eyebrow`: the 0.5px `rgba(255,255,255,0.2)` border is removed (I had added it at 19:20; it wasn't in Figma). Backdrop blur 6.8px → 3.4px. `.int_eyebrow` is the element's only class, so no other border applies.
+- **Outlook Calendar logo too big.** **Joe:** "one more icon is too big".
+  - The source SVG (`integration-logo-outlook-calendar.svg`, viewBox 25×24) has no padding, so the envelope fills the whole 32px logo box.
+  - New `assets/integration-logo-outlook-calendar-v2.svg`: same paths, padded viewBox `-2.8 -2.85 29.7 29.7`. The envelope is now about 26px wide, the same as Google Calendar. A first try at the Stripe/Entra padding (70%) looked too small, so I dropped it.
+  - Review sheet: `review-logo-outlook-2026-12-10.png` (before and after, next to Google Calendar, Teams, Slack, Microsoft sign-in v2 and Stripe v2).
+  - **Waiting for Joe's approval:** nothing is uploaded to Bunny yet and the CMS is unchanged.
+
 ## 10 Dec 2026 20:35 UTC: Webflow `/integrations` hero background matches the dashes image (not published)
 
 - **Joe:** "change the bg color on the hero to match the uploaded bg image … just on this hero to avoid changing the color globally". His screenshot (wide screen) showed the 1440px artwork box as a darker block on the lighter hero background.
