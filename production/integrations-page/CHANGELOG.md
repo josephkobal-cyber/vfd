@@ -32,7 +32,13 @@ Page "Integrations" (`6b19ccb2b49873dccd47445c`, slug `integrations`, created 9 
 - **Microsoft sign-in and Stripe logos too big.**
   - **Joe:** "microsoft sign in and stripe icons are too big in comparison to thers".
   - Made padded v2 SVGs, `assets/integration-logo-microsoft-entra-id-v2.svg` and `assets/integration-logo-stripe-terminal-v2.svg`, plus the comparison `review-logo-sizes-2026-12-09.png`.
-  - **Not uploaded yet:** they wait for Joe's OK. Bunny and the CMS are unchanged.
+  - **19:00 UTC, Joe approved "Upload both":**
+    - Uploaded to Bunny `website-images-and-video/optimized/integrations/`. Each path returned 404 before its PUT, so nothing was overwritten; each PUT returned 201.
+    - sha256 matches on local, storage and CDN: Entra `cfd58346df426298…`, Stripe `75c2aefb0e4c1eb4…`.
+    - CMS `Logo` field updated, staged only and not published:
+      - Microsoft sign-in & Azure groups (`…91f2`): `integration-logo-microsoft-entra-id.svg` → `…-v2.svg`.
+      - Stripe Terminal (`…91f4`): `integration-logo-stripe-terminal.svg` → `…-v2.svg`.
+    - Rollback: set both fields back to the old URLs. The v1 files are still on Bunny.
 
 ## 9 Dec 2026 ~20:40 CET: 11 integration detail pages built from Joe's Teams PDP (no images)
 
