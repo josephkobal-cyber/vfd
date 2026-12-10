@@ -3,6 +3,15 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 10 Dec 2026 22:30 UTC: Webflow integration cards now link to the CMS template page (not published)
+
+- **Joe:** "when i click on an integration card nothing happening, it seems the cards not linked to the template page".
+- Cause: every `.int_card` link was in "Collection page" mode with no page chosen, so it rendered `href="#"`. Checked on staging (`virtualfrontdesk.webflow.io/integrations`): all cards were `href="#"`.
+- Fix: link set to **Page → Integrations Template** (`6b19b088ae44d27fbbc564f7`). Inside a Collection List, Webflow turns this into a link to the current item (`/integrations/<slug>`).
+  - `/integrations` overview: the 6 card links (one per category Collection List): `ac8740f5…4870`, `aecf64be…35c7`, `ceba1ba3…1221`, `97aa2c8a…1878`, `7b02c9fb…6913`, `ca6e1666…cd58`.
+  - Template page "More integrations" card: `357f698d…4dda`.
+- To verify after Joe publishes: card hrefs on staging should be `/integrations/<slug>`, not `#`.
+
 ## 10 Dec 2026 22:16 UTC: Webflow Integrations CMS template page built; Teams Image 1 from Figma; dark-hero logos filled (not published)
 
 - **Template page built.** **Joe:** "lets build the template page". Page "Integrations Template" (`6b19b088ae44d27fbbc564f7`, slug `detail_integrations`), built to the Figma PDP `3999:2901`. All new classes are `intd_*` (page-specific). Shared classes (`pages`, `int_page`, `hero_wrap`, `int_hero`, `int_hero_art`, `u-container`, `int_card*`) are reused, not modified. No global style changed.
