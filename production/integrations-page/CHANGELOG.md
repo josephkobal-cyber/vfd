@@ -3,6 +3,38 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 11 Dec 2026 21:15 UTC: Figma — OG image "open-graph-virtual-front-integrations" (`4127:3465`): integration logo tiles added
+
+- **Joe:** "add on this slide all the integration logos except the dev tools in exact same logo design as it now the teams".
+- **Added 8 tiles** to the logo row `4127:3554`. Each is a clone of Joe's Teams tile `4127:3561`, with the same 60×60 glass style (4% white fill, gradient stroke, background blur, radius 19.13):
+
+| Tile | Tile id | Logo id | Logo cloned from (PLP tile logo) |
+|---|---|---|---|
+| Slack | `4135:604` | `4135:617` | `3969:158` |
+| WhatsApp | `4135:622` | `4135:635` | `3969:171` |
+| Outlook Calendar | `4135:643` | `4138:604` | `3969:187` |
+| Google Calendar | `4135:670` | `4135:683` | `3969:209` |
+| Okta | `4135:697` | `4135:710` | `3969:231` |
+| Microsoft Entra ID | `4135:713` | `4135:726` | `3969:242` |
+| Stripe Terminal | `4135:731` | `4135:744` | `3969:255` |
+| Neat | `4135:745` | `4135:758` | `3969:264` |
+
+- **Not added:** REST API, Webhooks and MCP (Developer tools), as asked.
+- **Colours on the dark tile** follow the site's dark-background CMS logos:
+  - Okta and Neat are white (as in `integration-logo-okta-white.svg` and `integration-logo-neat-white.svg`). The Okta clone's white frame background was removed.
+  - All other logos keep their brand colours.
+- **Sizes:** each logo is centred in its tile and sized optically to the Teams glyph (25.4×22.8 px):
+  - Slack and Okta: 25.4 px.
+  - Solid-square logos (WhatsApp, Outlook, Google Calendar, Microsoft, Stripe): 23 px.
+  - Neat wordmark: 40 px wide.
+- **Fix during the work:** the second rescale left the Outlook glyph with a bump (its group contains a mask, `Union`). I replaced it with a fresh clone, scaled once from the source. The new logo id is `4138:604`; the old `4135:656` was deleted (my own node).
+- **Joe's own edits while I worked (left as he made them):** he removed the VFD tile `4127:3555` and moved the Microsoft tile to second, after Teams.
+- **Nothing of Joe's was modified:**
+  - The Teams tile, the title and the frame name are untouched.
+  - The PLP logos were cloned, not moved.
+- Row width is now 9 tiles: about 606 px, from x 67.
+- Review: `review-og-integration-logos-2026-12-11.png`.
+
 ## 11 Dec 2026 20:56 UTC: **Webflow** — slider fix: a small picker script replaces the Designer-only settings (not published by me)
 
 - **Joe:** "it is not working we just showing 3 images one under the other, there is no conditional visibility set", then "awful, and also the dots are nowhere near the design in Figma and what we are already using on the homepage".
