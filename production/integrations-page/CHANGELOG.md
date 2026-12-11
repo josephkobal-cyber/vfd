@@ -3,6 +3,31 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 11 Dec 2026 20:56 UTC: **Webflow** — slider fix: a small picker script replaces the Designer-only settings (not published by me)
+
+- **Joe:** "it is not working we just showing 3 images one under the other, there is no conditional visibility set", then "awful, and also the dots are nowhere near the design in Figma and what we are already using on the homepage".
+- **Cause** (staging HTML published at 20:30:08 UTC):
+  - Both sliders were Visible with no conditions, so the single image and both sliders stacked.
+  - The API-created sliders publish with `data-autoplay="false"`, `data-delay="4000"` and nav `w-round w-num`.
+  - `w-num` turns the dots into numbered boxes. That is why they didn't look like the homepage dots.
+  - The API can't set conditional visibility or slider settings (checked earlier).
+- **Fix:** an Embed `189ca63f-…216d`, "Slider picker", placed after the two sliders inside `intd_main`, about 20 lines of inline JS. Before `webflow.js` starts, it:
+  - keeps the slider whose slide images all have a `src` (an empty Link field renders as `src=""`, checked on Teams), choosing the one with the most slides;
+  - removes the other slider, and removes the single image when a slider is kept;
+  - sets `data-autoplay="true"` and `data-delay="5000"`, and removes `w-num`, so the dots look the same as the homepage's;
+  - removes its own `w-embed` wrapper. Otherwise the 50 px flex gap of `intd_main` doubled to 100 px under the image (measured, then fixed).
+- **Dots match the homepage**, measured in the browser:
+  - homepage `.card_slider_wrap`: nav 64×24, 32 px from the right and bottom, `rgba(53,50,51,.2)`, 8 px white round dots, 6 px gap;
+  - integration slider: identical.
+- **Tested** on the real published staging HTML for Stripe (3), Slack (2) and Teams (1), at 1440 and 390 wide, with no JS errors:
+  - Stripe: 1 slider, 3 dots, slide 2 after 5.3 s.
+  - Slack: 1 slider, 2 dots, slide 2 after 5.3 s.
+  - Teams: the single image only, no slider.
+  - The gap under the media is 50 px in every case, the same as before.
+- Navigator names updated: "Single image (used when Image 2 is empty)", "Slider · 2 images", "Slider · 3 images", "Slider picker …".
+- ⚠ On Slack image 1, the pill sits on the white settings card at the bottom right, so the dots are hard to see there. The homepage pattern is the same.
+- Review sheet: `review-slider-fix-2026-12-11.png`.
+
 ## 11 Dec 2026 20:17 UTC: **Webflow** — template sliders switched to Visible (not published by me)
 
 - **Joe:** "no slider on staging, just published".
