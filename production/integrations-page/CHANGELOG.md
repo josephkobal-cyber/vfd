@@ -3,6 +3,16 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 11 Dec 2026 22:00 UTC: **Webflow** — footer: "Integrations" link added under Product (not published by me)
+
+- **Joe:** "now lets add to the footer navigation new link Integrations under product please".
+- **Where:** the component "• Section / Footer" (`1f050495-…10cd`, 34 instances), Product column `8c5f8c1c-…3dba`. Editing the component updates every page that uses it.
+- **New element:** Text Link `13ad801c-f101-99ba-9985-9367d9de525d`, text "Integrations".
+  - Classes `footer_link` + `u-text-style-main`, the same as the other footer links. No new styles and no global changes.
+  - Native page link to "Integrations" (`6b19ccb2b49873dccd47445c`, `/integrations`).
+- **Position:** after API and before All Features, so "All Features" stays the closing catch-all. Product column now reads: Visitor Management, Video Reception, AI Receptionist, Analytics, API, Integrations, All Features (read back and confirmed).
+- `/integrations` is not a draft, so a site publish takes the page live together with the link. It returns 404 on www today because it hasn't been published yet.
+
 ## 11 Dec 2026 21:42 UTC: **Webflow** — per-integration OG images uploaded and stored in a new CMS field; template binding left to Joe (nothing published by me)
 
 - **Joe's answers:** "Upload all 12 (Recommended)" and "New Image field (Recommended)".
