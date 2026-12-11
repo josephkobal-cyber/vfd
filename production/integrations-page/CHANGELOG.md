@@ -3,6 +3,26 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 11 Dec 2026 18:02 UTC: Figma draft of the integration detail images (Figma only, nothing uploaded)
+
+- **Joe:** "go through my figma file … try to create production ready images for each integration page, first just do it in figma use same bg as on the ms teams page".
+- New section `4091:90` "INTEGRATIONS · DETAIL IMAGES · 979×623 (draft)" on the Integrations page, at x -9488, y 1500. It has 12 frames, each 979×623 with fill #EDEFF1, radius 20 and clip content. This is the same panel as the Teams image.
+- Every artwork is a **clone** of Joe's existing Figma work. The originals and Joe's "OPTION 2 · PDP" frames are untouched.
+  - Microsoft Teams `4091:91`: the laptop and portrait group from the Teams PDP panel `3999:3012`, without the slider dots.
+  - Slack `4091:92`: `1602:3647`.
+  - WhatsApp `4091:93`: `2265:43821`, y -10. The top of the device is still cropped by the original framing.
+  - Outlook Calendar `4091:94`: `2279:52207`.
+  - Google Calendar `4091:95`: `2279:52776`, the combined Outlook and Google artwork.
+  - Stripe Terminal `4091:98`: `430:1859`.
+  - Neat `4091:99`: `1:852`, the Neat Pulse laptop.
+  - REST API `4091:100`: the Bash and JSON stack `3763:15481` from the API hero, at 1.2×.
+  - Webhooks `4091:101`: the visit.created card `3567:48826`, the call.missed card `3567:49005` and the webhooks tile `3567:49167`.
+  - MCP `4091:102`: the answer-rate card `3567:49012` and the Claude Code, VS Code and Cursor chips (`3567:49106`, `49112`, `49129`).
+  - Okta `4091:96` and Microsoft Entra ID `4091:97` are **empty**. No Okta or Entra artwork exists yet; there are only placeholder cards and logos.
+- Each 590×466 source was rescaled by 979/590 and its own fill was removed, so the #EDEFF1 panel shows through.
+- Review sheet: `review-figma-detail-images-2026-12-11.png`.
+- **Not done:** no export, no Bunny upload and no CMS change. These wait for Joe's approval.
+
 ## 10 Dec 2026 23:22 UTC: About H2 phrased as a question on every integration page, for AI visibility (not published)
 
 - **Joe:** "fro AI visibility perspective it would be cool if the H2 would be phrased like a question on each page". Joe chose option A (a question per page) over one uniform pattern.
