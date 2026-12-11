@@ -3,6 +3,31 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 11 Dec 2026 19:40 UTC: research only — image slider on the template page (nothing built)
+
+- **Joe:** "can we have a slider for specific integrations where we have multiple images, and have single images for others?"
+- Today only Slack (`image-2`) and Stripe Terminal (`image-2` and `image-3`) have more than one image. Those files are already on Bunny and in the CMS.
+- **Evidence found:** when conditional visibility hides a slide inside one native Webflow Slider, the slide stays in the slider's count. The result is a blank "ghost" slide, and its dot stays. The community fixes use custom code. Sources are Webflow forum threads, not official docs.
+- **Evidence found:** conditional visibility can take several conditions, and all of them must be met (Webflow University). This makes it possible to have one slider per image count, with no custom code.
+- Options were put to Joe before building anything.
+
+## 11 Dec 2026 19:37 UTC: **Webflow** — WhatsApp dark corners fixed; Neat re-exported (CMS staged, not published by me)
+
+- **Joe:** "i noticed some dark thingy on the corners? is it code or image in Figma bug? anyway fix it" and "reexport from Figma the neat image and replace on webflow".
+- **Cause:** a fault in the image, not the page code.
+  - Joe's WhatsApp frame `4112:10233` has no fill, and its inner panel has a 20 px radius. The PNG export filled the transparent corners with Figma's dark canvas grey, RGB 30,30,30.
+  - The page clips the image at 20 px, which left a dark sliver.
+  - Proof: a pixel scan of the corners. The page CSS was correct: `.intd_media` has the #EDEFF1 background with r20 and overflow hidden, and the img has radius 0.
+  - The other 12 covers' corners are their real artwork, so they were not changed.
+- **WhatsApp fix:** a temporary clone (`4122:2`) of Joe's frame with fill #EDEFF1 and radius 0, exported, then **deleted** straight after. Joe's frame was not changed.
+- **Neat:** re-exported as it is in Figma `4112:9908`. The only difference from the earlier file is that the slider-dots pill at the bottom left is gone.
+- **Bunny:** 404 pre-check on storage and CDN, PUT 201, then sha256 matched on local, storage and CDN.
+  - `integration-image-whatsapp-v2.webp`: `32d7e854361de8a9…`
+  - `integration-image-neat-v2.webp`: `d8e4072013751aaf…`
+  - The old files stay on Bunny and were not overwritten.
+- **Webflow CMS:** `image-1` on WhatsApp and on Neat now points to the `-v2` file. This was an update only, with no publish call, and `lastPublished` didn't change.
+- Review sheet (old vs new): `review-whatsapp-neat-v2-2026-12-11.png`.
+
 ## 11 Dec 2026 19:25 UTC: **Webflow** — final cover images and the new REST API icon (CMS staged, not published by me)
 
 - **Joe:** "for each page where i have ready to use images i pasted those … export them, compress, upload to Bunny and then to Webflow", then "when you done upload everything to webflow", "also update the icon for the rest api" and "style in figma the webhook cover image as the cover of rest api".
