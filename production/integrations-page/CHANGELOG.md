@@ -3,6 +3,33 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 11 Dec 2026 20:14 UTC: **Webflow** — native image sliders on the Integrations template (built and hidden; Joe finishes 3 settings in the Designer)
+
+- **Joe chose:** "native, but no arrow needed just the dots" and "Autoplay every 5s".
+- **Template page** `6b19b088ae44d27fbbc564f7`. Inside `intd_main`, after the single image, I added:
+  - **Slider · 2 images** `70545185-…5164`: slides with `image-1` and `image-2`.
+  - **Slider · 3 images** `40d300a0-…6fb5`: slides with `image-1`, `image-2` and `image-3`.
+  - The API can't add a slide, so the third slide was moved in from a temporary slider, which I then deleted.
+  - Each slide holds an `<img class="intd_media_img">`, the same markup as the single image:
+    - `src` is bound to the Image N Link field and `alt` to the H1 field, with `width 979` and `height 623`;
+    - the first slide has `fetchpriority="high"` (the LCP image), the others `decoding="async"`;
+    - there is no lazy loading, because clipped slides would only load once they slide in and would show blank.
+  - The single image block was renamed in the Navigator to "Single image (show if Image 2 not set)". No other change to it.
+- **Styles:** one new class, `intd_slider`. It is the same panel as `intd_media`: aspect-ratio 979/623, r 1.25rem, #EDEFF1 and overflow hidden, plus `height:auto` to override the default 300 px of `.w-slider`.
+  - Dots reuse the site's existing homepage slider pattern, `slider_nav` + `u-hflex-right-center`: a dark-faded pill at the bottom right.
+  - The arrows use `u-display-none`.
+  - No existing class was edited.
+- **Safe state:** both sliders are set to **Hidden**. Publishing now changes nothing on the live pages.
+- **Not possible through the API (verified):**
+  - The Slider element exposes no autoplay or delay setting.
+  - Visibility only binds to booleans, and the collection has no Switch field, so the "Image 2 is set" type of conditional visibility can't be set.
+  - Joe sets these in the Designer; the steps are in the chat reply.
+- **Evidence:**
+  - Local preview with the real site CSS and `webflow.js`, Stripe's 3 images and the slider markup as Webflow publishes it.
+  - Result: 3 dots, the second dot active after 5.2 s on desktop (1440) and phone (390), and height 661.8 px at 1040 wide, the same as the single image.
+  - Review sheet: `review-slider-preview-2026-12-11.png`.
+- ⚠ Round dots and the 5 s autoplay are assumed in the preview. I couldn't read the new sliders' nav/autoplay defaults through the API, so check them in the slider settings.
+
 ## 11 Dec 2026 19:40 UTC: research only — image slider on the template page (nothing built)
 
 - **Joe:** "can we have a slider for specific integrations where we have multiple images, and have single images for others?"
