@@ -3,6 +3,35 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 11 Dec 2026 19:25 UTC: **Webflow** — final cover images and the new REST API icon (CMS staged, not published by me)
+
+- **Joe:** "for each page where i have ready to use images i pasted those … export them, compress, upload to Bunny and then to Webflow", then "when you done upload everything to webflow", "also update the icon for the rest api" and "style in figma the webhook cover image as the cover of rest api".
+- **Sources:** Joe's own 979×623 frames above each PDP frame on the Integrations page. I exported them as they were and edited nothing of his.
+  - Slack: `4105:8856` and `4105:8896`.
+  - WhatsApp: `4112:10233`.
+  - Outlook: `4112:10165`.
+  - Google: `4112:10061`.
+  - Okta: `4112:10037`.
+  - Entra: `4112:9941`.
+  - Stripe: `4105:9471`, `4105:9766` and `4105:9667`.
+  - Neat: `4112:9908`.
+  - REST API: `4112:10654`.
+  - Webhooks: `4112:10914`, Joe's final light version, built from my clone of his REST cover.
+- **Export:** Figma at 2× PNG (1958×1246), then `cwebp -q 80 -m 6 -sharp_yuv`, giving 25–123 KB each. Copies are in `assets/`.
+- **Bunny** (`optimized/integrations/`): 404 pre-check on storage and CDN for all 15 files, PUT 201 for each, then sha256 matched on local, storage and CDN for every file.
+  - The 13 covers are `integration-image-<slug>.webp`.
+  - The extra images are `slack-2`, `stripe-terminal-2` and `stripe-terminal-3`.
+- **Webflow CMS** (Integrations collection, update only, no publish call):
+  - `image-1` on Slack, WhatsApp, Outlook Calendar, Google Calendar, Okta, Microsoft Entra ID, Stripe Terminal, Neat, REST API and Webhooks. Each was `integration-placeholder-<slug>.webp`.
+  - `image-2` on Slack, and `image-2` plus `image-3` on Stripe Terminal. These are the slider fields; the template doesn't show them yet.
+  - Teams is unchanged (already final). MCP is unchanged (no cover in Figma yet; still `integration-placeholder-mcp.webp`).
+- **REST API icon:** a new stroke "</>" code icon on the same 26 px grid with a 1.733 stroke, matching the Webhooks and MCP icons.
+  - Files: `integration-logo-rest-api-v3.svg` (#090909) and `-v3-white.svg`.
+  - Set as `logo` and `logo-for-dark-background` on REST API. They were `-v2.svg` (plain `< >`) and `-white.svg`.
+  - Figma: a new tile `4119:593` "Logo / REST API · v3 icon", to the left of the PLP frame. Joe's PLP tile `3969:272` was **not** changed.
+- ⚠ **Published timestamps:** after the update, the API reports `lastPublished 2026-12-11T19:22:48Z` on the 10 updated items, one second after my update. I made **no** publish call. At the time of checking, staging `/integrations/slack`, `/rest-api` and `/webhooks` still served the placeholders, and the live domain returns 404 for these pages. Joe needs to publish to see the new images.
+- Review sheet: `review-covers-upload-2026-12-11.png`.
+
 ## 11 Dec 2026 18:27 UTC: Figma detail images: Google swapped, Okta and Entra panels designed (Figma only)
 
 - **Joe chose:** "Design Okta + Entra too" and "Google: Google-only".
