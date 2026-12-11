@@ -3,6 +3,40 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 11 Dec 2026 21:31 UTC: Figma — per-integration OG images from Joe's template (not uploaded yet)
+
+- **Joe:** about the detail-page OG images, "i created a template in figma you just need adjust it for each integration and multiply the image".
+- **Template:** Joe's frame `4139:3575` "open-graph-virtual-front-integrations", with the VFD tile, the Teams tile and the title "Virtual Front Desk ⏎& Microsoft Teams" (Manrope Bold 56.31, 100.8 px glass tiles).
+  - Left untouched. It is exported as-is as the Teams image.
+- **11 clones**, placed in the empty column directly below it (x −12883, every 755 px), each named `open-graph-virtual-front-integrations / <slug>`:
+
+| Slug | Frame | Title line 2 | Logo source |
+|---|---|---|---|
+| slack | `4143:615` | & Slack | `3969:158` |
+| whatsapp | `4143:729` | & WhatsApp | `3969:171` |
+| outlook-calendar | `4143:846` | & Outlook Calendar | `3969:187` (scaled once, keeps its mask) |
+| google-calendar | `4143:969` | & Google Calendar | `3969:209` |
+| okta | `4143:1092` | & Okta | `3969:231`, white, frame fill removed |
+| microsoft-entra-id | `4143:1204` | & Microsoft Entra ID (as in the H1) | `3969:242` |
+| stripe-terminal | `4143:1318` | & Stripe Terminal | `3969:255` |
+| neat | `4143:1428` | & Neat | `3969:264`, white |
+| rest-api | `4143:1538` | REST API (as in the H1; no "&" because it's VFD's own API) | v3 icon `4119:594`, white strokes |
+| webhooks | `4143:1651` | Webhooks | `3969:284`, white strokes |
+| mcp | `4143:1764` | MCP for AI assistants (item is still a draft) | `3969:296`, white strokes |
+
+- **Logo sizes**, matched to the Teams glyph in Joe's template (42.5×38.1):
+  - Slack and Okta: 42.5 px.
+  - Solid-square logos: 38.5 px.
+  - Line icons: 40 px.
+  - Neat wordmark: 67 px wide.
+  - Every logo is centred in its tile.
+- **Exports:** 12 images at 1200×630 PNG, alpha fully opaque so saved as RGB (pixels checked identical), 282–287 KB each.
+  - Copies are in `assets/og/open-graph-virtual-front-desk-integration-<slug>.png`.
+  - Review sheet: `review-og-per-integration-2026-12-11.png`.
+- **Bunny pre-check:** all 12 names return 404 on storage and CDN under `open graph images/`.
+- **Not done yet:** the upload, the CMS field and the template binding. These wait for Joe's approval.
+- ⚠ Webflow AI (docs search) could not confirm whether a template's OG image can bind to a **Link** field. The pattern proven on this site is the blog template, which binds an **Image** field (`ImageRef`).
+
 ## 11 Dec 2026 21:18 UTC: **Webflow** — `/integrations` Open Graph image set; file uploaded to Bunny (not published by me)
 
 - **Joe:** "now upload the image to bunny open graph images folder and use it as the open graph image for the integrations page".
