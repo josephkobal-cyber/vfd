@@ -3,6 +3,26 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 11 Dec 2026 21:18 UTC: **Webflow** — `/integrations` Open Graph image set; file uploaded to Bunny (not published by me)
+
+- **Joe:** "now upload the image to bunny open graph images folder and use it as the open graph image for the integrations page".
+- **Export:** Joe's frame `4127:3465` as it stands now (his edits included: no VFD tile, Microsoft second), exported at 1200×630 PNG. This matches the other OG images in the folder: features and API are both 1200×630 PNG.
+  - The alpha channel was fully opaque (255), so I saved the file as RGB. I checked that every pixel is identical. Size went from 385 KB to 307 KB.
+- **Bunny:** `open graph images/open-graph-virtual-front-desk-integrations.png`. The name follows the folder's `open-graph-virtual-front-desk-<page>.png` pattern.
+  - Before uploading, the name returned 404 on both storage and CDN, so nothing was overwritten.
+  - `PUT 201`.
+  - sha256 `7f9cd155…6fd3`, identical locally, on storage and on the CDN (`image/png`, 307,236 bytes).
+  - Copy: `assets/open-graph-virtual-front-desk-integrations.png`.
+- **Webflow:** page "Integrations" `6b19ccb2b49873dccd47445c`:
+  - set `openGraph.imageUrl` = `https://cdn.virtualfrontdesk.com/open%20graph%20images/open-graph-virtual-front-desk-integrations.png`;
+  - the URL uses the same `%20` form as features, API, analytics and AI receptionist;
+  - `titleCopied` and `descriptionCopied` were left true, as before;
+  - read back and confirmed.
+- **Template page (`6b19b088ae44d27fbbc564f7`):** no OG image is set (`imageUrl` null). Staging detail pages (Stripe, Slack) output no `og:image` meta.
+  - The "Image 1" help text says "Main image and Open Graph image", but the binding was never made.
+  - Image 1 is a **Link** field, and Image 1 files are WebP at 979:623, not 1.91:1.
+  - ⚠ Not verified: whether Webflow's page-settings OG image can bind to a Link field (the blog template binds an Image field, `ImageRef`). Not changed; options are in my reply to Joe.
+
 ## 11 Dec 2026 21:15 UTC: Figma — OG image "open-graph-virtual-front-integrations" (`4127:3465`): integration logo tiles added
 
 - **Joe:** "add on this slide all the integration logos except the dev tools in exact same logo design as it now the teams".
