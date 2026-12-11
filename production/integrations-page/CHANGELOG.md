@@ -3,6 +3,19 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 11 Dec 2026 18:27 UTC: Figma detail images: Google swapped, Okta and Entra panels designed (Figma only)
+
+- **Joe chose:** "Design Okta + Entra too" and "Google: Google-only".
+- **Joe:** "i updated the Figma frames, do not overwrite anything". Joe's own changes to WhatsApp (`4093:7206`, a new frame), Stripe, Neat and Webhooks (tile removed) were **not touched**. Each write script checked first that it only touched empty frames or nodes I had created.
+- Google Calendar `4091:95`: my earlier combined clone was replaced by a clone of the Google-only artwork `2279:52731` (`4095:2`), at y -40.
+- Okta `4091:96`, new: Outlook-style logo tile with the `okta-logo` clone, plus a white "Sign in" card (`4102:2`). The card has a work email field, a "Continue with Okta" button and the line "Single sign-on is required for your organization". An "MFA verified · Okta sign-on policy" card (`4102:16`) sits on top.
+- Microsoft Entra ID `4091:97`, new: a tile with the Microsoft four-square logo, plus a station "Who are you here to see?" employee directory card (`4102:21`) with 3 sample people. An "Azure group synced · Reception directory" card (`4102:44`) sits on top.
+- Facts come from `CONTENT.md`, which is sourced from the help centre: Okta is OIDC SSO that admins can require, with MFA through the Okta sign-on policy; an Azure group becomes the station employee directory and syncs automatically.
+- ⚠ Both are **illustrations**, not screenshots of the real VFD screens. The names are made up and "Reception directory" is a sample group name.
+- Style matches the Outlook panel: Lato, #1D1C1D text, cards with r 22.7 and shadow 0/6.6/73 at 15%, bleeding off the right edge.
+- Review sheet updated: `review-figma-detail-images-2026-12-11.png`.
+- **Not done:** export, Bunny upload, CMS. These wait for Joe's approval.
+
 ## 11 Dec 2026 18:02 UTC: Figma draft of the integration detail images (Figma only, nothing uploaded)
 
 - **Joe:** "go through my figma file … try to create production ready images for each integration page, first just do it in figma use same bg as on the ms teams page".
