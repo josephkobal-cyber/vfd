@@ -1,0 +1,30 @@
+<script>
+/* Integrations template: one slider (Image 1-3), switched by the CMS "Image slider" toggle.
+   Drops slides that are hidden (toggle off) or have an empty image, turns a 1-image slider
+   into the plain .intd_media panel (no dots), sets 5 s autoplay.
+   Runs before webflow.js starts the slider, then removes its own wrapper. */
+(function(){
+  var s=document.currentScript, wrap=s&&s.parentNode, root=s&&s.closest('.intd_main');
+  if(root){
+    var sliders=[].slice.call(root.querySelectorAll('.intd_slider')), sl=sliders[0];
+    sliders.forEach(function(x){ if(x.querySelectorAll('.w-slide').length>sl.querySelectorAll('.w-slide').length) sl=x; });
+    if(sl){
+      sliders.forEach(function(x){ if(x!==sl) x.parentNode.removeChild(x); });
+      [].forEach.call(root.querySelectorAll('.intd_media'),function(m){ m.parentNode.removeChild(m); });
+      [].forEach.call(sl.querySelectorAll('.w-slide'),function(d){ var i=d.querySelector('img');
+        if(!i||!i.getAttribute('src')||d.classList.contains('w-condition-invisible')||d.style.display==='none') d.parentNode.removeChild(d); });
+      var left=sl.querySelectorAll('.w-slide img');
+      if(left[0]){ left[0].setAttribute('fetchpriority','high'); left[0].removeAttribute('decoding'); }
+      if(left.length<2){
+        var box=document.createElement('div'); box.className='intd_media';
+        if(left[0]) box.appendChild(left[0]);
+        sl.parentNode.replaceChild(box,sl);
+      } else {
+        sl.setAttribute('data-autoplay','true'); sl.setAttribute('data-delay','5000');
+        var nav=sl.querySelector('.w-slider-nav'); if(nav) nav.classList.remove('w-num');
+      }
+    }
+  }
+  if(wrap && wrap.classList && wrap.classList.contains('w-embed')) wrap.parentNode.removeChild(wrap);
+})();
+</script>

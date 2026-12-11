@@ -3,6 +3,50 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 11 Dec 2026 23:20 UTC: **Webflow** — template media: one slider in the Designer + CMS toggle "Image slider" (not published by me)
+
+- **Joe:** "Jeff complaining about the look of the designer on the template page, 3 images under each other, asking fixing it" (Designer screenshot of the Slack template page: single image, 2-image slider and 3-image slider stacked), then "add a toggle button in the cms setup to turn on and off the slider, maybe that helps".
+- **Cause:** the picker script only runs on the published site, so the Designer showed all three media blocks.
+- **CMS:** new Switch field **Image slider** (`image-slider`, `bb25f1f9…3c091f`). Help text: "On = Image 1-3 play as a slider with dots (empty images are skipped). Off = Image 1 only, no dots."
+  - Values set (staged, not published): **on** for Slack and Stripe Terminal, **off** for the other 10 items, MCP included.
+- **Template `6b19b088ae44d27fbbc564f7`:**
+  - "Single image" `716d911b-…3815` and "Slider · 2 images" `70545185-…5164` are now **Hidden**: not on the canvas and not in the published HTML. They were not deleted, so they can be switched back. Navigator names now start with "OLD … (hidden, not used)".
+  - The only visible media block is now the 3-slide slider `40d300a0-…6fb5`, named "Image slider (CMS toggle 'Image slider')".
+  - Slide 2 `…6fb8`, slide 3 `d809a470-…e8b0` and the dots `…6fbd` have their **visibility bound to the switch** (native binding, read back and confirmed). With the switch off, only slide 1 is visible.
+  - Picker embed `189ca63f-…216d` code replaced; copy in `slider-picker.html`. Before `webflow.js` starts, it:
+    - drops slides with an empty image or that the toggle hides;
+    - turns a 1-image slider into the plain `.intd_media` panel, so there are no dots and no autoplay;
+    - sets 5 s autoplay and the homepage dot style when 2 or more images remain.
+  - It still handles the old 3-block layout, in case the old blocks are switched back on.
+- **Tested** locally on today's staging HTML (published 22:01:29 UTC) with the new layout applied, at 1440 and 390 wide, with no JS errors:
+  - Teams: plain image, no dots.
+  - Slack: 2 dots, slide 2 after 5.3 s. The empty slide 3 is skipped.
+  - Stripe Terminal: 3 dots, slide 2 after 5.3 s.
+  - Slack and Stripe with the toggle off: Image 1 only, no dots. Tested both ways Webflow might hide the slides: left out of the HTML, or marked `w-condition-invisible`.
+  - The gap under the media is 50 px and the first image keeps `fetchpriority="high"` in every case.
+- Review sheet: `review-slider-toggle-2026-12-11.png`.
+- ⚠ Not verified until Joe opens the Designer and publishes:
+  - whether the canvas hides slides 2–3 and the dots for items with the switch off;
+  - how the published HTML hides them. The script handles both ways.
+- ⚠ The canvas may still show numbered dots ("1 2 3"), from the slider's nav setting, which the API can't change. The published site shows round dots, because the script removes `w-num`.
+
+## 11 Dec 2026 23:20 UTC: **Webflow** — header: "Integrations" added to the Product menu, desktop and mobile (not published by me)
+
+- **Joe:** "yes add it to the header product menu too".
+- **Where:** the component "Section / Navbar v2" (`be3ac062-…d600`, 32 instances). Editing the component updates every page that uses it.
+- **Desktop mega-menu, Product column:** a new "Nav / Mega link" instance `771d9207-4570-a97c-2629-697c89b6e6a3`, placed after API and before All Features.
+  - Title: "Integrations".
+  - Description: "Connect Teams, Slack, Okta and more". All three are on the integrations page.
+  - Link: native page link to `/integrations` (`6b19ccb2b49873dccd47445c`).
+  - No badge.
+  - The API can't insert next to a component instance, so I appended the new link and then moved All Features back to the end. The order is now Visitor Management, Video Reception, Analytics, API, Integrations, All Features.
+- **Mobile menu, Product dropdown:**
+  - New `li.nav_dropdown_item.is-mobile` `250d3444-5496-05fd-b2c0-0fff7027c5d1`, after API.
+  - Inside it: `a.nav_dropdown_link` (page link to `/integrations`) > `div.nav_dropdown_text` "Integrations".
+  - Same classes as its siblings. No new styles.
+- Both read back and confirmed, again after a session restart at about 23:18 UTC.
+- The older "Section / Navbar" (3 instances) has no Product/API list, so nothing was added there.
+
 ## 11 Dec 2026 22:00 UTC: **Webflow** — footer: "Integrations" link added under Product (not published by me)
 
 - **Joe:** "now lets add to the footer navigation new link Integrations under product please".
