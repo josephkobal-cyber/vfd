@@ -3,6 +3,16 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 11 Dec 2026 20:17 UTC: **Webflow** — template sliders switched to Visible (not published by me)
+
+- **Joe:** "no slider on staging, just published".
+- **Checked:**
+  - Staging `/integrations/stripe-terminal` is marked "Last Published 20:15:25 UTC".
+  - Its HTML has `<div class="intd_media">` with no condition and no `intd_slider` markup. Both sliders were still Hidden, and no conditions had been added yet.
+- **Changed:** both sliders are now **Visible** (`70545185-…5164` and `40d300a0-…6fb5`), so Joe can see and select them on the canvas.
+- **Risk:** the detail pages return 404 on www.virtualfrontdesk.com (checked). Until the conditions are set, a publish only affects staging, where all three media blocks would show.
+- **Still needed in the Designer:** conditional visibility on the 3 blocks, and autoplay at 5000 ms on the 2 sliders.
+
 ## 11 Dec 2026 20:14 UTC: **Webflow** — native image sliders on the Integrations template (built and hidden; Joe finishes 3 settings in the Designer)
 
 - **Joe chose:** "native, but no arrow needed just the dots" and "Autoplay every 5s".
