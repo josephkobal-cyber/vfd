@@ -3,6 +3,26 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 11 Dec 2026 21:42 UTC: **Webflow** — per-integration OG images uploaded and stored in a new CMS field; template binding left to Joe (nothing published by me)
+
+- **Joe's answers:** "Upload all 12 (Recommended)" and "New Image field (Recommended)".
+- **Bunny:** uploaded 12 files to `open graph images/open-graph-virtual-front-desk-integration-<slug>.png`.
+  - Before each upload the name returned 404 on storage and CDN.
+  - Each `PUT` returned 201.
+  - sha256 is identical locally, on storage and on the CDN for all 12.
+- **CMS field:** added `open-graph-image` (Image, "Open Graph image", id `fbb7a73d49a181c2d982935f2c3c091f`), with help text giving the Bunny source and the 1200×630 size.
+  - Image 1's help text no longer says it is the OG image; it now points to the new field.
+- **CMS items:** all 12 now hold their Open Graph image, imported from the Bunny URLs.
+  - Webflow keeps its own copy on `cdn.prod.website-files.com`. I checked all 12 copies: byte-identical to the Bunny files.
+  - Draft/published state is unchanged (MCP is still a draft). The changes are staged, not published.
+  - Including `alt` in the image object returned 400 "Missing fields", so the images are stored without alt text. The OG meta tag doesn't use it.
+- **Template binding: not possible through the API.**
+  - `update_page_settings` with the blog's binding string (`{{wf {"path":"open-graph-image","type":"ImageRef"} }}`) was rejected: `openGraph.imageUrl` must match `^https?://`.
+  - Nothing changed; the template's OG image is still empty.
+  - The blog template's binding must have been made in the Designer.
+  - **Joe to do:** in the Integrations Template page settings, set the Open Graph image from the CMS field "Open Graph image", then publish.
+- **After Joe publishes, I'll check:** `og:image` on the staging pages for Teams, Slack and Stripe Terminal.
+
 ## 11 Dec 2026 21:31 UTC: Figma — per-integration OG images from Joe's template (not uploaded yet)
 
 - **Joe:** about the detail-page OG images, "i created a template in figma you just need adjust it for each integration and multiply the image".
