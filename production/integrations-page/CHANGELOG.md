@@ -3,6 +3,12 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 15 Dec 2026 20:26 UTC: **Figma** — Teams LP: old "Setup in five steps" hidden (not deleted)
+
+- **Joe:** "Hide old setup".
+- Hidden: band `4153:4652` ("Connect Microsoft Teams in five steps") and its 3 step cards `4153:4688`. Both still exist; to bring them back, turn their visibility on in the layers panel.
+- The new "How to set up" accordion (`4168:3834`) now covers setup alone. Page height: 14,151 px.
+
 ## 15 Dec 2026 20:22 UTC: **Figma** — Teams LP: "How it works" rewritten as "How to set up"; answers added to Joe's 5-step accordion
 
 - **Joe:** (screenshot of the band and his new 5-step accordion) "this section should be rewritten to how to setup".
