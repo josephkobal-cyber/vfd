@@ -3,6 +3,14 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 15 Dec 2026 21:58 UTC: **Figma** — Teams LP: employee avatars added to the Employee directory card
+
+- **Joe:** "i would add some employee avatars though to the second card".
+- **New avatar row** in the VFD card "VFD / Employee directory" (layer "Visual / Entra group to directory", panel `4154:2887`), as a new frame "Avatars":
+  - 5 tinted initials avatars (AT, DK, MG, LO, SR) plus "+19", which adds up to the Entra card's "24 members";
+  - 32 px circles, 28 px apart, with a 2 px white ring; the initials are on top so none are cut off.
+- **Card resized:** 72 → 116 px tall. Both cards are re-centred vertically in the panel (top of the Microsoft card at y 115).
+
 ## 15 Dec 2026 21:51 UTC: **Figma** — Teams LP: Employee directory and call queue visuals simplified
 
 - **Joe:** "too heavy the visual on both cards", "to buisy everything", "i need a more clean UI design", "really show whats important", "no need to be so detailed".
