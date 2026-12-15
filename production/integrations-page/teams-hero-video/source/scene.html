@@ -1,0 +1,99 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500&display=block" rel="stylesheet">
+<style>
+  html,body{margin:0;background:transparent;}
+  #stage{position:relative;width:614px;height:568px;overflow:hidden;font-family:Manrope,sans-serif;-webkit-font-smoothing:antialiased;}
+  #laptop{position:absolute;left:0;top:0;width:614px;height:568px;}
+  /* visible screen area of the laptop (Figma: Screen Mask at frame -226,16, 746x485) */
+  #screen{position:absolute;left:-226px;top:16px;width:746px;height:485px;overflow:hidden;border-radius:6px;}
+  #pop{position:absolute;left:436.4px;top:264.2px;width:288.5px;height:199.3px;border-radius:13.9px;
+       background:rgba(255,255,255,.10);backdrop-filter:blur(10px) saturate(1.15);-webkit-backdrop-filter:blur(10px) saturate(1.15);
+       box-shadow:0 14px 36px rgba(0,0,0,.38),inset 0 0 0 .6px rgba(255,255,255,.10);
+       color:#fff;opacity:0;transform-origin:50% 60%;will-change:transform,opacity;}
+  .abs{position:absolute}
+  #teams{left:16.7px;top:16.7px;width:13.6px;height:12.7px}
+  #title{left:39px;top:15.6px;font-size:10.56px;font-weight:500;line-height:14px;white-space:nowrap}
+  #dots{left:234.2px;top:22.3px;width:9.8px;height:2.5px}
+  #dots i{position:absolute;top:0;width:2.5px;height:2.5px;border-radius:50%;background:#fff}
+  #close{left:255.8px;top:16.7px;width:13.9px;height:13.9px}
+  #avatarWrap{left:112.9px;top:43.2px;width:61.3px;height:61.3px}
+  #avatar{position:absolute;inset:0;border-radius:50%;background:rgba(255,255,255,.10);display:flex;align-items:center;justify-content:center;font-size:18.37px;font-weight:500}
+  .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.55);opacity:0}
+  #name{left:0;width:100%;top:107.5px;text-align:center;font-size:13.27px;font-weight:500;line-height:18px}
+  #sub{left:0;width:100%;top:129.2px;text-align:center;font-size:7.39px;font-weight:400;line-height:10px;opacity:.9}
+  .btn{top:160.3px;width:75.3px;height:25.1px;border-radius:4.2px;display:flex;align-items:center;justify-content:center}
+  #bVideo{left:16.7px;background:#5b61a8}
+  #bPhone{left:105.9px;background:#5b61a8}
+  #bEnd{left:195.1px;background:#cf333c}
+  #fade{position:absolute;left:0;top:0;width:227px;height:568px;background:linear-gradient(to right,#000 0%,rgba(0,0,0,0) 100%);pointer-events:none}
+</style></head>
+<body>
+<div id="stage">
+  <img id="laptop" src="assets/laptop@2x.png" alt="">
+  <div id="screen">
+    <div id="pop">
+      <svg id="teams" class="abs" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#c)"><path d="M9.5139 4.75818H13.0371C13.3699 4.75818 13.6398 5.02801 13.6398 5.36086V8.57002C13.6398 9.79335 12.6481 10.7851 11.4247 10.7851H11.4143C10.1909 10.7852 9.19909 9.79366 9.19891 8.57033V5.07317C9.19892 4.8992 9.33994 4.75818 9.5139 4.75818Z" fill="#5059C9"/><path d="M11.8951 4.12367C12.6835 4.12367 13.3225 3.48459 13.3225 2.69625C13.3225 1.90791 12.6835 1.26883 11.8951 1.26883C11.1068 1.26883 10.4677 1.90791 10.4677 2.69625C10.4677 3.48459 11.1068 4.12367 11.8951 4.12367Z" fill="#5059C9"/><path d="M7.45441 4.12381C8.59312 4.12381 9.51623 3.2007 9.51623 2.06198C9.51623 0.923265 8.59312 0.000152588 7.45441 0.000152588C6.31569 0.000152588 5.39258 0.923265 5.39258 2.06198C5.39258 3.2007 6.31569 4.12381 7.45441 4.12381Z" fill="#7B83EB"/><path d="M10.2035 4.75818H4.38784C4.05895 4.76632 3.79878 5.03926 3.80641 5.36817V9.02838C3.76048 11.0021 5.32199 12.64 7.29565 12.6883C9.26932 12.64 10.8308 11.0021 10.7849 9.02838V5.36817C10.7925 5.03926 10.5324 4.76632 10.2035 4.75818Z" fill="#7B83EB"/><path opacity=".1" d="M7.61277 4.75818V9.88737C7.61119 10.1226 7.46866 10.3339 7.25116 10.4234C7.18191 10.4527 7.10748 10.4678 7.03229 10.4679H4.08546C4.04422 10.3632 4.00616 10.2585 3.97444 10.1506C3.8634 9.78667 3.80674 9.40829 3.80632 9.02775V5.36721C3.79869 5.03883 4.05843 4.76632 4.3868 4.75818H7.61277Z" fill="#000"/><path opacity=".2" d="M7.29557 4.75818V10.2046C7.29556 10.2798 7.28045 10.3542 7.25116 10.4234C7.1616 10.6409 6.9503 10.7835 6.71509 10.7851H4.23455C4.18062 10.6804 4.12987 10.5757 4.08546 10.4679C4.04105 10.36 4.00616 10.2585 3.97444 10.1507C3.8634 9.78667 3.80674 9.40829 3.80632 9.02775V5.36721C3.79869 5.03883 4.05843 4.76632 4.3868 4.75818H7.29557Z" fill="#000"/><path opacity=".2" d="M7.29556 4.75818V9.57017C7.29314 9.88975 7.03467 10.1482 6.71508 10.1506H3.97444C3.8634 9.78667 3.80674 9.40829 3.80632 9.02775V5.36721C3.79869 5.03883 4.05843 4.76632 4.3868 4.75818H7.29556Z" fill="#000"/><path opacity=".2" d="M6.97835 4.75818V9.57017C6.97594 9.88975 6.71746 10.1482 6.39787 10.1506H3.97444C3.8634 9.78667 3.80674 9.40829 3.80632 9.02775V5.36721C3.79869 5.03883 4.05843 4.76632 4.3868 4.75818H6.97835Z" fill="#000"/><path opacity=".1" d="M7.61286 3.11795V4.11715C7.55893 4.12032 7.50818 4.12349 7.45426 4.12349C7.40033 4.12349 7.34958 4.12032 7.29565 4.11715C7.18858 4.11004 7.08239 4.09305 6.97845 4.0664C6.33611 3.91428 5.80543 3.4638 5.55103 2.85468C5.50726 2.75239 5.47327 2.64617 5.44952 2.53748H7.03237C7.35246 2.53869 7.61164 2.79786 7.61286 3.11795Z" fill="#000"/><path opacity=".2" d="M7.29565 3.43503V4.11702C7.18858 4.10992 7.08239 4.09293 6.97844 4.06627C6.3361 3.91415 5.80543 3.46367 5.55103 2.85455H6.71516C7.03525 2.85576 7.29443 3.11495 7.29565 3.43503Z" fill="#000"/><path opacity=".2" d="M6.97844 3.43504V4.06627C6.3361 3.91415 5.80543 3.46367 5.55103 2.85455H6.39796C6.71805 2.85577 6.97723 3.11495 6.97844 3.43504Z" fill="#000"/><path d="M0.581432 2.85455H6.39705C6.71817 2.85455 6.97848 3.11487 6.97848 3.43599V9.2516C6.97848 9.57272 6.71816 9.83303 6.39705 9.83303H0.581432C0.260313 9.83303 0 9.57271 0 9.2516V3.43599C0 3.11487 0.260319 2.85455 0.581432 2.85455Z" fill="url(#g)"/><path d="M5.01949 5.06808H3.85693V8.23378H3.11627V5.06808H1.95911V4.45398H5.01949V5.06808Z" fill="#fff"/></g><defs><linearGradient id="g" x1="1.21231" y1="2.40023" x2="5.76619" y2="10.2874" gradientUnits="userSpaceOnUse"><stop stop-color="#5A62C3"/><stop offset=".5" stop-color="#4D55BD"/><stop offset="1" stop-color="#3940AB"/></linearGradient><clipPath id="c"><rect width="13.6398" height="12.6882" fill="#fff"/></clipPath></defs></svg>
+      <div id="title" class="abs">Microsoft Teams</div>
+      <div id="dots" class="abs"><i style="left:0"></i><i style="left:3.6px"></i><i style="left:7.2px"></i></div>
+      <svg id="close" class="abs" viewBox="0 0 14 14" fill="none"><path d="M3.71701 11.0351L2.90393 10.222L6.15626 6.96971L2.90393 3.71738L3.71701 2.9043L6.96934 6.15663L10.2217 2.9043L11.0348 3.71738L7.78242 6.96971L11.0348 10.222L10.2217 11.0351L6.96934 7.78279L3.71701 11.0351Z" fill="#fff"/></svg>
+      <div id="avatarWrap" class="abs">
+        <div class="ring" id="r1"></div><div class="ring" id="r2"></div>
+        <div id="avatar">VFD</div>
+      </div>
+      <div id="name" class="abs">Virtual Front Desk</div>
+      <div id="sub" class="abs">is calling you</div>
+      <div id="bVideo" class="abs btn"><svg width="13.8" height="13.8" viewBox="0 0 14 14" fill="none"><path d="M2.29291 11.4661C1.97761 11.4661 1.70769 11.3538 1.48316 11.1293C1.25863 10.9048 1.14636 10.6349 1.14636 10.3196V3.44025C1.14636 3.12495 1.25863 2.85503 1.48316 2.6305C1.70769 2.40597 1.97761 2.2937 2.29291 2.2937H9.17222C9.48752 2.2937 9.75744 2.40597 9.98197 2.6305C10.2065 2.85503 10.3188 3.12495 10.3188 3.44025V6.01999L12.1246 4.21417C12.2201 4.11863 12.3252 4.09474 12.4399 4.14252C12.5545 4.19029 12.6119 4.28106 12.6119 4.41482V9.34499C12.6119 9.47876 12.5545 9.56953 12.4399 9.6173C12.3252 9.66507 12.2201 9.64118 12.1246 9.54564L10.3188 7.73982V10.3196C10.3188 10.6349 10.2065 10.9048 9.98197 11.1293C9.75744 11.3538 9.48752 11.4661 9.17222 11.4661H2.29291Z" fill="#fff"/></svg></div>
+      <div id="bPhone" class="abs btn"><svg width="11.2" height="11.8" viewBox="0 0 12 12" fill="none"><path d="M10.5004 11.8116C9.20977 11.8116 7.93465 11.5136 6.67502 10.9176C5.41539 10.3215 4.26933 9.47665 3.23684 8.38298C2.20436 7.28931 1.40676 6.07534 0.844057 4.74106C0.281352 3.40678 0 2.0561 0 0.689012C0 0.492151 0.0619491 0.328101 0.185847 0.196861C0.309746 0.0656202 0.464618 0 0.650466 0H3.1594C3.30395 0 3.43301 0.0519493 3.54659 0.155848C3.66016 0.259747 3.72727 0.382784 3.74792 0.524961L4.15059 2.82167C4.17124 2.99665 4.16608 3.1443 4.1351 3.2646C4.10413 3.38491 4.04734 3.48881 3.96474 3.5763L2.46248 5.18399C2.66897 5.58865 2.91419 5.97964 3.19812 6.35696C3.48206 6.73427 3.79438 7.09792 4.1351 7.44789C4.45517 7.78693 4.79073 8.10136 5.14178 8.39118C5.49282 8.681 5.86452 8.94622 6.25686 9.18683L7.71267 7.64475C7.80559 7.54632 7.92691 7.4725 8.07662 7.42328C8.22633 7.37407 8.37346 7.3604 8.518 7.38227L10.6552 7.84161C10.7998 7.88536 10.9185 7.96465 11.0115 8.07948C11.1044 8.19432 11.1508 8.32283 11.1508 8.465V11.1226C11.1508 11.3195 11.0889 11.4835 10.965 11.6148C10.8411 11.746 10.6862 11.8116 10.5004 11.8116Z" fill="#fff"/></svg></div>
+      <div id="bEnd" class="abs btn"><svg width="12.2" height="5.6" viewBox="0 0 16 7" fill="none"><path d="M0.197112 3.01603C1.10971 2.04935 2.2103 1.30501 3.49889 0.783007C4.78747 0.261002 6.16185 0 7.622 0C9.08215 0 10.4565 0.261002 11.7451 0.783007C13.0337 1.30501 14.1343 2.04935 15.0469 3.01603C15.1783 3.15523 15.244 3.31763 15.244 3.50323C15.244 3.68884 15.1783 3.85124 15.0469 3.99044L13.2728 5.86966C13.1706 5.97793 13.0446 6.03786 12.895 6.04946C12.7453 6.06106 12.6157 6.02433 12.5062 5.93926L10.6883 4.61685C10.5569 4.50858 10.462 4.40031 10.4036 4.29204C10.3452 4.18378 10.316 4.06777 10.316 3.94404L10.305 1.68202C9.88889 1.55055 9.45449 1.45775 9.00185 1.40361C8.5492 1.34948 8.0856 1.32628 7.61105 1.33401C7.1584 1.33401 6.71123 1.36301 6.26953 1.42101C5.82783 1.47901 5.38796 1.56988 4.94992 1.69362V3.87444C4.94992 4.01364 4.91341 4.15671 4.84041 4.30364C4.7674 4.45058 4.67249 4.57045 4.55567 4.66325L2.73778 5.93926C2.60637 6.01659 2.46948 6.04946 2.32711 6.03786C2.18475 6.02626 2.06611 5.97019 1.9712 5.86966L0.197112 3.99044C0.0656986 3.85124 0 3.68884 0 3.50323C0 3.31763 0.0656986 3.15523 0.197112 3.01603Z" fill="#fff"/></svg></div>
+    </div>
+  </div>
+  <div id="fade"></div>
+</div>
+<script>
+// 6 s loop. Times in ms. Every animation is driven by setting currentTime from the renderer (or plays live when opened in a browser).
+const D = 6000;
+const ease = {
+  out: 'cubic-bezier(0.16, 1, 0.3, 1)',     // ease-out-expo: fast in, soft landing
+  inn: 'cubic-bezier(0.4, 0, 1, 1)',
+  sine:'cubic-bezier(0.37, 0, 0.63, 1)'
+};
+const pop = document.getElementById('pop');
+// appear 350-1000 ms, hold, leave 5050-5450 ms, empty until 6000
+pop.animate([
+  {offset:0,       opacity:0, transform:'translateY(14px) scale(.965)', easing:'linear'},
+  {offset:350/D,   opacity:0, transform:'translateY(14px) scale(.965)', easing:ease.out},
+  {offset:1000/D,  opacity:1, transform:'translateY(0) scale(1)',       easing:'linear'},
+  {offset:5050/D,  opacity:1, transform:'translateY(0) scale(1)',       easing:ease.inn},
+  {offset:5450/D,  opacity:0, transform:'translateY(-6px) scale(.985)', easing:'linear'},
+  {offset:1,       opacity:0, transform:'translateY(-6px) scale(.985)'}
+], {duration:D, iterations:Infinity});
+// inner content settles slightly after the card (staggered, product-like)
+for (const [sel,delay] of [['#avatarWrap',120],['#name',170],['#sub',200],['#bVideo',230],['#bPhone',260],['#bEnd',290]]) {
+  document.querySelector(sel).animate([
+    {offset:0, opacity:0, transform:'translateY(5px)'},
+    {offset:(350+delay)/D, opacity:0, transform:'translateY(5px)', easing:ease.out},
+    {offset:(950+delay)/D, opacity:1, transform:'translateY(0)'},
+    {offset:1, opacity:1, transform:'translateY(0)'}
+  ], {duration:D, iterations:Infinity});
+}
+// ringing: two soft rings leave the avatar every 1.2 s while the call is ringing (1.1 s - 4.7 s)
+const ringKF = (start) => {
+  const k=[{offset:0,opacity:0,transform:'scale(1)'}];
+  for (let s=start; s+1100<=4900; s+=1200) {
+    k.push({offset:s/D, opacity:.55, transform:'scale(1)', easing:ease.out});
+    k.push({offset:(s+1100)/D, opacity:0, transform:'scale(1.75)', easing:'linear'});
+  }
+  k.push({offset:1,opacity:0,transform:'scale(1.75)'});
+  return k;
+};
+document.getElementById('r1').animate(ringKF(1100), {duration:D, iterations:Infinity});
+document.getElementById('r2').animate(ringKF(1500), {duration:D, iterations:Infinity});
+// avatar breathes in time with the rings
+const av=[{offset:0,transform:'scale(1)'}];
+for (let s=1100; s+1200<=4900; s+=1200){ av.push({offset:s/D,transform:'scale(1)',easing:ease.sine}); av.push({offset:(s+300)/D,transform:'scale(1.05)',easing:ease.sine}); av.push({offset:(s+700)/D,transform:'scale(1)'}); }
+av.push({offset:1,transform:'scale(1)'});
+document.getElementById('avatar').animate(av,{duration:D,iterations:Infinity});
+window.seek = (t) => { for (const a of document.getAnimations()) { a.pause(); a.currentTime = t; } };
+</script>
+</body></html>

@@ -3,6 +3,27 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 15 Dec 2026 20:50 UTC: Teams LP hero — looping incoming-call video with transparent background (nothing uploaded or published)
+
+- **Joe:** "for the hero can you create a video of how the incoming call UI appears on the notebook screen / a looped 6sec video will do, it should be with transparent background so I can embed in in webflow / the animation should feel natural and product like".
+- **Source of truth:** the Figma hero laptop `4153:6698` (614×568) and its pop-up `4153:6731`.
+  - To get the laptop without the pop-up, I made a temporary copy `4180:41` off-canvas, removed the pop-up and the left fade from the copy, scaled it 2× and took a screenshot. Then I deleted the copy, and checked it's gone. Joe's frame was not touched.
+  - Icons were exported as SVG from the Figma nodes.
+- **Rebuilt in HTML/CSS:** `teams-hero-video/source/scene.html`, with exact Figma positions, sizes, colours and Manrope. It has a frosted-glass card (white 10 % + background blur) and the left black fade on top, as in Figma.
+- **Timeline** (6 s, seamless loop because it starts and ends without the pop-up):
+  - 0.35–1.0 s: the card rises 14 px, scales .965 → 1 and fades in (ease-out-expo).
+  - The avatar, name, subtitle and the 3 buttons follow 120–290 ms later, staggered.
+  - 1.1–4.7 s: "ringing". Two soft rings leave the avatar every 1.2 s, and the avatar breathes (+5 %).
+  - 5.05–5.45 s: the card fades out, rising 6 px.
+- **Rendering:** Playwright (`source/render.js`), 360 frames, 60 fps, 2× (1228×1136), transparent background.
+- **Files** in `production/integrations-page/teams-hero-video/`:
+  - `teams-incoming-call-v1.webm`: VP9 with alpha, 253 KB. Checked in Chromium over magenta; the area around the laptop is transparent.
+  - `teams-incoming-call-v1-black.mp4`: H.264 on solid black, 421 KB, as a fallback for browsers that can't show WebM alpha.
+  - `teams-incoming-call-v1-poster.webp`: 25 KB, the 2 s frame.
+  - `embed.html`: the Webflow Embed snippet (webm first, mp4 second, autoplay muted loop playsinline). `CDN_URL` is a placeholder until the files are on Bunny.
+- ⚠ **Safari:** this ffmpeg can't write HEVC with alpha, which is Safari's transparent format, and I haven't tested Safari. I can render a ProRes 4444 master with alpha (412 MB) on request; on a Mac, Finder → Encode Selected Video Files → HEVC with "Preserve Transparency" turns it into a Safari file.
+- Not uploaded to Bunny and not added to Webflow; waiting for Joe's OK.
+
 ## 15 Dec 2026 20:31 UTC: **Figma** — Teams LP: requirements heading renamed
 
 - **Joe:** "i do not like this heading / it too chip sound" / "sound cheep".
