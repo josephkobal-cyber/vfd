@@ -3,6 +3,14 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 15 Dec 2026 19:01 UTC: **Webflow** — Teams Card link set to `/microsoft-teams-integration` (not published by me)
+
+- **Joe:** "the new path will be: /microsoft-teams-integration".
+- Microsoft Teams `…091e6` Card link is now `/microsoft-teams-integration` (staged, read back).
+- Help text corrected: it now ends "If left empty, the card opens this item's own page." This replaces the outdated Teams note.
+- Field stays optional.
+- ⚠ The page doesn't exist yet, so after the next publish the Teams card returns a 404 until Joe publishes the new page with exactly this slug.
+
 ## 15 Dec 2026 19:01 UTC: finding — an empty Card link falls back to the template page
 
 - Joe republished: Teams item `lastPublished` 18:58:54 UTC with Card link empty, staging pages rebuilt 18:59:00–18:59:20 UTC.
