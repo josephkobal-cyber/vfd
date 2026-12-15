@@ -3,6 +3,24 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 15 Dec 2026 21:05 UTC: **Figma** — Teams LP: new section with SMS for Microsoft Teams and closed captions
+
+- **Joe:** "i need to fit this feature on the landing page" (page `1598:3081` "↳ SMS for Microsoft Teams") and "aslo closed captions for ms teams" (his frame `4181:13621` "closed-captions").
+- **Joe's own reorder, seen at 20:58 UTC** (recorded only): requirements → video calls + cards → groups + cards → how to set up + accordion → integrations → CTA → FAQ.
+- **New section** `4189:1653` "Teams extras / SMS + captions", placed right after the video-calls cards `4153:5131`.
+  - Built from a copy of `4153:5131`, so the card styles match. Its third card was removed and the two remaining cards widened to 629 px each. The image areas are 617×487, the same ratio as the 590×466 visuals.
+  - The header is a copy of the requirements header `4164:2945`. Section spacing is 80, as in the requirements section.
+  - Card visuals are copies scaled ×1.046:
+    - `4189:1790` copies the Teams chat "Virtual Front Desk SMS" visual `1628:4683`;
+    - `4189:2461` copies Joe's closed-captions frame `4181:13621`.
+  - Joe's originals are untouched. The loose `4181:13621` frame on the Teams page can be deleted if no longer needed.
+- **Copy:**
+  - Heading `4189:1788` "Text alerts and live captions". The first version ended with "in Teams", which wrapped onto a second line by itself, so I dropped it.
+  - Body `4189:1789`: "Not every visit needs a video call. Get a text in Microsoft Teams when someone is waiting, and give visitors live translated captions during the call."
+  - Card 1 `4189:1737/1739/1740`: SMS for Microsoft Teams / Visitor texts, right in Teams / "…No Calling Plan or Teams Phone license needed." This follows Joe's SMS page copy and the KB.
+  - Card 2 `4189:1761/1763/1764`: Closed captions / Live translated captions / "During Teams video calls, captions appear on the station screen and can be translated live for your visitors." ⚠ The KB says "live translated closed captions work" in Teams calls; "on the station screen" comes from Joe's visual.
+- Section height: 1,091 px.
+
 ## 15 Dec 2026 20:50 UTC: Teams LP hero — looping incoming-call video with transparent background (nothing uploaded or published)
 
 - **Joe:** "for the hero can you create a video of how the incoming call UI appears on the notebook screen / a looped 6sec video will do, it should be with transparent background so I can embed in in webflow / the animation should feel natural and product like".
