@@ -3,6 +3,12 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 15 Dec 2026 20:31 UTC: **Figma** — Teams LP: requirements heading renamed
+
+- **Joe:** "i do not like this heading / it too chip sound" / "sound cheep".
+- Heading `4164:2947` (Joe's node in `4153:4613`) changed from "What you need from Microsoft" to "**Microsoft 365 requirements**". I offered 4 options; Joe replied with a message rather than picking one, so I used the recommended one. Text only; style kept, still one line.
+- Body text and the 4 tiles are unchanged.
+
 ## 15 Dec 2026 20:26 UTC: **Figma** — Teams LP: old "Setup in five steps" hidden (not deleted)
 
 - **Joe:** "Hide old setup".
