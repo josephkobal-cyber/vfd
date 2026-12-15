@@ -3,6 +3,20 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 15 Dec 2026 19:45 UTC: **Webflow** — "Integrations" link hidden (not deleted) in the header and footer (not published by me)
+
+- **Joe:** "please hide from the header navigation and in the footer the new "Integrations" link / just hide do not delete."
+- All three links stay in place with their text and page link to `/integrations`. Only the native Visibility setting changed, so turning them back on is one click.
+  - **Header, desktop mega-menu** ("Section / Navbar v2" `be3ac062-…d600`): "Nav / Mega link" instance `771d9207-4570-a97c-2629-697c89b6e6a3`, prop **Show row** set to off. The component root's Visibility is bound to that prop (checked). To show it again: select the row, tick Show row.
+  - **Header, mobile Product dropdown**: `li.nav_dropdown_item.is-mobile` `250d3444-5496-05fd-b2c0-0fff7027c5d1`, Visibility → Hidden.
+  - **Footer** ("• Section / Footer" `1f050495-…10cd`): Text Link `13ad801c-f101-99ba-9985-9367d9de525d`, Visibility → Hidden.
+- Both components are shared, so this applies on every page that uses them once Joe publishes.
+- The `/integrations` page itself is untouched and still reachable by URL.
+
+## 15 Dec 2026 19:40 UTC: **Figma** — Teams LP (`4153:3260`) copy check
+
+- The copy replacement that was interrupted twice did apply: spot checks of `4153:3504`, `4153:4539`, `4153:5277`, `4153:5709` and `4153:6125` show the Microsoft Teams copy. Hero, mockups, nav and footer untouched.
+
 ## 15 Dec 2026 19:35 UTC: click test on staging — overview works, "More integrations" doesn't yet
 
 - Joe created page `/microsoft-teams-integration` (`6b219407…5f56`, created 19:24 UTC). It's live on staging (200); www still returns 404.
