@@ -3,6 +3,20 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 15 Dec 2026 19:25 UTC: **Webflow** — API binding removed from the 7 card links so Joe can bind them in the Designer (not published by me)
+
+- **Joe's screenshot (int_card settings):**
+  - Link shows "Card link" connected (purple).
+  - Underneath, "Page: Current Integration" is greyed out: "This is disabled as the element is already connected to a component property".
+- **Cause:** the API binding sat on top of the old Page link type, so the published site kept using Current Integration.
+- Joe: "it is not active", then "i can not click on non existing element". The Designer offered no way to disconnect it.
+- **API fix:** on all 7 card links (6 overview `int_card` + template "More integrations" `357f698d-…4dda`):
+  - link setting cleared (binding removed);
+  - then set to a plain URL link `/integrations` as a temporary value.
+  - Read back: `{mode: url, to: /integrations}`, no binding.
+- **Do not publish in this state:** every card would open `/integrations`.
+- **Next:** Joe connects the URL of each link to the Card link field in the Designer, then publishes.
+
 ## 15 Dec 2026 19:17 UTC: result — the second API attempt failed too; stop retrying
 
 - Joe published; staging rebuilt 19:14:21–19:14:40 UTC.
