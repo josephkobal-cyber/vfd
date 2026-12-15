@@ -3,6 +3,21 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 15 Dec 2026 19:30 UTC: result — overview Teams card works; the template card is the Designer's job
+
+- **Joe connected the Communication list's `int_card` in the Designer.** The panel shows Link "Card link" in purple, with "Get URL from Integrations" underneath; the API reads it as bound.
+- **Staging (Joe published 19:21 and 19:25 UTC):** the `/integrations` Teams card renders `href="/microsoft-teams-integration"` ✅.
+- **Still the template page:** "More integrations" on `/integrations/whatsapp`, `/slack` and `/neat` still renders `/integrations/microsoft-teams`. Joe: "the recommended ms teams card also opens the cms template page, it should navigate to the same new path".
+- **Finding:** link changes made through the API on these card links don't reach the published site.
+  - The API reads the other 5 overview lists and the template card as plain `/integrations` URLs (my 19:25 reset), yet they published with their template page URLs.
+  - So the 19:25 warning "don't publish, every card would open /integrations" was wrong: nothing broke.
+  - What the Designer shows is what gets published.
+- **Next (Joe, in the Designer):** on the Integrations Template, "More integrations" `int_card`:
+  - set the link type to URL if it still shows Page: Current Integration;
+  - connect it to Card link with the purple icon;
+  - publish. The other 5 overview lists are optional, because their Card link equals their own page.
+- `/microsoft-teams-integration` is still 404 on staging.
+
 ## 15 Dec 2026 19:25 UTC: **Webflow** — API binding removed from the 7 card links so Joe can bind them in the Designer (not published by me)
 
 - **Joe's screenshot (int_card settings):**
