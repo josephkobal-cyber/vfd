@@ -3,6 +3,18 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 15 Dec 2026 20:12 UTC: **Figma** — Teams LP: "Groups, call queues and auto attendants" section with 3 image cards
+
+- **Joe:** sent the KB's "Groups, call queues and auto attendants" part and said "i would like to have a section like this with 3 image crds".
+- I reused the existing call-queues section (dark band `4153:4851` + 3 image cards `4153:4937`) rather than adding a new one. Text only; layout and empty image areas are unchanged and the images come later.
+- **Band:** tag `4865` "Reach a whole team"; heading `4866` "Groups, call queues and auto attendants"; body `4867` "You can reach several Microsoft Teams users with one station button in three ways: …".
+- **Cards** (tag / title / text, wording from the KB):
+  - `4996/4998/4999` Groups / Virtual Front Desk groups / Queue or List call mode, Broadcast not available.
+  - `5068/5070/5071` Azure groups / Employee directory / sync an Azure group to create an employee directory on the station.
+  - `5101/5103/5104` Call queues & auto attendants / Call queue or auto attendant / create in the Teams admin center, import like a regular user, select on a Video call user button.
+  - Two texts were shortened so they fit: `4999` would have run to 3 lines, and `5103` was wider than the card.
+- **Removed from these cards:** "Free Resource Account license" and "Conference mode on". Both are still answered in the FAQ ("What else does a call queue or auto attendant need?").
+
 ## 15 Dec 2026 20:05 UTC: **Figma** — Teams LP: sections Joe deleted (recorded only; I changed nothing)
 
 - I suggested sections that could go. **Joe:** "i already deleted the enterprise features the good to know".
