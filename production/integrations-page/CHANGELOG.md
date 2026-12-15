@@ -3,6 +3,13 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 15 Dec 2026 19:01 UTC: finding — an empty Card link falls back to the template page
+
+- Joe republished: Teams item `lastPublished` 18:58:54 UTC with Card link empty, staging pages rebuilt 18:59:00–18:59:20 UTC.
+- Staging still renders `href="/integrations/microsoft-teams"` for the Teams card: on `/integrations`, and in "More integrations" on `/integrations/slack`, `/whatsapp` and `/neat`.
+- So when a card link bound to a CMS Link field is empty, Webflow renders the item's own collection page. Leaving the field empty does not keep the card off the template page. Joe reported "still not working as expected".
+- Waiting for Joe to choose what the Teams card should do until its new page exists.
+
 ## 15 Dec 2026 18:58 UTC: **Webflow** — Card link: Microsoft Teams left empty until its new page exists (not published by me)
 
 - **Joe:** "i will create a new page, till then leave the link field empty in cms".
