@@ -3,6 +3,21 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 15 Dec 2026 19:52 UTC: **Figma** — Teams LP: the "Keep a human available" section and its 3 cards rewritten for video calls in Teams
+
+- **Joe:** "I would like to keep this section just reframe it through the perspective of MS Teams integration, how the video calls should be positioned here".
+- Text only. Layout, images, styles and layer structure are unchanged.
+- **Dark section `4153:5105`:** my 15 Dec copy here was about text notifications, which didn't match the video-call tablet visual. Now:
+  - Tag `5119` "Video calls in Teams" (was "Text notifications").
+  - Heading `5120` "Keep a human available, right from Microsoft Teams".
+  - Body `5121`: the visitor taps a button, a video call rings in Teams, and the team answers face to face from desktop or mobile without signing in to VFD (KB).
+  - Button `5124` "Explore video reception" (the original label).
+- **Cards `4153:5131`** (tag / title / text):
+  - `5215/5217/5218` Teams desktop / Rings in Microsoft Teams / the call arrives as an incoming Teams video call.
+  - `5236/5238/5239` Station / Face to face for visitors / a real person on the station screen, with live translated captions (KB). Shortened so it fits 2 lines; the longer version was cut off.
+  - `5257/5259/5260` Remote coverage / Answer from anywhere / pick up in the Teams desktop or mobile app from another office, from home or on the move.
+- Text notifications are still covered by the S3 card "Texts in Teams" and the FAQ.
+
 ## 15 Dec 2026 19:45 UTC: **Webflow** — "Integrations" link hidden (not deleted) in the header and footer (not published by me)
 
 - **Joe:** "please hide from the header navigation and in the footer the new "Integrations" link / just hide do not delete."
