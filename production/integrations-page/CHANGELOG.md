@@ -3,6 +3,20 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 15 Dec 2026 22:34 UTC: **Figma** — Teams LP: visual for the "Virtual Front Desk groups" card
+
+- **Joe:** "Build card 1 visual".
+- **Joe's own edits to cards 2 and 3, seen and kept** (recorded only):
+  - photo avatars;
+  - the VFD logo in a green circle instead of the sync and check icons;
+  - grey subtitles;
+  - a white gradient fade over the lower half of the Microsoft card;
+  - card 2 scaled up; card 3 grouped and moved.
+- **New layer** "Visual / VFD group call mode" in panel `4154:2890`. The older "Visual / Consistent policies" layer is hidden, not deleted. The layout matches Joe's card 3: a top card of 290×130 with a 250 px card below it.
+  - **Top card "VFD / Group":** the VFD logo (copied from Joe's `4197:18418`) with "Virtual Front Desk", a users icon tile, "Front desk team" and "Group · 4 Teams users". Joe's fade rectangle is copied over it.
+  - **Bottom card "VFD / Call mode":** a segmented control with **Queue** selected (green check), **List**, and **Broadcast** at 30 % opacity because it isn't available.
+- This matches the card copy: "Groups with Teams users use the Queue or List call mode. Broadcast is not available."
+
 ## 15 Dec 2026 21:58 UTC: **Figma** — Teams LP: employee avatars added to the Employee directory card
 
 - **Joe:** "i would add some employee avatars though to the second card".
