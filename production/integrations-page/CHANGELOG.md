@@ -3,6 +3,12 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 15 Dec 2026 19:58 UTC: **Figma** — Teams LP: video-calls section moved up
+
+- **Joe:** "Move section up".
+- The root frame `4153:3447` uses vertical auto layout, so this is a reorder only; no content or style changed.
+- `4153:5105` (dark "Keep a human available, right from Microsoft Teams") and `4153:5131` (its 3 cards) moved from positions 11–12 to 5–6, right after "How it works" (`4153:3506`) and its 6 cards (`4153:3640`). New y: 4214 and 4935. Every section below moves down by the same amount; the page height is unchanged.
+
 ## 15 Dec 2026 19:52 UTC: **Figma** — Teams LP: the "Keep a human available" section and its 3 cards rewritten for video calls in Teams
 
 - **Joe:** "I would like to keep this section just reframe it through the perspective of MS Teams integration, how the video calls should be positioned here".
