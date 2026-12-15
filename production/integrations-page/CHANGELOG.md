@@ -3,6 +3,17 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 15 Dec 2026 21:51 UTC: **Figma** — Teams LP: Employee directory and call queue visuals simplified
+
+- **Joe:** "too heavy the visual on both cards", "to buisy everything", "i need a more clean UI design", "really show whats important", "no need to be so detailed".
+- **Rebuilt both layers, keeping their names.** Each one is now 2 small cards, centred in the 393×455 panel:
+  - **Microsoft card (260 px):** the Microsoft logo with the app name, an icon tile, the object's name and one fact.
+  - **VFD card (230 px):** overlaps the Microsoft card's bottom padding and holds the result, with one green accent.
+- **Card 2:** "Microsoft Entra ID · Reception – HQ · Group · 24 members" → "Employee directory · Synced to your station".
+- **Card 3:** "Teams admin center · Front Desk Queue · Call queue" → "Video call user · Front Desk Queue" with a green check.
+- **Removed:** the window crops with breadcrumbs, command bars, member tables, routing radios and the resource account. They are described in the 21:42 entry below.
+- The older "Visual / Consistent policies" layers (including the consent dialog) stay hidden, not deleted.
+
 ## 15 Dec 2026 21:42 UTC: **Figma** — Teams LP: visuals for the "Employee directory" and "Call queue or auto attendant" cards
 
 - **Joe:** "now based on web search and ms UI create images for: azure group Employee directory, Call queue or auto attendant", plus "I need high professional UI screens from MS, those could be grabbed UI elements out of the full window context" and "main goal is to show a product explainer image".
