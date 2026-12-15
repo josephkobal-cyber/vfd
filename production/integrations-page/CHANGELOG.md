@@ -3,6 +3,20 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 15 Dec 2026 18:27 UTC: **Webflow** — CMS "Card link": cards can open any internal page (not published by me)
+
+- **Joe:** "some cards should navigate to an internal page on the website and not each and every time to the template page". Chose "Card link on every item (Recommended)"; the card to redirect: **Microsoft Teams**.
+- **CMS:** new Link field **Card link** (`card-link`, `8fe4aa76…94d97`), **required**. Help text: "Where the card on /integrations and in 'More integrations' goes. Default: this item's own page, e.g. /integrations/slack. Change it only to send the card to another internal page."
+  - Root-relative values are accepted (tested on Slack first), so links work on staging and on www.
+  - All 12 items filled (staged) with their own page, `/integrations/<slug>`. MCP (draft) included.
+  - **Microsoft Teams still points to `/integrations/microsoft-teams`**: there is no Teams page in Webflow (checked all 43 pages) or in the live sitemap. Waiting for Joe to name the target URL.
+- **Bindings** (link setting changed from "Current collection page" to CMS field Card link; read back and confirmed on all 7):
+  - Overview `/integrations` `6b19ccb2…`: the 6 `int_card` links (one per category list): `ac8740f5…`, `aecf64be…`, `ceba1ba3…`, `97aa2c8a…`, `7b02c9fb…`, `ca6e1666…`.
+  - Template `6b19b088…`: the "More integrations" `int_card` link `357f698d-0737-de4c-6ca3-a5d153974dda`.
+- **Undo:** set each card link back to "Current collection page" in the Designer; the field can then be deleted.
+- ⚠ Not yet seen rendered: after Joe publishes, check the hrefs on staging (overview and a template's "More integrations" cards).
+- **Maintenance:** every new integration item now needs Card link filled (the field is required); use `/integrations/<its slug>` unless it should go elsewhere.
+
 ## 11 Dec 2026 23:20 UTC: **Webflow** — template media: one slider in the Designer + CMS toggle "Image slider" (not published by me)
 
 - **Joe:** "Jeff complaining about the look of the designer on the template page, 3 images under each other, asking fixing it" (Designer screenshot of the Slack template page: single image, 2-image slider and 3-image slider stacked), then "add a toggle button in the cms setup to turn on and off the slider, maybe that helps".
