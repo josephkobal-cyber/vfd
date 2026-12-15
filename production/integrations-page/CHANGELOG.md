@@ -3,6 +3,14 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 15 Dec 2026 19:17 UTC: result — the second API attempt failed too; stop retrying
+
+- Joe published; staging rebuilt 19:14:21–19:14:40 UTC.
+- The Teams card still renders `href="/integrations/microsoft-teams"`, on `/integrations` and in "More integrations" on `/integrations/slack`, `/whatsapp` and `/neat`.
+- **Conclusion:** binding a card link inside a Collection List to a CMS Link field doesn't take effect when done through this API. The setting reads back as bound but publishes as the collection page. No more API retries.
+- **Next:** Joe rebinds the 7 links in the Designer (6 overview lists + "More integrations" on the template).
+- `/microsoft-teams-integration` returns **404** on staging: the new page isn't published yet. The earlier "200" was the proxy's CONNECT line, not the page status. My mistake.
+
 ## 15 Dec 2026 19:15 UTC: **Webflow** — card links re-bound via the API, second attempt (not published by me)
 
 - **Joe:** "Retry via API".
