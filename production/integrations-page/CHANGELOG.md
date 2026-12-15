@@ -3,6 +3,15 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 15 Dec 2026 18:58 UTC: **Webflow** — Card link: Microsoft Teams left empty until its new page exists (not published by me)
+
+- **Joe:** "i will create a new page, till then leave the link field empty in cms".
+- Card link is now **optional** (it was required), so the Teams value could be cleared. Help text now ends: "Microsoft Teams is empty until its new page exists."
+- Microsoft Teams `…091e6`: Card link cleared (staged). The other 11 items are unchanged.
+- **Checked on staging** (Joe's publish at 18:56 UTC, before this change): the `/integrations` cards and the "More integrations" cards on `/integrations/slack` render the Card link of each card's own item (11 cards, MCP draft not listed). So the binding works in the related list too.
+- ⚠ After the next publish, the Teams card's href is empty, so it no longer opens the Teams template page. I haven't seen how Webflow renders an empty bound link.
+- **When the Teams page exists:** put its path in the Teams Card link (e.g. `/microsoft-teams`). Optionally make the field required again.
+
 ## 15 Dec 2026 18:27 UTC: **Webflow** — CMS "Card link": cards can open any internal page (not published by me)
 
 - **Joe:** "some cards should navigate to an internal page on the website and not each and every time to the template page". Chose "Card link on every item (Recommended)"; the card to redirect: **Microsoft Teams**.
