@@ -3,6 +3,17 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 15 Dec 2026 20:05 UTC: **Figma** — Teams LP: sections Joe deleted (recorded only; I changed nothing)
+
+- I suggested sections that could go. **Joe:** "i already deleted the enterprise features the good to know".
+- Read back at 20:05 UTC. These are gone from `4153:3447`:
+  - "Good to know" `4153:5261`;
+  - "Enterprise-grade features" `4153:5417` and its tiles `4153:5437`;
+  - the devices section `4153:5561`.
+- Joe also edited the intro heading `4153:3503` ("Virtual Front Desk and Microsoft Teams i…"). I'm keeping his wording.
+- Page height: 20,619 → 16,980 px. There are now 17 sections: hero, intro, How it works and its cards, video calls and its cards, Microsoft needs and its tiles, setup steps and their cards, call queues and their cards, integrations grid, CTA, FAQ, footer.
+- My other 2 suggestions (move the Microsoft-needs tiles under the setup steps, and trim the repeated cards and FAQ items) were not picked, so nothing was done about them.
+
 ## 15 Dec 2026 19:58 UTC: **Figma** — Teams LP: video-calls section moved up
 
 - **Joe:** "Move section up".
