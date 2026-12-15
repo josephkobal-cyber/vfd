@@ -3,6 +3,17 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 15 Dec 2026 19:05 UTC: correction — the published cards ignore the Card link binding
+
+- **Joe:** "still not working". His assumption: the cards still use the "current integration page" setting.
+- **Evidence:**
+  - Teams item published 19:02:28 UTC with Card link `/microsoft-teams-integration`.
+  - `/integrations` rebuilt 19:02:36 UTC and `/integrations/slack` at 19:03:00 UTC; both still render `href="/integrations/microsoft-teams"`.
+  - `/microsoft-teams-integration` is live on staging (200).
+- The API still reads all 7 links as bound to the Card link field (raw setting `sourceType: cms`, field `8fe4aa76…`). The published output, however, matches "Current collection page".
+- **Correction of the 18:58 entry:** "the binding works in the related list too" was wrong. The other items' Card link values equal their own template URLs, so their hrefs looked the same either way. The 19:01 "finding" was the same mistake: the empty value didn't prove a fallback.
+- **Next step:** set the 7 card links to the Card link field in the Designer: the 6 `int_card` links on `/integrations` and the "More integrations" `int_card` on the template.
+
 ## 15 Dec 2026 19:01 UTC: **Webflow** — Teams Card link set to `/microsoft-teams-integration` (not published by me)
 
 - **Joe:** "the new path will be: /microsoft-teams-integration".
