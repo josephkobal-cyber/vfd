@@ -3,6 +3,15 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 15 Dec 2026 19:35 UTC: click test on staging — overview works, "More integrations" doesn't yet
+
+- Joe created page `/microsoft-teams-integration` (`6b219407…5f56`, created 19:24 UTC). It's live on staging (200); www still returns 404.
+- **Playwright click test on staging:**
+  - `/integrations`, Teams card: href `/microsoft-teams-integration`, opens the new page ✅.
+  - `/integrations/whatsapp`, "More integrations", Teams card: href `/integrations/microsoft-teams`, opens the CMS template page ❌.
+- **Joe's screenshot:** `intd_more_grid` selected (collection list, Source "Related integrations", multi-reference). The source is fine.
+- **Fix:** the `int_card` link inside it still uses Current Integration. In the Designer, set it to URL, connect it to Card link, then publish.
+
 ## 15 Dec 2026 19:30 UTC: result — overview Teams card works; the template card is the Designer's job
 
 - **Joe connected the Communication list's `int_card` in the Designer.** The panel shows Link "Card link" in purple, with "Get URL from Integrations" underneath; the API reads it as bound.
