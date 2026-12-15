@@ -3,6 +3,17 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 15 Dec 2026 19:15 UTC: **Webflow** — card links re-bound via the API, second attempt (not published by me)
+
+- **Joe:** "Retry via API".
+- **Checks first:**
+  - Other API edits reach staging: the header "Integrations" link and the slider are live.
+  - The working "User guide" link on the template (`716d911b-…3829`) is stored exactly like the card binding (`sourceType: cms`, Link field).
+  - The overview has exactly 6 `int_card` links (6 collection lists), all bound. No missed element.
+- Webflow AI (ask_webflow_ai) couldn't confirm the right API shape for a link inside a Collection List. Its docs list no `collectionPage` mode for `setSettings`.
+- **Second attempt** on all 7 card links (6 overview + 1 template): first set to a static URL link (`mode: url`, `/integrations`), then bound to Card link again. Read back: `sourceType: cms`, Card link.
+- ⚠ Unverified until Joe publishes. If Teams still renders `/integrations/microsoft-teams`, the API can't set this binding: rebind the 7 links by hand in the Designer.
+
 ## 15 Dec 2026 19:05 UTC: correction — the published cards ignore the Card link binding
 
 - **Joe:** "still not working". His assumption: the cards still use the "current integration page" setting.
