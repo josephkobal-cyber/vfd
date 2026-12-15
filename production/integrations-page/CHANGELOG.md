@@ -3,6 +3,27 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 15 Dec 2026 21:42 UTC: **Figma** — Teams LP: visuals for the "Employee directory" and "Call queue or auto attendant" cards
+
+- **Joe:** "now based on web search and ms UI create images for: azure group Employee directory, Call queue or auto attendant", plus "I need high professional UI screens from MS, those could be grabbed UI elements out of the full window context" and "main goal is to show a product explainer image".
+- **Approach:** each visual is a Microsoft admin-center window crop (Inter as the Segoe UI stand-in, because Segoe UI is not available in Figma) with a VFD element floating over it that shows the result. Everything is editable layers.
+- **Card 2, Employee directory** (image panel `4154:2887`, new layer "Visual / Entra group to directory"):
+  - **Microsoft Entra admin center crop:** Groups › "Reception – HQ | Members", with the commands Add members / Remove / Refresh, the tabs Direct members / All members, and member rows (name, email, Type = User).
+  - **VFD station "Employee directory"** card, with the same 3 people.
+  - **Green pill** "Synced from Azure group" (the card's one green focal point).
+- **Card 3, Call queue or auto attendant** (image panel `4153:5074`, new layer "Visual / Teams call queue to button"):
+  - **Microsoft Teams admin center crop:** Voice › Call queues › "Front Desk Queue".
+    - Resource account `front-desk-cq@contoso.com` with the Teams Phone Resource Account licence.
+    - Routing method: Attendant / Serial / Round robin (selected) / Longest idle.
+  - **VFD "Station button" card:**
+    - Action: Video call user.
+    - User: **Front Desk Queue**, highlighted in green with a check.
+    - "Call queue · imported from Teams".
+- **Hidden, not deleted:** the older "Visual / Consistent policies" layers in both panels. Card 2's held the Microsoft "Permissions requested" consent dialog.
+- **Sources for the Microsoft UI** (Microsoft Learn): create-a-phone-system-call-queue, aa-cq-setup-call-queue, plan-auto-attendant-call-queue, entra how-to-manage-groups.
+- ⚠ **Not verified against the VFD app:** the wording "Station button", "Employee directory" and "imported from Teams". The VFD UI is drawn from the KB description, not from a screenshot.
+- The people, the group and the queue are sample data.
+
 ## 15 Dec 2026 21:05 UTC: **Figma** — Teams LP: new section with SMS for Microsoft Teams and closed captions
 
 - **Joe:** "i need to fit this feature on the landing page" (page `1598:3081` "↳ SMS for Microsoft Teams") and "aslo closed captions for ms teams" (his frame `4181:13621` "closed-captions").
