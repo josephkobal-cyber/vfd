@@ -3,6 +3,24 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 15 Dec 2026 20:22 UTC: **Figma** — Teams LP: "How it works" rewritten as "How to set up"; answers added to Joe's 5-step accordion
+
+- **Joe:** (screenshot of the band and his new 5-step accordion) "this section should be rewritten to how to setup".
+- **Joe's own changes, seen at 20:18 UTC** (recorded only):
+  - deleted the 6 cards `4153:3640` and the "What you need from Microsoft" band `4153:4524`;
+  - moved the 4 requirement tiles `4153:4613` right under the intro;
+  - added the accordion section `4168:3834` with his step titles `4168:4170/4183/4196/4209/4222`. I left those titles as they are.
+- **Band `4153:3506`** (text only):
+  - tag `3520` "How to set up";
+  - heading `3521` "Set it up once.\nYour team answers in Teams.";
+  - body `3522`: an admin allows the calls and connects Azure, then you import users, check settings and add them to a button; up to 24 h (KB).
+- **New nodes:** one answer per accordion item, a frame "Step N / answer" holding a text "Answer".
+  - Frames: `4172:89` (step 1, visible because Joe drew it open), `4172:91`, `4172:93`, `4172:95` and `4172:97` (steps 2–5, hidden so the closed state looks the same).
+  - Style is copied from the band body: Manrope Medium 16, 150 % line height, white at 80 %. The text is indented to line up with the step title.
+  - The wording follows the KB's 5 steps. Step 1 points to "the setup guide" for the ACS resource ID rather than printing the ID.
+- The section grew to 696 px because the step 1 answer is now showing.
+- ⚠ The iPad mockup in the band still shows the visitor-type screen, which doesn't match "setup". A Virtual Front Desk Integrations settings screen would fit, when images are added.
+
 ## 15 Dec 2026 20:12 UTC: **Figma** — Teams LP: "Groups, call queues and auto attendants" section with 3 image cards
 
 - **Joe:** sent the KB's "Groups, call queues and auto attendants" part and said "i would like to have a section like this with 3 image crds".
