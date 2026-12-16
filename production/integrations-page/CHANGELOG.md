@@ -13,6 +13,63 @@ Figma entries are design only. Entries marked **Webflow** changed the Webflow si
 - **Seen, not changed:** the CTA "Explore video reception" (`4153:5124`) no longer exists in the file.
 - ⚠ **Check against the KB:** "rings in Teams like any other call" describes how the call appears in Teams.
 
+## 16 Dec 2026 21:10 UTC: **Figma** — Teams LP: new frame "SEO v2" (Jeff's brief: keywords + placeholders)
+
+- **Joe:** "First I would build the same frame we did, just adjust it what need to be added in terms of keywords … Do not change structure of the current sections. Although add placeholders for sections that are missing."
+- **New frame** `4228:1113` "Teams LP — SEO v2 (Jeff brief, keywords + placeholders)": a copy of root `4153:3447`, placed to its right at x 9446. **The original frame is unchanged.**
+- **Text-only keyword edits** in the copied sections (no layout changes):
+  - **Hero:**
+    - H1 "Microsoft Teams Integration for video calls, SMS, call queue & auto attendant" → "Microsoft Teams visitor management and video reception";
+    - subline → "Visitors check in, find employees and start live video calls from your reception kiosk. Your team answers in Microsoft Teams."
+  - **Intro:**
+    - heading → "Native Microsoft Teams integration / for your front desk";
+    - body opens with Jeff's key sentence (live video calls from a kiosk to Teams users and call queues, with no visitor account, meeting invitation or separate app). The rest of the KB-based text is kept.
+  - **Requirements:** heading → "Microsoft Teams licensing requirements"; tile "Azure directory users" → "Entra ID users" (with "Microsoft Entra ID (Azure AD)" in its text).
+  - **Video band:**
+    - eyebrow → "Microsoft Teams video reception";
+    - heading → "Direct Microsoft Teams video calls from your reception kiosk".
+  - **Video cards:**
+    - "Direct Teams video calls";
+    - "Two-way video for visitors";
+    - "Centralized remote reception", with its text → "Answer visitors at several locations from the Teams desktop or mobile app, wherever you are."
+  - **Groups band:**
+    - eyebrow → "Teams call routing";
+    - heading → "Microsoft Teams call queues, auto attendants and groups";
+    - body says "Microsoft Entra ID group".
+  - **Groups cards:**
+    - tag "Azure groups" → "Entra ID groups";
+    - "Entra ID employee directory", with "Sync a Microsoft Entra ID (Azure AD) group…";
+    - "Teams call queue or auto attendant".
+  - **Setup:**
+    - eyebrow → "Setup guide";
+    - heading → "How to integrate Virtual Front Desk with Microsoft Teams";
+    - body says "connect Microsoft Entra ID".
+  - **CTA:**
+    - heading → "Bring Microsoft Teams to your front desk";
+    - body → "Connect visitors with your employees, automate visitor check-in and answer reception calls in the Microsoft Teams you already use."
+  - **FAQ:**
+    - heading → "Frequently asked questions about Microsoft Teams visitor management";
+    - typo fixed: "fill free" → "feel free".
+- **16 placeholder sections** named "Placeholder / Sx — …": dashed box, PLACEHOLDER / JEFF BRIEF Sx / priority chips, H2 from the brief, short content plan, and ⚠ notes where needed. Placed in the brief's order:
+  - **After the hero:** S1 hero additions + Microsoft logos (Important), S2 customer trust Siemens · Ricoh · Allstate (Critical).
+  - **After the intro:** S3 "What is Microsoft Teams visitor management?" (Important).
+  - **After the video cards:** S5 differentiator, notifications vs live video, with the comparison table and Marketplace demo video (Critical).
+  - **After the groups cards:**
+    - S6 visitor journey (Important);
+    - S7 visitor management (Nice);
+    - S8 Entra ID (Nice);
+    - S9 multi-location (Important);
+    - S10 22-lobbies case study (Critical);
+    - S11 AI receptionist (Nice, ⚠);
+    - S12 devices (Important);
+    - S13 Teams Displays alternative (Important, ✓ 3 Sep 2025);
+    - S14 industries (Nice);
+    - S15 Built for Microsoft 365 (Important, ⚠ Marketplace test link).
+  - **After setup:** S17 pricing teaser (Nice, ⚠ plan split).
+  - **After the FAQ:** S18 buyer FAQ questions to add (Critical, ⚠ auto attendant wording follows the KB).
+- **Frame size:** 1440 × 20,936.
+- **Reference:** `production/integrations-page/jeff-teams-page-gap-analysis.md`.
+
 ## 15 Dec 2026 22:34 UTC: **Figma** — Teams LP: visual for the "Virtual Front Desk groups" card
 
 - **Joe:** "Build card 1 visual".
