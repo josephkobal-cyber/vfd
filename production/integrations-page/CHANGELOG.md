@@ -3,6 +3,37 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 16 Dec 2026 21:36 UTC: **Figma** — Teams LP SEO v2: placeholder labels and duplication check
+
+- **Joe** asked for:
+  - an explanation on each placeholder: expand an existing section (which one and how) or create a new one;
+  - a check for duplicated content.
+- **Duplication check:** done properly this time. The first pass placed Jeff's sections but did not compare them with each other or with our existing sections.
+- **Each placeholder box** in frame `4228:1113` now has a coloured "What this placeholder means" block. It gives the type, which section or placement, how, and what it overlaps. The layer names now include the type tag, e.g. "Placeholder / S5 — [NEW] …".
+  - **NEW (6):**
+    - S2 trust band (absorbs the S1 logo strip);
+    - S5 comparison table + demo video only;
+    - S7 visitor management, short;
+    - S10 case study (absorbs S9);
+    - S13 Teams Displays alternative + devices (absorbs S12);
+    - S11 AI receptionist, optional ⚠.
+  - **EXPAND (6):**
+    - S1 → hero buttons and trust line;
+    - S3 → intro definition;
+    - S6 → intro carousel steps;
+    - S15 → requirements: Azure/ACS line and tech list;
+    - S17 → final CTA pricing line;
+    - S18 → FAQ, 8 questions.
+  - **MERGE (2):** S9 → S10, S12 → S13.
+  - **DROP (2):** S8 (Entra ID import is already said 4 times), S14 (generic industries).
+- **New guide panel** "Teams LP SEO v2 — placeholder guide & duplication check" (`4240:1240`), placed 120 px right of the v2 frame. It gives the summary and lists repeated messages, each with one section that should own it:
+  - Teams desktop/mobile → video band;
+  - no account or meeting → intro;
+  - multi-location → S10;
+  - Entra ID import → directory card;
+  - licences → requirements.
+- **Nothing deleted or merged yet.** Placeholders stay until Joe decides.
+
 ## 16 Dec 2026 06:34 UTC: **Figma** — Teams LP: video-calls band reworded around the native Teams integration
 
 - **Joe:** "the copy here is not quite right … we are building this page to describe how VFD natively integrates video calls in teams". He picked "Native in Teams (Recommended)" on the question card.
