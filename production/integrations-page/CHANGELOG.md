@@ -3,6 +3,27 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 16 Dec 2026 22:00 UTC: **Figma** — Teams LP: S13 placeholder removed; red dots on what Jeff's brief doesn't ask for
+
+- **Joe:** "remove the s13 suggestion as i added the section". He also asked: "on this figma frame mark me with red dots which section should be deleted as not part of Jeffs request".
+- **Seen, not changed:** Joe's working frame is now `4239:19568` "03. MS TEAMS INTEGRATION PAGE" at x 7404, a copy of SEO v2. He added his own sections there:
+  - "Combine an AI receptionist…" `4239:29742`;
+  - "Looking for a Microsoft Teams Displays alternative?" `4239:20222`;
+  - "Turn your existing devices…" `4239:21299`.
+  - The S11, S12 and S13 placeholders are already gone from that frame.
+- **Removed:** placeholder S13 from the SEO v2 frame `4228:1113`.
+- **Red dots:**
+  - Page-level group "Red dots — not in Jeff's brief (Claude)" `4246:1353`, overlaid on `4239:19568`. **None of Joe's layers changed.**
+  - Each dot is a 28 px red circle on the frame's left edge, with a red label outside the frame.
+  - **The 2 hidden old sections** (Frame 2043683174, Frame 2043683180, under "How to integrate…"). These are leftovers, not in the brief.
+  - **5 FAQ items not in Jeff's FAQ:**
+    - invited-by-email users;
+    - live captions;
+    - setup time;
+    - user check;
+    - ringing several users with VFD groups.
+- **No red dot on any visible section:** each one maps to a section of the brief. S8 and S14 are in the brief but were already marked [DROP] as duplicates.
+
 ## 16 Dec 2026 21:39 UTC: **Figma** — Teams LP SEO v2: each placeholder moved next to the section it refers to
 
 - **Joe:** "some placeholders appear not in the relation to the relevant section … fix it". He showed S6, which sat far below the intro carousel it expands. He added: "all suggestions should be close or next to each section that the suggestion should expand on, or after the section where the new section should sit".
