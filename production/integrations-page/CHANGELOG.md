@@ -3,6 +3,25 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 16 Dec 2026 21:39 UTC: **Figma** — Teams LP SEO v2: each placeholder moved next to the section it refers to
+
+- **Joe:** "some placeholders appear not in the relation to the relevant section … fix it". He showed S6, which sat far below the intro carousel it expands. He added: "all suggestions should be close or next to each section that the suggestion should expand on, or after the section where the new section should sit".
+- **Reordered** the children of frame `4228:1113`. Section content is unchanged.
+  - **Hero:** S1 [EXPAND hero], then S2 [NEW trust band].
+  - **Intro:** S3 [EXPAND intro], then S6 [EXPAND intro carousel]. S6 used to sit after the groups cards.
+  - **Requirements:** S15 [EXPAND requirements]. It used to sit after the groups cards.
+  - **Video cards:** S5 [NEW comparison + video].
+  - **Groups cards:**
+    - S8 [DROP: covered by the Entra ID directory card];
+    - S7 [NEW];
+    - S10 [NEW], then S9 [MERGE into S10];
+    - S11 [NEW];
+    - S13 [NEW], then S12 [MERGE into S13];
+    - S14 [DROP].
+  - **Final CTA:** S17 [EXPAND final CTA]. It used to sit after the setup section.
+  - **FAQ:** S18 [EXPAND FAQ].
+- **Frame height:** now 23,571 px, because the annotation blocks added height.
+
 ## 16 Dec 2026 21:36 UTC: **Figma** — Teams LP SEO v2: placeholder labels and duplication check
 
 - **Joe** asked for:
