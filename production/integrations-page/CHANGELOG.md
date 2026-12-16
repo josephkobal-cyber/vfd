@@ -3,6 +3,16 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 16 Dec 2026 06:34 UTC: **Figma** — Teams LP: video-calls band reworded around the native Teams integration
+
+- **Joe:** "the copy here is not quite right … we are building this page to describe how VFD natively integrates video calls in teams". He picked "Native in Teams (Recommended)" on the question card.
+- **Band `4153:5105`:**
+  - **Eyebrow pill** `4216:18944`: "video calls in teams" → "Native Teams integration" (the text style shows it in capitals).
+  - **Heading** `4153:5120`: "Keep a human available, right from Microsoft Teams" → "Station video calls, native in Microsoft Teams".
+  - **Body** `4153:5121` → "Virtual Front Desk connects your stations directly to Microsoft Teams. When a visitor taps a button, the video call rings in Teams like any other call, and your team answers face to face from the Teams desktop or mobile app. No separate sign-in to Virtual Front Desk."
+- **Seen, not changed:** the CTA "Explore video reception" (`4153:5124`) no longer exists in the file.
+- ⚠ **Check against the KB:** "rings in Teams like any other call" describes how the call appears in Teams.
+
 ## 15 Dec 2026 22:34 UTC: **Figma** — Teams LP: visual for the "Virtual Front Desk groups" card
 
 - **Joe:** "Build card 1 visual".
