@@ -6,7 +6,7 @@ Figma entries are design only. Entries marked **Webflow** changed the Webflow si
 ## 18 Dec 2026 12:51–13:47 UTC: **Webflow** — Integrations moved from CMS to static pages (drafts, not published)
 
 - **Joe:** "my decision is to remove the cms collection and instead create all integration pages within a "integration" folder and as separate static pages … we need everything we built till now in terms of integrations just have it as not cms but static pages".
-- **Folder slug:** `integrations` (plural) is planned, because it matches Jeff's URL `/integrations/microsoft-teams` and today's paths, so no redirects are needed. Joe wrote "integration": to be confirmed.
+- **Folder slug:** `integrations` (plural) is planned, because it matches Jeff's URL `/integrations/microsoft-teams` and today's paths, so no redirects are needed. Joe confirmed it at 18 Dec 2026 13:52 UTC with a screenshot of Jeff's brief: URL `/integrations/microsoft-teams`.
 - **12:51 UTC:** site backup `6b252c3aa76bfb421d2f0b96` taken before any change.
 - **12:51 UTC:** created folder `6b252c5c59ce6d0952cdfb63`. The API ignored the name, so it is called "Untitled", slug `untitled`; Joe renames it at cutover.
 - **12:51–13:44 UTC:** 11 static pages built as drafts in that folder, each a duplicate of the template page. Ids and slugs are in `static-migration/CUTOVER.md`.
