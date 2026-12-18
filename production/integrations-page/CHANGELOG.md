@@ -3,6 +3,24 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 18 Dec 2026 15:49 UTC: **Figma** — frame 3 FAQ follows Jeff's S18 question list
+
+- **Joe:** "update the FAQ section according to those question suggestions from Jeff / do not change the faq section title and description copy / remove the questions that are out of the Jeffs brief".
+- FAQ section `4256:29928`, list `4256:29933`. The title and description were not touched.
+- **Kept, with Jeff's wording for the question.** The KB answers stay:
+  - `4256:29934` → "Does every employee need a Microsoft Teams Phone license?" The answer now starts "No, only the people who answer calls in Teams."
+  - `4256:30008` → "Does Virtual Front Desk support Microsoft Teams call queues and auto attendants?" The answer still follows the KB (Video call user button), not the brief's "audio calls".
+  - `4256:30156` → "Can Microsoft Teams notify employees when visitors arrive?"
+  - `4256:30193` → "Are all Virtual Front Desk features available inside Microsoft Teams calls?" The answer now starts "No."
+- **Added 9 items**, cloned from `4256:30008`: `4285:1789`, `4285:1826`, `4285:1863`, `4285:1900`, `4285:1937`, `4285:1974`, `4285:2011`, `4285:2048`, `4285:2085`. They cover: integrates, virtual receptionist, no Teams account, without Teams Phone, multiple locations, iPad, Neat Frame, Teams Displays, cost. Answers are shortened from Jeff's drafts.
+  - Cost: US$49 Professional and US$109 Enterprise per station per month, up to 20% off with prepaid credit. Checked on the live /pricing page today.
+- **Order** (13 items): integrates, virtual receptionist, notify, call queues and auto attendants, no Teams account, license, without Teams Phone, multiple locations, iPad, Neat Frame, Teams Displays, all features, cost.
+- **Hidden, not deleted** (not in Jeff's list), moved to the end of the list: `4256:29971`, `4256:30045`, `4256:30082`, `4256:30119`, `4256:30230`, `4256:30267`, `4256:30304`.
+- **S18 placeholders** in frame 3 (`4239:20984`) and frame 2 (`4233:1352`):
+  - The chip now reads DONE (green), and the notes say what changed.
+  - The old question list and the ⚠ line are hidden.
+- Frame 01 FAQ: not changed.
+
 ## 18 Dec 2026 15:34 UTC: **Figma** — frame 01 video intro gets the same opening sentence
 
 - **Joe:** "Add to frame 01".
