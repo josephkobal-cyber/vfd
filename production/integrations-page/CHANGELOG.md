@@ -3,6 +3,17 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 18 Dec 2026 15:00 UTC: **Webflow** — integration cards now open the static pages (page links)
+
+- **Joe:** "the Integration page that lists all the integrations still opens up the template pages instead of the new static ones".
+- **Cause:** the cards linked to URLs such as `/integrations/slack`. Until the CMS collection is removed, those URLs still serve the CMS template page.
+- **Fix:** every card now uses a Webflow **page link**, which points at the page itself rather than a typed URL, so it follows the page when its folder or slug changes:
+  - the overview page's 11 cards;
+  - the "More integrations" cards on the 11 static pages.
+- **Teams cards** link to Joe's Teams page `6b219407190bb3184f315f56`. That page is still at `/microsoft-teams-integration` today and moves with the link at cutover.
+- **MCP card hidden** (visibility off, not deleted) on the REST API and Webhooks pages. The MCP page is still a draft, and the CMS list used to skip draft items. Turn the card back on when MCP goes live.
+- Nothing published.
+
 ## 18 Dec 2026 12:51–13:47 UTC: **Webflow** — Integrations moved from CMS to static pages (drafts, not published)
 
 - **Joe:** "my decision is to remove the cms collection and instead create all integration pages within a "integration" folder and as separate static pages … we need everything we built till now in terms of integrations just have it as not cms but static pages".

@@ -25,8 +25,8 @@ Jeff's brief needs the Teams page at `/integrations/microsoft-teams`. The CMS co
 | MCP for AI assistants | 6b253042f291ce602d70d976 | mcp | image (keep as draft: the CMS item was a draft) |
 
 - Every page has its SEO title, meta description and OG image (Bunny `open graph images/`) copied from the CMS item.
-- The "More integrations" cards are static and link to `/integrations/<slug>`; Teams links to `/integrations/microsoft-teams`.
-- On the **Integrations overview** page (`6b19ccb2b49873dccd47445c`), the 6 Collection Lists were replaced with static `int_grid` / `int_card` grids. The classes and the order are the same, and MCP is left out, as before. Its Teams card already links to `/integrations/microsoft-teams`.
+- The "More integrations" cards are static and use **page links**, which follow the pages after the folder rename. Teams links to your Teams page. The MCP card is hidden on REST API and Webhooks while MCP is a draft.
+- On the **Integrations overview** page (`6b19ccb2b49873dccd47445c`), the 6 Collection Lists were replaced with static `int_grid` / `int_card` grids. The classes and the order are the same, and MCP is left out, as before. All its cards use page links, so they open the static pages now (at `/untitled/<slug>`) and follow them after the rename.
 - Full CMS export: `cms-export-2026-12-18.json` (all 12 items, every field).
 
 ## Cutover steps for Joe (in this order)
@@ -34,7 +34,7 @@ Jeff's brief needs the Teams page at `/integrations/microsoft-teams`. The CMS co
 2. **Rename the folder**: "Untitled" → name "Integrations", slug `integrations`.
 3. **Move the Teams page**, `microsoft-teams-integration` (`6b219407190bb3184f315f56`), into the folder and change its slug to `microsoft-teams`, so it lives at `/integrations/microsoft-teams`.
 4. **Overview page**: it keeps the slug `integrations` at the site root. ⚠ Not verified: whether Webflow lets a root page and a folder share the slug `integrations`. Forum posts say it works and the page loads at `/integrations`, but this is not official documentation. If Webflow refuses, tell me and I'll move the overview into the folder as its index page.
-5. **Un-draft** the 10 pages and the overview. Leave MCP as a draft.
+5. **Un-draft** the 10 pages and the overview. Leave MCP as a draft; when it goes live, also turn its hidden card back on on the REST API and Webhooks pages.
 6. **Redirects**: add a 301 from `/microsoft-teams-integration` to `/integrations/microsoft-teams`. ⚠ Webflow may also add redirects on its own when a page moves; check Site settings → Publishing → 301 redirects for duplicates.
 7. **Header and footer**: the hidden "Integrations" links can be shown again when you want.
 8. **Publish**, then check: `/integrations`, `/integrations/slack`, `/integrations/stripe-terminal` (slider), `/integrations/microsoft-teams`, and `/microsoft-teams-integration` (should 301).
