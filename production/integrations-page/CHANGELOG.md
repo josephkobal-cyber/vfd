@@ -3,6 +3,12 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 18 Dec 2026 18:43 UTC: **Figma** — pricing card labels now say who each plan is for
+
+- **Joe:** the earlier labels made no sense on the Microsoft Teams page; the idea was "this plan is for... / good for...".
+- `4289:7904` Professional: "Includes Microsoft Teams integration" → "For growing businesses". From the site's plan line "for growing businesses with dynamic needs".
+- `4289:7854` Enterprise: "Adds call queues and Azure directory" → "For multi-location organizations". From the site's "large-scale operations", worded for this page's multi-location angle.
+
 ## 18 Dec 2026 18:31 UTC: **Figma** — frame 3 pricing section matches the live pricing page (Professional + Enterprise)
 
 - **Joe** sent a screenshot of the pricing section: "for this section match the infromation on the prcing from the website / we need just the two plans on the screenshot".
