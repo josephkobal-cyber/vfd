@@ -3,6 +3,20 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 18 Dec 2026 20:24 UTC: **Figma** — Call forwarding card visual; walkthrough tooltips placed in STEP 1–5 frames
+
+- **Call forwarding card**
+  - **Joe:** "I need visual for this product card … use same style as the second refernce" (the Groups / Entra ID / Teams call queue cards).
+  - Card `4313:18922`, media `4313:18924`, on the MS TEAMS PAGE. New layer "Visual / Call forwarding" `4326:1467`, a clone of the "Teams call queue or auto attendant" visual (`4307:5787`), adapted.
+  - Top panel: a small VFD logo replaces the Microsoft squares. Header "Virtual Front Desk", tile icon video-off (same colour as the old headset), "Sarah Thompson" / "No answer on video".
+  - Floating card: a phone-forwarded icon in the green circle, "Forwarding to phone" / "+1 (555) 014-2290". The 555 number is fictitious on purpose.
+  - Matches the card copy (forward to a preset phone number when nobody answers on video).
+- **Walkthrough tooltips** (Joe: "please paste on those frames all the tooltips")
+  - STEP 2 (`4322:19603`), STEP 4 (`4322:19795`) and STEP 5 (`4322:19801`): my step 2/4/5 tooltips were moved here from STEP 1, where they sat hidden. They are now visible and centered in each frame.
+  - STEP 1 keeps step 1.
+  - STEP 3 keeps Joe's own tooltip `4322:19746` ("Incoming call notification in MS Teams desktop app"). My step 3 copy sits hidden behind it as an alternative (`4322:19555`).
+  - ⚠ Joe's step 3 counter reads "2/5" and its text says "Call Receptionist"; not changed.
+
 ## 18 Dec 2026 20:17 UTC: **Figma** — station walkthrough: copy for the 5 steps of the Teams video call
 
 - **Joe:** "please add the step copy, now it is missing the description / this section should tell the story of how the MS teams video cal works".
