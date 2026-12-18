@@ -3,6 +3,11 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 18 Dec 2026 15:34 UTC: **Figma** — frame 01 video intro gets the same opening sentence
+
+- **Joe:** "Add to frame 01".
+- Frame 01 video intro `4153:5121`: "Go beyond visitor notifications. " added in front of Joe's text. The rest is unchanged; it now matches frame 3. The heading "Station video calls, native in Microsoft Teams" was not touched.
+
 ## 18 Dec 2026 15:09 UTC: **Figma** — S5 retired, downgraded to minor, "beyond notifications" folded into the video intro
 
 - **Joe:** "Retire S5 as a separate section. Change it from critical to minor. Fold the "beyond notifications" sentence into your section's intro."
