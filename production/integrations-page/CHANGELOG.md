@@ -3,6 +3,13 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 18 Dec 2026 20:53 UTC: **Figma** — step 4 host is now Sarah Thompson
+
+- **Joe:** "at the end the receptionist should be actually Sarah Thompson / the two ladys should be identical".
+- The STEP 4 self-view tile now uses the same photo as Sarah Thompson's avatar in STEP 2 (Joe's image, already in the file; nothing new uploaded). The headset photo crop is gone.
+  - Tiles changed: `4339:1531` (STEP 4 frame) and `4344:1766` (component variant Step=4), renamed "Self view / host · Sarah Thompson". Instances update with the component.
+  - Image fill: crop showing the head and shoulders.
+
 ## 18 Dec 2026 20:50 UTC: **Figma** — walkthrough as a variant component with a click-through prototype
 
 - **Joe:** "now please create a component out of the 4 frames, and create a clickable proto so Jeff can click through it in preview mode" / "paste the component here then" (the "What is Microsoft Teams visitor management?" section).
