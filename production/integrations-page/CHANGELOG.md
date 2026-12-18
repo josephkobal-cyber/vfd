@@ -3,6 +3,21 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 18 Dec 2026 20:59 UTC: **Figma** — step 4 Teams call shows two equal tiles with name labels
+
+- **Joe:** "when you have a video call in Teams the two thumbnails of the participants in the call should be 50/50% of the screen with some labels who are the participants … search the net and see for yourself if my guess is correct".
+- **Check (web search):**
+  - Microsoft's Message Center post MC686281, "New Gallery in Teams Meetings", says the new gallery makes your own tile the same size as the other participants'. Separating your own tile is an option.
+  - Tech Community forum threads complain that the small self-view in the bottom-right corner is gone and the self-tile is now the same size.
+  - A forum reply says names sit at the bottom left of each video.
+  - So Joe's guess holds for the default new-Teams layout. ⚠ Not checked against a live 2026 Teams client.
+- **Change**, in the STEP 4 frame (`4322:19796`) and the component variant Step=4 (stage `4344:1672`):
+  - The single visitor tile and the floating self-view are removed.
+  - In their place are two 336×252 tiles side by side, 8 px apart:
+    - "Video tile / visitor at station", labelled "Main lobby · Virtual Front Desk".
+    - "Video tile / host · Sarah Thompson", labelled "Sarah Thompson", with the same label style.
+  - The dim hole and green focus ring now cover both tiles, and the tooltip was moved next to the ring.
+
 ## 18 Dec 2026 20:53 UTC: **Figma** — step 4 host is now Sarah Thompson
 
 - **Joe:** "at the end the receptionist should be actually Sarah Thompson / the two ladys should be identical".
