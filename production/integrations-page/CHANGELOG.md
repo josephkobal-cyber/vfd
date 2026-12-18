@@ -3,6 +3,19 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 18 Dec 2026 17:23 UTC: **Figma** — frame 3 "Microsoft Teams reception for every industry" uses the homepage industries
+
+- **Joe** sent screenshots of the homepage industry cards and the Figma section: "please adapt the copy to this section in Figma", then "also update the icons".
+- Section `4275:32512` in frame 3. The heading is unchanged.
+- **Copy.** The 9 feature cards (AI receptionist, Live video reception, Call queue, Phone call routing, Screen sharing, Call hours, and 3 duplicate "Built-in translator" cards) now show the 9 homepage industries, in homepage order:
+  - Professional Offices, Health Care, Public Spaces, Manufacturing, Coworking, Hospitality, Retail, Government, Outdoor Stations.
+  - Each description is shortened from the live homepage copy (fetched today) and framed around Microsoft Teams.
+  - Hospitality says "Answer in Teams, or in the web app for ID capture and payment", because ID capture and payments are not available in calls answered in Teams (help center).
+- **Icons.** The old 24 px icons (Robot, Live, PhoneTransfer, Path, screen, clock, lang ×3) were removed. New outline icons at 24 px, stroke 1.6, black, same badge:
+  - Briefcase, Stethoscope, Users, Factory, Building, Bed, ShoppingBag, Landmark, Trees.
+  - New nodes: `4291:1789` to `4291:1832`.
+- Joe's reference frame on the canvas (`4289:3981`, homepage industry cards) was not touched.
+
 ## 18 Dec 2026 15:54 UTC: **Figma** — frame 01 FAQ gets the same update as frame 3
 
 - **Joe:** "Update frame 01 FAQ".
