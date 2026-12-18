@@ -3,6 +3,22 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 18 Dec 2026 18:31 UTC: **Figma** — frame 3 pricing section matches the live pricing page (Professional + Enterprise)
+
+- **Joe** sent a screenshot of the pricing section: "for this section match the infromation on the prcing from the website / we need just the two plans on the screenshot".
+- Section `4289:4364` in frame 3. Source: www.virtualfrontdesk.com/pricing, fetched today.
+- **Unchanged:** heading, intro and toggle. The Essential card was already hidden by Joe and stays hidden. Joe had already removed the AI Agent add-on block while this was being done, so it was not touched.
+- **Prices:** the toggle shows Annually, so the cards use the site's Annually values: Professional $49 → **$39**, Enterprise $109 → **$87**, station / month.
+  - Badges: -25% → **-20%**, as on the site.
+  - Monthly on the site is $49 / $109.
+- **Header labels** (were "For ...."; the site has none, so these come from each plan's feature list):
+  - Professional: "Includes Microsoft Teams integration"
+  - Enterprise: "Adds call queues and Azure directory"
+- **Professional list** (11 rows, 6 cloned): Everything in Essential +, $0.07 per video call, $7 per extra user (5 included), $7 per extra group per month, Video calls, Phone calls, Microsoft Teams integration, Station status / call back, QR codes / PDF display, Customization / branding, Send PDF to screen live.
+- **Enterprise list** (12 rows, 7 cloned): Everything in Professional + (was "Everything in Essential +", underline kept), Unlimited video calls, Unlimited users, Unlimited groups, Monitoring / live streaming, Call queues, Azure Employee Directory, Remove our logo, Print badge or documents, Clock in / out for employee, Digital Scanner, Stripe payment terminal.
+- **Footnote** `4289:4567`: "*Yearly (Based on $1000 pre paid credit)." → "*Effective monthly price with $1,000+ prepaid credit (25% bonus).", the site's wording.
+- **Card height:** both plan cards (`4289:7902`, `4289:7852`) went from 865 to 968 px so the longer lists fit. They are still equal height.
+
 ## 18 Dec 2026 17:25 UTC: **Figma** — Outdoor Stations icon changed to residential buildings
 
 - **Joe:** "for the outdoor station use an icon showing a residential buildings icon".
