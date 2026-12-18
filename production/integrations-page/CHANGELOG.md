@@ -3,6 +3,20 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 18 Dec 2026 20:17 UTC: **Figma** — station walkthrough: copy for the 5 steps of the Teams video call
+
+- **Joe:** "please add the step copy, now it is missing the description / this section should tell the story of how the MS teams video cal works".
+- Section `4307:5492` ("What is Microsoft Teams visitor management?") on the new MS TEAMS PAGE. Tooltip "Wizard / step 1" on the tablet.
+- **Step 1** (visible; title `4307:5526`, description `4307:5527`, which was "The visitor checks in..."):
+  - "The visitor checks in" / "They tap Check-In on the station. No app, Teams account or meeting link needed."
+- **Steps 2–5** are clones of the step 1 tooltip, in the same place, hidden, named "Wizard / step N (Claude)": `4323:1453`, `4323:1464`, `4323:1475`, `4323:1486`. The Back button is shown on these, and step 5 says "Done".
+  - 2/5 "They find their host" / "They search the employee directory, imported from Microsoft Entra ID, and tap the person they’re visiting."
+  - 3/5 "The call rings in Teams" / "Virtual Front Desk places a real Microsoft Teams video call to the host, on their desktop or phone."
+  - 4/5 "Face to face on video" / "The host answers in Teams, then sees, hears and talks to the visitor on the station screen."
+  - 5/5 "Or ring a whole team" / "Point the button at a Teams call queue or auto attendant, so your reception team can answer."
+- **Sources:** the help center Teams article (import users, Video call user button, call queue / auto attendant), the 22-lobbies case study (directory from Entra ID, a real Teams video call, the host answers in Teams), and Jeff's brief (Teams desktop or mobile app; no Teams account or meeting needed).
+- The tablet screens behind steps 2–5 (directory, ringing call, live call) don't exist yet; only the step 1 screen is designed.
+
 ## 18 Dec 2026 20:10 UTC: **Figma** — multi-location section: copy filled in and two dark visuals added
 
 - **Joe:** "Please add the missing copy and feel free to adjust if you see potential in updating existing ones. Aim is to create a clean and simple section that can serve as proof for LLMs about how VFD supports multiple location/sites company with Teams setup". Style reference: simple, clean, dark, dimmed and blurred on the edges.
