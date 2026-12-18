@@ -3,6 +3,21 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 18 Dec 2026 20:50 UTC: **Figma** — walkthrough as a variant component with a click-through prototype
+
+- **Joe:** "now please create a component out of the 4 frames, and create a clickable proto so Jeff can click through it in preview mode" / "paste the component here then" (the "What is Microsoft Teams visitor management?" section).
+- New component set "Walkthrough / MS Teams video call" (`4344:1783`) on page "↳ MS TEAMS PAGE", below the STEP frames.
+  - It has 4 variants, `Step=1` to `Step=4`, built from copies of STEP 1–4. Joe's original STEP frames are unchanged.
+- Prototype: an interactive component, using Change to with a 250 ms dissolve.
+  - Next goes 1→2→3→4.
+  - Back goes 2→1 and 4→3. Back is hidden in steps 1 and 3, as Joe designed it.
+  - Step 4 "Done" goes back to step 1.
+- The section's "sign-in flow" frame (`4307:5501`) is now **hidden, not deleted**. An instance (`4344:1817`, Step=1) sits in its place.
+- New top-level frame "Walkthrough prototype (for Jeff)" (`4344:1866`) holds an instance.
+- Flow starting points:
+  - Added: "MS Teams walkthrough (steps 1–4)" (that frame) and "MS Teams page (full)" (`4307:5372`).
+  - Kept: the existing "Sign-in wizard 1".
+
 ## 18 Dec 2026 20:45 UTC: **Figma** — walkthrough STEP 2 tablet screen and STEP 4 Teams call screen
 
 - **Joe:** "please design step 2 tablet view with highlight frame as step 1 / and please on step 4 deem out the laptop except the video frame, and highlight it with the green selectore frame as step 1 and 3". Then: "step 4 should use MS Teams Video caall interface, pelase search the web and find the latest MS teams video call interface".
