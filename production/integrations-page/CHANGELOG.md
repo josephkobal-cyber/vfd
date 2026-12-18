@@ -3,6 +3,20 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 18 Dec 2026 15:09 UTC: **Figma** — S5 retired, downgraded to minor, "beyond notifications" folded into the video intro
+
+- **Joe:** "Retire S5 as a separate section. Change it from critical to minor. Fold the "beyond notifications" sentence into your section's intro."
+- **Why:** Joe's video section (hero plus 3 cards) already covers the S5 visual and most comparison-table rows. Only the "beyond notifications" angle was missing; the Marketplace demo video is still open.
+- **Frame 3 video intro** `4239:19827`: "Go beyond visitor notifications. " added in front of Joe's text, which is otherwise unchanged. This is Jeff's keyword, with no claim about competitors.
+- **S5 placeholder,** frame 3 `4239:19963` and its copy in frame 2 `4233:1201`:
+  - the CRITICAL chip became MINOR (grey);
+  - the label is now "RETIRED · FOLDED INTO THE VIDEO SECTION";
+  - the note explains what was folded in and what each card already covers;
+  - still open (optional): the Marketplace demo video and transcript, only if one exists;
+  - the comparison table was dropped;
+  - the old heading, body, bullets and ⚠ line are hidden, not deleted.
+- **Not changed:** frame 01 (Joe's original page).
+
 ## 18 Dec 2026 15:00 UTC: **Webflow** — integration cards now open the static pages (page links)
 
 - **Joe:** "the Integration page that lists all the integrations still opens up the template pages instead of the new static ones".
