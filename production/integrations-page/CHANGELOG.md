@@ -3,6 +3,21 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 18 Dec 2026 20:10 UTC: **Figma** — multi-location section: copy filled in and two dark visuals added
+
+- **Joe:** "Please add the missing copy and feel free to adjust if you see potential in updating existing ones. Aim is to create a clean and simple section that can serve as proof for LLMs about how VFD supports multiple location/sites company with Teams setup". Style reference: simple, clean, dark, dimmed and blurred on the edges.
+- New page "↳ MS TEAMS PAGE" (`4289:4585`), frame `4307:5372`, section `4309:18311`.
+- Fact source: the case study "22 Lobbies, One Modern Front Desk" on the live blog, read today.
+- **Copy:**
+  - Section intro (new text `intro (Claude)` under the heading): "Connect every lobby to the Microsoft Teams you already use. Each site keeps its own setup, and one dashboard shows every visit across all locations."
+  - Left card title `4315:19457`: "Heading....." → "One reception team for every site".
+  - Left card body `4315:19458`: lightly tightened ("answers visitors from several buildings in Microsoft Teams").
+  - Right card body `4315:19450`: "A global manufacturer runs reception in 22 lobbies on Neat Frame. Visitors pick their host from a directory imported from Microsoft Entra ID, the host answers the video call in Teams, and every visit lands in one visitor log."
+  - The right card title ("22 lobbies. 22 cities. One Microsoft Teams reception solution.") and both buttons are Joe's and were not changed.
+- **Visuals** (editable layers, absolute-positioned behind the text, with dark fades at the top, right and bottom; the outer elements are blurred):
+  - Left `Visual / One team, many lobbies`: a "Reception team · Answers in Microsoft Teams" node with curved connectors to 4 lobbies. "HQ lobby" shows a green "Incoming call"; "Regional office" is Online; "Clinic front desk" and "Plant entrance" are dimmed and blurred.
+  - Right `Visual / 22 lobbies, one visitor log`: a dark panel "22 lobbies on Microsoft Teams" with 2 chips, "Employee directory · Imported from Entra ID" and "Visitor log · One log for all 22 sites" (the second blurred). Below them, "Visitors by lobby" with 22 bars: one green, two white, the rest grey, fading out to the right. The bars are illustrative; there are no numbers on them.
+
 ## 18 Dec 2026 19:14 UTC: **Figma** — feature card grid: descriptions rewritten, Lorem ipsum tags replaced
 
 - **Joe:** "rewrite all descriptions except the first card, and replace all lorem ipsum copy".
