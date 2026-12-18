@@ -3,6 +3,29 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 18 Dec 2026 12:51–13:47 UTC: **Webflow** — Integrations moved from CMS to static pages (drafts, not published)
+
+- **Joe:** "my decision is to remove the cms collection and instead create all integration pages within a "integration" folder and as separate static pages … we need everything we built till now in terms of integrations just have it as not cms but static pages".
+- **Folder slug:** `integrations` (plural) is planned, because it matches Jeff's URL `/integrations/microsoft-teams` and today's paths, so no redirects are needed. Joe wrote "integration": to be confirmed.
+- **12:51 UTC:** site backup `6b252c3aa76bfb421d2f0b96` taken before any change.
+- **12:51 UTC:** created folder `6b252c5c59ce6d0952cdfb63`. The API ignored the name, so it is called "Untitled", slug `untitled`; Joe renames it at cutover.
+- **12:51–13:44 UTC:** 11 static pages built as drafts in that folder, each a duplicate of the template page. Ids and slugs are in `static-migration/CUTOVER.md`.
+  - **Text:** the CMS-bound text elements can't take static text, so they were rebuilt with the same classes: breadcrumb, category tag, requirements 1–2.
+  - **Rich text:** the About and Benefits rich text fields were rebuilt as a Paragraph and a List with the same classes.
+  - **Links and logo:** the user guide link, partner link and logo (DOM img) were set from the CMS fields.
+  - **Media:**
+    - Slack keeps the 2-image slider and Stripe Terminal the 3-image slider. The template's slider embed (5 s autoplay) is kept on both.
+    - Every other page shows the single image and has no sliders or embed.
+    - Visibility was set to "on" because the CMS binding was removed.
+  - **"More integrations":** the Collection List was replaced by static cards with the same related items, linking to `/integrations/<slug>`.
+- **13:44 UTC:** SEO title, meta description and OG image (Bunny `open graph images/`) copied onto all 11 pages. Bulk update returned 403, so each page was updated individually.
+- **13:47 UTC:** **Integrations overview** (`6b19ccb2b49873dccd47445c`): 6 Collection Lists replaced with static `int_grid` / `int_card` grids. The classes, order and categories are the same and MCP is still left out. The Teams card links to `/integrations/microsoft-teams`.
+- **Export:** `static-migration/cms-export-2026-12-18.json` (all 12 CMS items, every field).
+- **Not changed:**
+  - the CMS collection, the template page and Joe's Teams page `6b219407190bb3184f315f56`;
+  - nothing was published.
+- **Next (Joe):** the cutover steps in `static-migration/CUTOVER.md`. ⚠ Two behaviours are not verified: a folder and a root page sharing the slug `integrations`, and redirects Webflow may add automatically when pages move.
+
 ## 18 Dec 2026 12:44 UTC: **Figma** — Teams LP frame 3: Jeff's section order, licensing under setup, Jeff wording, Microsoft logos in the hero
 
 - **Joe:**
