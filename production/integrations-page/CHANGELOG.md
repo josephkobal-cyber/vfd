@@ -3,6 +3,31 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 18 Dec 2026 20:45 UTC: **Figma** — walkthrough STEP 2 tablet screen and STEP 4 Teams call screen
+
+- **Joe:** "please design step 2 tablet view with highlight frame as step 1 / and please on step 4 deem out the laptop except the video frame, and highlight it with the green selectore frame as step 1 and 3". Then: "step 4 should use MS Teams Video caall interface, pelase search the web and find the latest MS teams video call interface".
+- Page "↳ MS TEAMS PAGE" (`4289:4585`). No existing node was deleted. Joe's laptop image and tablet group are untouched; the new layers sit on top of them.
+- **STEP 2** (stage `4322:19604`):
+  - New "Directory screen (Claude)" (`4332:1481`) on the tablet, under Joe's dimming gradient `4322:20256`.
+    - Back button, title "Who are you visiting?", and a search pill "Search by name or department".
+    - Five people: Daniel Ortiz (Sales), Sarah Thompson (Marketing), Mia Chen (IT Support), Lucas Brown (Finance), Ava Patel (People Ops). Sample names.
+  - "Wizard / step 2 highlight · Sarah Thompson" sits above the gradient: a white row with dark text, like the highlighted button in step 1.
+  - "Wizard / step 2 focus ring": green (21,184,122), 2 px, 6 px outset, the same as the step 1 ring.
+  - Tooltip `4322:19544` moved next to the ring. Its copy is unchanged.
+- **STEP 4** (stage `4322:19796`):
+  - New "Teams call screen (Claude)" (`4339:1481`) covers the laptop display. It replaces the visible Virtual Front Desk dashboard, which stays underneath as Joe's image.
+  - Teams meeting header:
+    - Left: a call timer, "04:12".
+    - Centre: icon controls, Chat · People · React · More | Camera · Mic · Share.
+    - Right: a separate red "Leave" button.
+    - Basis: a web search. Microsoft's Message Center post MC1317197 describes the July/August 2026 refresh: controls are centre-aligned, with mic, camera and share grouped, and Leave is separated. ⚠ The Microsoft adoption pages could not be opened from this session, so the exact shipped icon order is not verified.
+  - "Video tile / visitor at station" and "Self view / host" are crops of Joe's existing photo, set as image fills.
+    - The burned-in VFD call buttons are left out of the crop.
+    - Name label: "Main lobby · Virtual Front Desk". ⚠ How Teams names the caller for a station call is not verified.
+  - "Wizard / step 4 dim": black at 62% over the whole screen, with a hole for the video tile.
+  - "Wizard / step 4 focus ring": green, 2 px, 6 px outset.
+  - Tooltip `4322:19566` moved next to the ring. Its copy is unchanged.
+
 ## 18 Dec 2026 20:29 UTC: **Figma** — step 3 tooltip copy and counter fixed
 
 - **Joe:** "this tooltip should be fixed both copy and the counter".
