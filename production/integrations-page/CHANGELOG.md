@@ -3,6 +3,15 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 18 Dec 2026 20:29 UTC: **Figma** — step 3 tooltip copy and counter fixed
+
+- **Joe:** "this tooltip should be fixed both copy and the counter".
+- Tooltip `4322:19746` in STEP 3, renamed "Wizard / step 3".
+  - Title: "Incoming call notification in MS Teams desktop app" → "The call rings in Teams".
+  - Description: "Visitors tap Call Receptionist and initiate a video call." → "The host gets a real Microsoft Teams video call from Virtual Front Desk, on their desktop or phone."
+  - Counter: set to "3/5". It already read 3/5 when this ran; it had been 2/5 earlier.
+- Removed my hidden alternative step 3 tooltip `4322:19555`; it is no longer needed.
+
 ## 18 Dec 2026 20:24 UTC: **Figma** — Call forwarding card visual; walkthrough tooltips placed in STEP 1–5 frames
 
 - **Call forwarding card**
