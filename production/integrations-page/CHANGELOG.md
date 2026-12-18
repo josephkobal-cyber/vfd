@@ -3,6 +3,19 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 18 Dec 2026 19:14 UTC: **Figma** — feature card grid: descriptions rewritten, Lorem ipsum tags replaced
+
+- **Joe:** "rewrite all descriptions except the first card, and replace all lorem ipsum copy".
+- Grid `4267:30826` in frame 3. Titles and visuals are unchanged, and so is the first card's description.
+- The old descriptions were copied from other features and did not match their titles; e.g. "Digital visitor logs" talked about NDAs.
+- **Tags** (were "Lorem ipsum"): Pre-registration & QR → "Express arrival", Visitor badge printing → "Security", Digital documents and signatures → "Compliance", Digital visitor logs → "Reporting", Call forwarding → "Phone calls". "SMS alerts" stays (Joe's).
+- **Descriptions:**
+  - Badge printing `4267:30929`: "Print a badge with the visitor’s name, photo and host as soon as they sign in."
+  - Documents `4267:30988`: "Present NDAs, policies, waivers and safety documents during sign-in, and collect signatures on screen."
+  - Visitor logs `4267:31048`: "Every sign-in is recorded with visitor, host and time, ready to export as a CSV when you need it."
+  - SMS in Teams `4307:4764`: "Get a text in Microsoft Teams when a visitor taps your button. A simpler setup with no Teams Phone licenses."
+  - Call forwarding `4267:31708`: "When no one can answer on video, station calls go on to an employee’s or group’s preset phone number." Source: the live Features page ("Forward station calls to an employee’s or group’s preset phone number when they can’t answer on video") and the help center article "Phone calls and call forwarding".
+
 ## 18 Dec 2026 18:43 UTC: **Figma** — pricing card labels now say who each plan is for
 
 - **Joe:** the earlier labels made no sense on the Microsoft Teams page; the idea was "this plan is for... / good for...".
