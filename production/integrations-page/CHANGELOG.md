@@ -3,6 +3,11 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 18 Dec 2026 17:25 UTC: **Figma** — Outdoor Stations icon changed to residential buildings
+
+- **Joe:** "for the outdoor station use an icon showing a residential buildings icon".
+- Card `4289:4190` in frame 3, section `4275:32512`: the Trees icon `4291:1832` was replaced by "Residential buildings" `4292:1789`. It shows a house and a taller building, 24 px outline, stroke 1.6, the same style as the other icons.
+
 ## 18 Dec 2026 17:23 UTC: **Figma** — frame 3 "Microsoft Teams reception for every industry" uses the homepage industries
 
 - **Joe** sent screenshots of the homepage industry cards and the Figma section: "please adapt the copy to this section in Figma", then "also update the icons".
