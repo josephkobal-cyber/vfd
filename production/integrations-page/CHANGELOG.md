@@ -3,6 +3,45 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 18 Dec 2026 12:44 UTC: **Figma** — Teams LP frame 3: Jeff's section order, licensing under setup, Jeff wording, Microsoft logos in the hero
+
+- **Joe:**
+  - "so move it on its place according to Jeffs brief" (the licensing requirements section);
+  - "on frame 3 we wanna adjust the LP as close to Jeffs request as possible, but still not designing new sections, just bring out 100% of the existing one";
+  - "Microsoft Teams, Microsoft Entra ID, Microsoft Azure, Microsoft Marketplace: collect me all those logos and put those there" (the hero logo tiles).
+- **Seen, not changed:** Joe had already removed placeholder S3 from frame 3. He had also added "Book a demo", the trust line and a Microsoft four-squares tile to the hero.
+- **Section order** in frame 3 `4239:19568`, which now follows the brief:
+  - hero → S1 → S2;
+  - intro + S6;
+  - video band + cards (S4);
+  - groups band + cards (S4) → S8;
+  - S5 → S7 → S10 → S9;
+  - AI receptionist (S11) → devices (S12) → Teams Displays (S13), swapped to the brief's order → S14;
+  - **setup (S16) → licensing requirements (S16), moved here from near the top** → S15 → the 2 hidden old sections;
+  - FAQ (S18) → S18;
+  - **final CTA (S19), moved after the FAQ** → S17;
+  - footer.
+- **Text only, using Jeff's wording** (no layout changes):
+  - **Video card 1:** "Employees answer in the Teams desktop or mobile app, no Virtual Front Desk dashboard needed."
+  - **Video card 3:** "One receptionist or a distributed team answers visitor calls from several offices through Microsoft Teams."
+  - **Entra card:** "Import an Entra ID (formerly Azure AD) group to create an employee directory on your reception kiosk."
+  - **Licensing text:** "Direct Microsoft Teams calling needs …" + "Without Teams calling, you can still answer video calls in the Virtual Front Desk web app."
+  - **CTA button:** "Get Started For Free" → "Start Free Trial".
+  - **FAQ:**
+    - heading → "Frequently asked questions about Microsoft Teams visitor management";
+    - typo "fill free" → "feel free";
+    - "Which call tools are not available…" → "Are all Virtual Front Desk features available inside Microsoft Teams calls?" (its answer now starts with "No.");
+    - "Can I get a text in Teams instead of a video call?" → "Can Microsoft Teams notify employees when visitors arrive?"
+- **Hero logo row** `4239:19585`. New tiles are clones of Joe's tile style, inserted before his Microsoft tile:
+  - **Microsoft Azure:** the official Azure logo from npm `@iconify-json/logos` (`microsoft-azure`). Two decorative shadow gradients were removed because Figma's SVG import rejected them.
+  - **Microsoft Entra ID:** an empty tile with a red dashed outline, named "… official icon needed".
+    - The two "Entra" logo layers in the file (`4143:1313`, `4135:726`) are actually the Microsoft four-squares logo.
+    - The official Entra ID icon is not in the npm icon sets (Azure architecture icons, Iconify).
+    - Microsoft's download pages are not reachable from this environment.
+  - **Microsoft Marketplace:** Joe's four-squares tile, renamed "Logo tile / Microsoft (Marketplace)". ⚠ There is no separate Marketplace mark I could verify.
+- **Red dots rebuilt** (group "Red dots — not in Jeff's brief (Claude)", now `4255:1353`) at the new section positions.
+- **Found:** the homepage links the public Marketplace listing `…/product/virtualfrontdesk1673377412685.virtual-front-desk`, not the `test_vfd_1` listing in Jeff's brief.
+
 ## 16 Dec 2026 22:00 UTC: **Figma** — Teams LP: S13 placeholder removed; red dots on what Jeff's brief doesn't ask for
 
 - **Joe:** "remove the s13 suggestion as i added the section". He also asked: "on this figma frame mark me with red dots which section should be deleted as not part of Jeffs request".
