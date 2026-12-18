@@ -3,6 +3,18 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 18 Dec 2026 15:54 UTC: **Figma** — frame 01 FAQ gets the same update as frame 3
+
+- **Joe:** "Update frame 01 FAQ".
+- FAQ list `4153:5718` in frame 01. The title and description were not touched.
+- **Kept items:** the question and answer texts were copied from their frame 3 counterparts.
+  - `4153:5719`: license
+  - `4153:5793`: call queues and auto attendants
+  - `4153:5941`: notify
+  - `4153:5978`: all features
+- **Added 9 items**, cloned from frame 3's new items: `4287:1789` to `4287:2085`. Same order as frame 3, 13 visible.
+- **Hidden, not deleted,** and moved to the end of the list: `4153:5756`, `4153:5830`, `4153:5867`, `4153:5904`, `4153:6015`, `4153:6052`, `4153:6089`.
+
 ## 18 Dec 2026 15:49 UTC: **Figma** — frame 3 FAQ follows Jeff's S18 question list
 
 - **Joe:** "update the FAQ section according to those question suggestions from Jeff / do not change the faq section title and description copy / remove the questions that are out of the Jeffs brief".
@@ -19,7 +31,7 @@ Figma entries are design only. Entries marked **Webflow** changed the Webflow si
 - **S18 placeholders** in frame 3 (`4239:20984`) and frame 2 (`4233:1352`):
   - The chip now reads DONE (green), and the notes say what changed.
   - The old question list and the ⚠ line are hidden.
-- Frame 01 FAQ: not changed.
+- Frame 01 FAQ: not changed in this step (see 15:54 entry).
 
 ## 18 Dec 2026 15:34 UTC: **Figma** — frame 01 video intro gets the same opening sentence
 
