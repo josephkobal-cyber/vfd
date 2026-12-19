@@ -1,0 +1,72 @@
+# virtualfrontdesk.com — website log
+
+**Read this first before starting any task.** It is the one log for all website work: Webflow, Figma, Bunny, speed and SEO.
+- **Current state** (below) is the short summary of where things stand. Keep it up to date.
+- **Log** has one dated entry per change or task, newest first, with UTC times.
+- Detailed records stay in the area logs:
+  - `production/integrations-page/CHANGELOG.md`: integrations pages, MS Teams page, Figma
+  - `production/perf/CHANGELOG.md`: PageSpeed work
+  - `production/integrations-page/static-migration/CUTOVER.md`: CMS → static cutover steps
+
+---
+
+## Current state (updated 19 Dec 2026 20:35 UTC)
+
+**Site:** Webflow site `67581630da28ae25cc79b080`. Last published 15 Dec 2026 21:56 UTC. Joe publishes; Claude never does.
+
+**MS Teams integration page**
+- Figma: page "↳ MS TEAMS PAGE" (`4289:4585`), frame `4307:5372`. Design approved for build: Jeff's review is done and his text edits are in.
+- The FAQ pricing answer now shows the list price and the prepaid-effective price ($49/$39, $109/$87).
+- Walkthrough component "Walkthrough / MS Teams video call" (`4344:1783`), 4 steps, has a click-through prototype for Jeff.
+- Target URL: `/integrations/microsoft-teams`. Not built in Webflow yet.
+
+**Integrations CMS → static migration**
+- 11 static pages are drafts in folder `6b252c5c59ce6d0952cdfb63` ("integrations-static", slug still `untitled`).
+- The overview page `6b19ccb2b49873dccd47445c` is a draft (that is why /integrations is 404 live).
+- The CMS collection "Integrations" (`6b19b088ae44d27fbbc564f1`) still exists and still serves `/integrations/*` live.
+  - The Webflow API/MCP cannot delete a collection; Joe deletes it in the Designer.
+  - Backup taken first: `6b26e90a4c314ceb5b2cbd1a` (19 Dec 20:29 UTC).
+- The empty static page `microsoft-teams-integration` is already gone from the Designer. It stays live until the next publish; then add a 301 to `/integrations/microsoft-teams`.
+- Remaining cutover steps: see CUTOVER.md (rename the folder slug to `integrations`, un-draft the pages, redirects, publish).
+
+**Speed (PageSpeed Insights, mobile first)**
+- Rules for every new page are in `CLAUDE.md`.
+- The Webflow MCP audits work and are part of every new page's checks: performance audit (scripts), accessibility, page settings, invalid styles.
+- Site audit 19 Dec: one render-blocking script (CookieYes in the head; it stays, it's legal). Google Tag Manager GTM-57W9VM3 is 171 KB and its tags reference 3 more scripts (medium).
+
+**Open / pending**
+- Joe: delete the Integrations collection, then finish the cutover.
+- Build the MS Teams page in Webflow, following the speed rules.
+- Hero video: export with a transparent background and upload to Bunny `optimized/`.
+- Unverified ⚠: the Teams toolbar button order and caller label in walkthrough step 4.
+
+---
+
+## Log
+
+### 19 Dec 2026 20:35 UTC — Audit access confirmed, speed rule added, cleanup prep
+- Confirmed that the Webflow MCP audit tools work on this site:
+  - `performance_audits_tool` (render-blocking scripts, Google Tag Manager, duplicate libraries).
+  - `audit_tools` (accessibility, page settings, invalid styles, asset alt text).
+  - Test run on the Slack static page: 0 accessibility issues; 1 missing schema markup.
+  - Site performance audit: CookieYes render-blocking (high, stays for legal reasons); Google Tag Manager GTM-57W9VM3 171 KB, 3 referenced scripts (medium).
+- Added `CLAUDE.md` with Joe's standing rules:
+  - New pages are built for PageSpeed Insights, mobile first.
+  - Every asset is served optimized from Bunny.
+  - Pre-handoff audit checklist.
+  - Read this log before each task and write an entry after each one.
+- Started this site-wide log.
+- **Integrations CMS collection:** not deleted.
+  - The Webflow API/MCP has no action to delete a collection.
+  - Took site backup `6b26e90a4c314ceb5b2cbd1a` so Joe can delete it in the Designer safely.
+- **Empty page** `microsoft-teams-integration` (`6b219407190bb3184f315f56`): already deleted in the Designer (the API returns 404 for it).
+  - It is still live until the next publish.
+  - 301 from `/microsoft-teams-integration` to `/integrations/microsoft-teams` still recommended.
+
+### 19 Dec 2026 — Jeff's review and FAQ price fix (Figma)
+- Jeff's note checked: all his text edits are in, licensing matches the KB, prices match the live /pricing page.
+- FAQ cost answer now shows list and effective prices. Details in the integrations CHANGELOG, commit 4e6ae25.
+
+### 18 Dec 2026 — MS Teams page design and integrations migration prep
+- Many Figma rounds on the MS Teams page: FAQ, industries, pricing, multi-location, walkthrough, the Teams call UI, and the clickable walkthrough component. See the integrations CHANGELOG.
+- 11 static integration pages and the static overview built as drafts. See CUTOVER.md.
