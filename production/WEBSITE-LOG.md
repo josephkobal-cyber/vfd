@@ -10,7 +10,7 @@
 
 ---
 
-## Current state (updated 19 Dec 2026 21:10 UTC)
+## Current state (updated 19 Dec 2026 21:20 UTC)
 
 **Site:** Webflow site `67581630da28ae25cc79b080`. Custom domains last published 15 Dec 2026 21:56 UTC. The webflow.io staging domain was published 19 Dec 2026 20:40 UTC. Joe publishes; Claude never does.
 - ⚠ Don't publish to the custom domains until the cutover is done: all `/integrations/*` URLs would 404 live.
@@ -37,7 +37,7 @@
 - Site audit 19 Dec: one render-blocking script (CookieYes in the head; it stays, it's legal). Google Tag Manager GTM-57W9VM3 is 171 KB and its tags reference 3 more scripts (medium).
 
 **Open / pending**
-- Joe: publish (staging first to check, then www).
+- Joe: publish to www when ready. Staging checked OK on 19 Dec 21:20 UTC. `/integrations/microsoft-teams` 404s until the new page is built; live currently still serves the old CMS version there.
 - Build the MS Teams page in Webflow, following the speed rules.
 - Hero video: export with a transparent background and upload to Bunny `optimized/`.
 - Unverified ⚠: the Teams toolbar button order and caller label in walkthrough step 4.
@@ -45,6 +45,17 @@
 ---
 
 ## Log
+
+### 19 Dec 2026 21:20 UTC — Staging check after the cutover publish (20:47 UTC)
+- 200: `/integrations` and all 10 pages under `/integrations/`. 404 (expected): `/integrations/mcp` (draft) and `/integrations/microsoft-teams` (not built yet).
+- On each page:
+  - Titles, OG images (Bunny) and canonicals (`https://www.virtualfrontdesk.com/integrations/...`) are correct.
+  - No links to `/untitled`, `/microsoft-teams-integration` or the old CMS template.
+- All 26 Bunny images used on these pages return 200. The Stripe Terminal slider markup is present.
+- Playwright check at Pixel 7 and 1440: no horizontal overflow, no broken eager images.
+  - The only JS error is the CookieYes "website URL has changed" warning, which only appears on the webflow.io domain.
+- The "More integrations" Teams card on the Slack, WhatsApp and Neat pages links to `/integrations/microsoft-teams`. That's correct once the page exists; until then it is a 404.
+- ⚠ To eyeball: the overview hero chips look cut off ("Slac", "Okt") at 1440. The chip boxes are sized to fit the text, so it is probably the dash-pattern overlay or mask in the hero art.
 
 ### 19 Dec 2026 21:10 UTC — Folder renamed, static integration pages un-drafted
 - Joe renamed folder `6b252c5c59ce6d0952cdfb63` to "integrations", slug `integrations` (20:43 UTC). The API confirms it.
