@@ -10,7 +10,7 @@
 
 ---
 
-## Current state (updated 19 Dec 2026 21:00 UTC)
+## Current state (updated 19 Dec 2026 21:05 UTC)
 
 **Site:** Webflow site `67581630da28ae25cc79b080`. Custom domains last published 15 Dec 2026 21:56 UTC. The webflow.io staging domain was published 19 Dec 2026 20:40 UTC. Joe publishes; Claude never does.
 - ⚠ Don't publish to the custom domains until the cutover is done: all `/integrations/*` URLs would 404 live.
@@ -27,7 +27,7 @@
 - The CMS collection "Integrations" (`6b19b088ae44d27fbbc564f1`) and its template page are **deleted** (Joe, in the Designer, 19 Dec; verified via the API at 20:55 UTC).
   - Live `/integrations/*` still shows the old CMS pages until the next publish.
   - Rollback: backup `6b26e90a4c314ceb5b2cbd1a` (19 Dec 20:29 UTC).
-- The empty static page `microsoft-teams-integration` is already gone from the Designer. It stays live until the next publish; then add a 301 to `/integrations/microsoft-teams`.
+- The empty static page `microsoft-teams-integration` is deleted. No redirect (Joe doesn't need that slug); it returns 404 after the next live publish.
 - Remaining cutover steps: see CUTOVER.md (rename the folder slug to `integrations`, un-draft the pages, redirects, publish).
 
 **Speed (PageSpeed Insights, mobile first)**
@@ -45,6 +45,10 @@
 
 ## Log
 
+### 19 Dec 2026 21:05 UTC — Dropped the /microsoft-teams-integration redirect
+- Joe doesn't need the `/microsoft-teams-integration` slug. No 301 will be added; the URL returns 404 after the next live publish.
+- CUTOVER.md steps 3, 6 and 8 updated to match.
+
 ### 19 Dec 2026 21:00 UTC — Checked Joe's 20:40 publish
 - The publish went to **webflow.io staging only**. The custom domains still serve the 15 Dec 21:56 build (Cloudflare HIT, last-modified 15 Dec).
 - Staging after the collection deletion:
@@ -52,7 +56,7 @@
   - `/features` 200. No links to `/integrations/*` on /, /features, /api, /neat, /video-reception or /pricing.
 - Live www still serves the old CMS pages (`/integrations/microsoft-teams`, `/integrations/slack` 200) and the empty `/microsoft-teams-integration` page.
 - Folder `6b252c5c59ce6d0952cdfb63` is still slug `untitled`, not renamed yet.
-- Risk: a live publish now would take every `/integrations/*` URL to 404. Finish the cutover first (folder rename, un-draft, redirects).
+- Risk: a live publish now would take every `/integrations/*` URL to 404. Finish the cutover first (folder rename, un-draft).
 
 ### 19 Dec 2026 20:55 UTC — Integrations collection deleted (verified)
 - Joe deleted the Integrations CMS collection in the Designer, after the unblock below.

@@ -32,12 +32,12 @@ Jeff's brief needs the Teams page at `/integrations/microsoft-teams`. The CMS co
 ## Cutover steps for Joe (in this order)
 1. **Remove the CMS collection** "Integrations" (or, to keep it as an archive, change its collection slug to e.g. `integrations-cms`). This deletes the template page and frees `/integrations/*`.
 2. **Rename the folder**: "Untitled" → name "Integrations", slug `integrations`.
-3. **Move the Teams page**, `microsoft-teams-integration` (`6b219407190bb3184f315f56`), into the folder and change its slug to `microsoft-teams`, so it lives at `/integrations/microsoft-teams`.
+3. ~~Move the Teams page~~ — the empty page `microsoft-teams-integration` (`6b219407190bb3184f315f56`) is deleted. The new MS Teams page is built fresh in the folder with slug `microsoft-teams` (`/integrations/microsoft-teams`). (19 Dec 2026)
 4. **Overview page**: it keeps the slug `integrations` at the site root. ⚠ Not verified: whether Webflow lets a root page and a folder share the slug `integrations`. Forum posts say it works and the page loads at `/integrations`, but this is not official documentation. If Webflow refuses, tell me and I'll move the overview into the folder as its index page.
 5. **Un-draft** the 10 pages and the overview. Leave MCP as a draft; when it goes live, also turn its hidden card back on on the REST API and Webhooks pages.
-6. **Redirects**: add a 301 from `/microsoft-teams-integration` to `/integrations/microsoft-teams`. ⚠ Webflow may also add redirects on its own when a page moves; check Site settings → Publishing → 301 redirects for duplicates.
+6. ~~Redirects~~ — dropped 19 Dec 2026: Joe doesn't need the `/microsoft-teams-integration` slug. No 301; after the live publish it returns 404.
 7. **Header and footer**: the hidden "Integrations" links can be shown again when you want.
-8. **Publish**, then check: `/integrations`, `/integrations/slack`, `/integrations/stripe-terminal` (slider), `/integrations/microsoft-teams`, and `/microsoft-teams-integration` (should 301).
+8. **Publish**, then check: `/integrations`, `/integrations/slack`, `/integrations/stripe-terminal` (slider), and `/integrations/microsoft-teams`.
 
 ## Not done yet
 - Visual check in the Designer. The Designer connection timed out in this session, so the pages are verified through the Data API only: the structure, text, links and attributes are all correct.
