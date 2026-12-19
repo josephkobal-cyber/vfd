@@ -44,6 +44,16 @@
 
 ## Log
 
+### 19 Dec 2026 20:45 UTC — Unblocked deleting the Integrations collection
+- Joe's delete failed: "This collection has fields used by either a Collection List on the site or inside a Collection Page".
+- Found one Collection List: the "More integrations" list (source `related-integrations`) on the Integrations Template page (`6b19b088ae44d27fbbc564f7`).
+- None on the homepage, /features, the overview page, or the Slack and Stripe Terminal static pages.
+- **Removed the template page's content block** `716d911b-…3851` (`pages int_page intd_page`). It held all the bound elements and that list.
+  - Navbar, footer and Custom Code are kept. Classes are kept, so the static pages are unaffected.
+  - The template page is deleted with the collection anyway.
+  - Rollback: backup `6b26e90a4c314ceb5b2cbd1a`.
+- Next: Joe retries Delete collection. If it is still blocked, use View Connections to list what is left.
+
 ### 19 Dec 2026 20:35 UTC — Audit access confirmed, speed rule added, cleanup prep
 - Confirmed that the Webflow MCP audit tools work on this site:
   - `performance_audits_tool` (render-blocking scripts, Google Tag Manager, duplicate libraries).
