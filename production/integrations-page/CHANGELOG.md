@@ -3,6 +3,45 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 19 Dec 2026 22:11 UTC: **Webflow** — MS Teams page built (copy and structure) on the draft page
+
+- **Joe:** "Build Teams page". Page `6b26f0018a4917192a1c0a34`, `/integrations/microsoft-teams`, a duplicate of /video-reception. **Still a draft, not published.**
+- **Section order:** HtmlEmbed (page CSS), hero, **trust bar (new)**, overview, live video band, routing band, visitor management, **multi-location (new)**, AI receptionist, devices, Teams Displays alternative, **industries (new)**, **setup guide (new)**, **licensing (new)**, **pricing (new)**, CTA, FAQ, footer. This matches Figma frame `4307:5372`.
+- **Copy:** every section is rewritten from the Figma frame. The KB setup steps (1–5) and licensing are word for word from the help center article.
+  - Pricing: $39 and $87 effective, list $49 and $109, from live /pricing.
+  - ⚠ The pricing intro is my own text. The Figma pricing intro was a copy of the setup intro: "The Microsoft Teams integration is included from the Professional plan. Pricing is per reception station, so you can start with one location."
+- **Visitor management:** 6-card grid `e39f4b87-…`.
+- **Multi-location:** `fb86a9f9-…7f0b`, 2 cards: central reception, and the 22-lobbies case study.
+- **AI:** 3 cards `16b7c528-…`.
+- **Devices:** chip row.
+- **Teams Displays:** end-of-support copy.
+- **FAQ:**
+  - 13 items in Jeff's order. Items 9–13 were added with real `<button>` headers (`9d96ea3c…`, `ca3dd155…`, `865f8c21…`, `f5fc9fe1…`, `47dbbac0…`).
+  - Title and description unchanged.
+- **Trust bar** `1063ee56-…4b55`, dark:
+  - Heading and text from Figma S1.
+  - Siemens, Ricoh and Allstate logos: lazy `<img>` from Bunny `optimized/logo-customer-09/04/08.svg`, no inline SVG.
+  - ⚠ The logos follow the Figma frame. Not verified that these customers use Teams for reception.
+- **Page CSS embed** `c42d8879-…`:
+  - Re-scoped to the Teams page, and the rules for the removed workflow icon-row are dropped.
+  - Dark-card styles are now shared by #vr-devices, #teams-multi-location, #teams-setup and #teams-pricing.
+  - #teams-pricing gets the check icon on both plans. Before, the Teams Displays embed gave the first card the "x" icon.
+- **New classes:**
+  - Trust bar: `teams_trust`, `teams_trust_text`, `teams_logo_row`, `teams_logo_item`.
+  - Earlier in the build: `teams_card_btn`, `teams_chip_row`, `teams_chip`, `teams_steps`, `teams_price*`, `teams_center_btn`.
+  - No global styles changed. ⚠ The placeholder class `teams_faq_hdr` may remain as an unused style.
+- **Schema:** the page had none. Added a JSON-LD `@graph` with:
+  - FAQPage: 13 Q&As, the same text as the on-page answer plus "why it matters".
+  - BreadcrumbList: Home › Integrations › Microsoft Teams.
+- **Alt text:** hero image `35123bef-…` now reads "Reception station showing a live video call with a receptionist in Microsoft Teams".
+- **Audits** (Webflow MCP, 22:10 UTC):
+  - page settings 0; invalid styles 0.
+  - accessibility: 2 missing alt texts left, on the `aria-hidden` decorative background images `d45e7d89-…` (hero pattern) and `ebdd7c0d-…` (AI band). Tick "Decorative" in the image settings ⚠ (not possible through the MCP).
+  - performance: only the known site-level findings (CookieYes in the head, which is legal; GTM-57W9VM3). Nothing page-specific.
+- **Open:**
+  - Visuals: the hero, bands and card images are still the video-reception images or placeholders from Bunny. The next step is to export from Figma, optimise, get Joe's OK side by side, upload to Bunny, and add the hero LCP preload.
+  - After that: Playwright at Pixel 7/820/1440 on staging, and link the overview Teams card `b30a8f90-…` to the page.
+
 ## 19 Dec 2026 20:21 UTC: **Figma** — Jeff's review check and FAQ pricing answer aligned with cards
 
 - **Joe:** "Jeff reviewed the MS Teams page … report back if we can start build the page in Webflow", then "Fix FAQ price first".

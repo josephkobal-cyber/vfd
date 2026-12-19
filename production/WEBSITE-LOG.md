@@ -10,7 +10,7 @@
 
 ---
 
-## Current state (updated 19 Dec 2026 21:20 UTC)
+## Current state (updated 19 Dec 2026 22:11 UTC)
 
 **Site:** Webflow site `67581630da28ae25cc79b080`. Custom domains last published 15 Dec 2026 21:56 UTC. The webflow.io staging domain was published 19 Dec 2026 20:40 UTC. Joe publishes; Claude never does.
 - ⚠ Don't publish to the custom domains until the cutover is done: all `/integrations/*` URLs would 404 live.
@@ -19,7 +19,11 @@
 - Figma: page "↳ MS TEAMS PAGE" (`4289:4585`), frame `4307:5372`. Design approved for build: Jeff's review is done and his text edits are in.
 - The FAQ pricing answer now shows the list price and the prepaid-effective price ($49/$39, $109/$87).
 - Walkthrough component "Walkthrough / MS Teams video call" (`4344:1783`), 4 steps, has a click-through prototype for Jeff.
-- Target URL: `/integrations/microsoft-teams`. Not built in Webflow yet.
+- Target URL: `/integrations/microsoft-teams`.
+- **Webflow page `6b26f0018a4917192a1c0a34` (draft):**
+  - Copy and structure are built to match the Figma frame: 17 sections, including a trust bar, the FAQ (13 items) and FAQPage + Breadcrumb JSON-LD.
+  - Visuals are still the video-reception images or placeholders.
+  - Next: Figma export → WebP/H.264 → Joe's OK → Bunny → hero preload.
 
 **Integrations CMS → static migration**
 - Folder `6b252c5c59ce6d0952cdfb63` is now "integrations", slug `integrations` (Joe, 19 Dec 20:43 UTC).
@@ -38,13 +42,31 @@
 
 **Open / pending**
 - Joe: publish to www when ready. Staging checked OK on 19 Dec 21:20 UTC. `/integrations/microsoft-teams` 404s until the new page is built; live currently still serves the old CMS version there.
-- Build the MS Teams page in Webflow, following the speed rules.
+- MS Teams page: swap in the visuals (needs Joe's OK).
+- MS Teams page: tick "Decorative" on 2 background images (`d45e7d89-…`, `ebdd7c0d-…`).
+- MS Teams page: Playwright check after a staging publish, then link the overview Teams card.
 - Hero video: export with a transparent background and upload to Bunny `optimized/`.
 - Unverified ⚠: the Teams toolbar button order and caller label in walkthrough step 4.
 
 ---
 
 ## Log
+
+### 19 Dec 2026 22:11 UTC — MS Teams page built in Webflow (copy and structure, draft)
+- Page `6b26f0018a4917192a1c0a34`, `/integrations/microsoft-teams`, is still a draft and not published.
+- All sections are rewritten from the Figma frame `4307:5372`. New sections: trust bar, multi-location, industries, setup guide, licensing, pricing.
+- FAQ: 13 items in Jeff's order, with real buttons. FAQPage + BreadcrumbList JSON-LD added.
+- Page CSS embed re-scoped:
+  - dark cards for the new dark sections;
+  - pricing shows the check icon on both plans.
+- Webflow audits: page settings 0, invalid styles 0. Accessibility: 2 decorative background images need "Decorative" ticked. Performance: only the known site-level CookieYes/GTM findings.
+- Open:
+  - visuals (needs Joe's OK before Bunny);
+  - hero LCP preload;
+  - Playwright on staging;
+  - link the overview Teams card.
+- ⚠ The pricing intro is my text. Not verified that the trust-bar logos (Siemens, Ricoh, Allstate) use Teams for reception.
+- Details: `production/integrations-page/CHANGELOG.md`.
 
 ### 19 Dec 2026 21:20 UTC — Staging check after the cutover publish (20:47 UTC)
 - 200: `/integrations` and all 10 pages under `/integrations/`. 404 (expected): `/integrations/mcp` (draft) and `/integrations/microsoft-teams` (not built yet).
