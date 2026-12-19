@@ -49,6 +49,12 @@ Every new page is built with a PageSpeed Insights score in mind, **mobile first*
 2. Local Lighthouse / Playwright check at Pixel 7, 820 px and 1440 px: page weight, LCP element, CLS. These audits don't measure speed.
 3. After Joe publishes, Joe runs PageSpeed Insights (mobile and desktop) and Claude reads the report.
 
+## Compare every Webflow build with Figma (rule added 19 Dec 2026)
+- After every Webflow build or change, screenshot each changed section (Pixel 7 and 1440 px) and put it next to its Figma frame **before** reporting to Joe.
+- Check section by section: layout and alignment, copy, chips and tags, colors (card and image backgrounds match), button width, heading width and line breaks, image aspect ratio and cropping, spacing.
+- Only build sections that exist in the Figma frame. Where Figma reuses a section from another live page (e.g. /ai-receptionist), copy that page's structure and classes; don't invent a new layout.
+- Fix every difference first, then hand over. List anything that could not be matched, marked ⚠.
+
 ## Webflow structure
 - The cookie banner stays first (legal). The Custom Code component is the first element on a page.
 - Don't change global styles. Use combo classes or new classes.

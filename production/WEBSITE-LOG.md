@@ -10,7 +10,9 @@
 
 ---
 
-## Current state (updated 19 Dec 2026 22:11 UTC)
+## Current state (updated 19 Dec 2026 22:50 UTC)
+
+- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Figma-match fixes in progress (AI section, pricing tabs, setup slider open).**
 
 **Site:** Webflow site `67581630da28ae25cc79b080`. Custom domains last published 15 Dec 2026 21:56 UTC. The webflow.io staging domain was published 19 Dec 2026 20:40 UTC. Joe publishes; Claude never does.
 - ⚠ Don't publish to the custom domains until the cutover is done: all `/integrations/*` URLs would 404 live.
@@ -51,6 +53,12 @@
 ---
 
 ## Log
+
+### 19 Dec 2026 22:50 UTC — Teams page: visuals, Figma fixes, staging 404 cause
+- Staging 404: page `6b26f0018a4917192a1c0a34` is still Draft. Switching Draft off + Joe publishing fixes it (same on production).
+- Visuals uploaded to Bunny and swapped in; hero poster/video; CSS fixes for cards, bands, multi-location, hero buttons + pulsing dot.
+- Rule added to CLAUDE.md: compare every Webflow build with Figma before handing over.
+- Open: AI section rebuild, pricing tabs, setup slider, Best replacement chip, hero preload. Details in production/integrations-page/CHANGELOG.md.
 
 ### 19 Dec 2026 22:11 UTC — MS Teams page built in Webflow (copy and structure, draft)
 - Page `6b26f0018a4917192a1c0a34`, `/integrations/microsoft-teams`, is still a draft and not published.

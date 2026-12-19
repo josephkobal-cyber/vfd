@@ -3,6 +3,14 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 19 Dec 2026 22:50 UTC: **Webflow** — MS Teams page: visuals, hero, Figma-match fixes; staging 404 cause
+
+- **Staging 404 on /integrations/microsoft-teams:** the page `6b26f0018a4917192a1c0a34` is still `draft: true`. Slug `microsoft-teams` and folder `integrations` are correct (publishedPath `/integrations/microsoft-teams`). Draft pages are skipped on every publish, so staging and production both 404 until Draft is switched off and Joe publishes again.
+- **Bunny uploads 22:24–22:30 UTC** (404-checked, PUT 201, sha256 verified via CDN): 4 band images × 960/1440/2160, 12 card images (590×683), 2 multi-location images, walkthrough 640–1923, hero incoming-call WebM (alpha) + MP4 + poster (1228/960/640).
+- **Swaps on the draft page:** bands (srcset, sizes 100vw, 1440×721), 12 cards, 2 multi-location images, hero poster as LCP (eager, fetchpriority high) with a desktop-only video loop embed `03a2a276-…`; old hero Global Video and mobile image holder removed.
+- **Fixes after Joe's review:** stretched card images (height:auto), multi-location chips removed and images same height, multi-location cards restyled to Figma `4315:19441` (#2a2a2a frame, #0f0f0f panel = image bg), band buttons hug their text and band headings 38rem wide, hero buttons side by side with a pulsing green dot on "Book a demo" (Figma note on `4307:5418`).
+- **Open:** AI section rebuild from /ai-receptionist, pricing as Webflow Tabs to match Figma `4307:6976`, setup guide slider, "Best replacement" chip on the Teams Displays card, hero preload, Figma screenshot comparison per section.
+
 ## 19 Dec 2026 22:11 UTC: **Webflow** — MS Teams page built (copy and structure) on the draft page
 
 - **Joe:** "Build Teams page". Page `6b26f0018a4917192a1c0a34`, `/integrations/microsoft-teams`, a duplicate of /video-reception. **Still a draft, not published.**
