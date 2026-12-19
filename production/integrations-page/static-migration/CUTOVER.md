@@ -30,11 +30,11 @@ Jeff's brief needs the Teams page at `/integrations/microsoft-teams`. The CMS co
 - Full CMS export: `cms-export-2026-12-18.json` (all 12 items, every field).
 
 ## Cutover steps for Joe (in this order)
-1. **Remove the CMS collection** "Integrations" (or, to keep it as an archive, change its collection slug to e.g. `integrations-cms`). This deletes the template page and frees `/integrations/*`.
-2. **Rename the folder**: "Untitled" → name "Integrations", slug `integrations`.
+1. ✅ (Joe, 19 Dec 2026) **Remove the CMS collection** "Integrations" (or, to keep it as an archive, change its collection slug to e.g. `integrations-cms`). This deletes the template page and frees `/integrations/*`.
+2. ✅ (Joe, 19 Dec 2026 20:43 UTC) **Rename the folder**: "Untitled" → name "Integrations", slug `integrations`.
 3. ~~Move the Teams page~~ — the empty page `microsoft-teams-integration` (`6b219407190bb3184f315f56`) is deleted. The new MS Teams page is built fresh in the folder with slug `microsoft-teams` (`/integrations/microsoft-teams`). (19 Dec 2026)
-4. **Overview page**: it keeps the slug `integrations` at the site root. ⚠ Not verified: whether Webflow lets a root page and a folder share the slug `integrations`. Forum posts say it works and the page loads at `/integrations`, but this is not official documentation. If Webflow refuses, tell me and I'll move the overview into the folder as its index page.
-5. **Un-draft** the 10 pages and the overview. Leave MCP as a draft; when it goes live, also turn its hidden card back on on the REST API and Webhooks pages.
+4. ✅ (19 Dec 2026) Webflow accepted the shared slug: the API reports the overview at `/integrations` and the pages at `/integrations/<slug>`. ⚠ Still to confirm on a staging publish. **Overview page**: it keeps the slug `integrations` at the site root. ⚠ Not verified: whether Webflow lets a root page and a folder share the slug `integrations`. Forum posts say it works and the page loads at `/integrations`, but this is not official documentation. If Webflow refuses, tell me and I'll move the overview into the folder as its index page.
+5. ✅ (Claude, 19 Dec 2026 20:44 UTC; bulk update was refused with 403, so one call per page) **Un-draft** the 10 pages and the overview. Leave MCP as a draft; when it goes live, also turn its hidden card back on on the REST API and Webhooks pages.
 6. ~~Redirects~~ — dropped 19 Dec 2026: Joe doesn't need the `/microsoft-teams-integration` slug. No 301; after the live publish it returns 404.
 7. **Header and footer**: the hidden "Integrations" links can be shown again when you want.
 8. **Publish**, then check: `/integrations`, `/integrations/slack`, `/integrations/stripe-terminal` (slider), and `/integrations/microsoft-teams`.

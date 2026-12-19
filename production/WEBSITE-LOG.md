@@ -10,7 +10,7 @@
 
 ---
 
-## Current state (updated 19 Dec 2026 21:05 UTC)
+## Current state (updated 19 Dec 2026 21:10 UTC)
 
 **Site:** Webflow site `67581630da28ae25cc79b080`. Custom domains last published 15 Dec 2026 21:56 UTC. The webflow.io staging domain was published 19 Dec 2026 20:40 UTC. Joe publishes; Claude never does.
 - ⚠ Don't publish to the custom domains until the cutover is done: all `/integrations/*` URLs would 404 live.
@@ -22,13 +22,14 @@
 - Target URL: `/integrations/microsoft-teams`. Not built in Webflow yet.
 
 **Integrations CMS → static migration**
-- 11 static pages are drafts in folder `6b252c5c59ce6d0952cdfb63` ("integrations-static", slug still `untitled`).
-- The overview page `6b19ccb2b49873dccd47445c` is a draft (that is why /integrations is 404 live).
+- Folder `6b252c5c59ce6d0952cdfb63` is now "integrations", slug `integrations` (Joe, 19 Dec 20:43 UTC).
+- 10 static pages and the overview `6b19ccb2b49873dccd47445c` are **un-drafted** (not published). MCP (`6b253042f291ce602d70d976`) stays a draft.
+- The overview's Microsoft Teams card (`b30a8f90-…667d`) has no link yet. Link it to the new page once it exists.
 - The CMS collection "Integrations" (`6b19b088ae44d27fbbc564f1`) and its template page are **deleted** (Joe, in the Designer, 19 Dec; verified via the API at 20:55 UTC).
   - Live `/integrations/*` still shows the old CMS pages until the next publish.
   - Rollback: backup `6b26e90a4c314ceb5b2cbd1a` (19 Dec 20:29 UTC).
 - The empty static page `microsoft-teams-integration` is deleted. No redirect (Joe doesn't need that slug); it returns 404 after the next live publish.
-- Remaining cutover steps: see CUTOVER.md (rename the folder slug to `integrations`, un-draft the pages, redirects, publish).
+- Remaining cutover: Joe publishes to staging, then www; then show the header/footer Integrations links. See CUTOVER.md.
 
 **Speed (PageSpeed Insights, mobile first)**
 - Rules for every new page are in `CLAUDE.md`.
@@ -36,7 +37,7 @@
 - Site audit 19 Dec: one render-blocking script (CookieYes in the head; it stays, it's legal). Google Tag Manager GTM-57W9VM3 is 171 KB and its tags reference 3 more scripts (medium).
 
 **Open / pending**
-- Joe (Designer only, no API for it): rename folder "integrations-static" to "Integrations", slug `untitled` → `integrations`. Then finish the cutover.
+- Joe: publish (staging first to check, then www).
 - Build the MS Teams page in Webflow, following the speed rules.
 - Hero video: export with a transparent background and upload to Bunny `optimized/`.
 - Unverified ⚠: the Teams toolbar button order and caller label in walkthrough step 4.
@@ -44,6 +45,15 @@
 ---
 
 ## Log
+
+### 19 Dec 2026 21:10 UTC — Folder renamed, static integration pages un-drafted
+- Joe renamed folder `6b252c5c59ce6d0952cdfb63` to "integrations", slug `integrations` (20:43 UTC). The API confirms it.
+- Un-drafted 11 pages (Claude, 20:44 UTC). `bulk_update_pages` was refused (403 insufficient_permissions), so it was one `update_page_settings` call per page:
+  - the overview `/integrations`
+  - `/integrations/` slack, whatsapp, outlook-calendar, google-calendar, okta, microsoft-entra-id, stripe-terminal, neat, rest-api, webhooks
+- MCP stays a draft. Nothing was published.
+- The overview's Microsoft Teams card has no link (linkType none), so nothing points at the dropped `/microsoft-teams-integration`.
+- Next: Joe publishes. Then check `/integrations`, `/integrations/slack`, `/integrations/stripe-terminal`. `/integrations/microsoft-teams` returns 404 until the new page is built.
 
 ### 19 Dec 2026 21:05 UTC — Dropped the /microsoft-teams-integration redirect
 - Joe doesn't need the `/microsoft-teams-integration` slug. No 301 will be added; the URL returns 404 after the next live publish.
