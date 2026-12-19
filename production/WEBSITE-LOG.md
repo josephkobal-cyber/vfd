@@ -10,7 +10,7 @@
 
 ---
 
-## Current state (updated 19 Dec 2026 20:35 UTC)
+## Current state (updated 19 Dec 2026 20:55 UTC)
 
 **Site:** Webflow site `67581630da28ae25cc79b080`. Last published 15 Dec 2026 21:56 UTC. Joe publishes; Claude never does.
 
@@ -23,9 +23,9 @@
 **Integrations CMS → static migration**
 - 11 static pages are drafts in folder `6b252c5c59ce6d0952cdfb63` ("integrations-static", slug still `untitled`).
 - The overview page `6b19ccb2b49873dccd47445c` is a draft (that is why /integrations is 404 live).
-- The CMS collection "Integrations" (`6b19b088ae44d27fbbc564f1`) still exists and still serves `/integrations/*` live.
-  - The Webflow API/MCP cannot delete a collection; Joe deletes it in the Designer.
-  - Backup taken first: `6b26e90a4c314ceb5b2cbd1a` (19 Dec 20:29 UTC).
+- The CMS collection "Integrations" (`6b19b088ae44d27fbbc564f1`) and its template page are **deleted** (Joe, in the Designer, 19 Dec; verified via the API at 20:55 UTC).
+  - Live `/integrations/*` still shows the old CMS pages until the next publish.
+  - Rollback: backup `6b26e90a4c314ceb5b2cbd1a` (19 Dec 20:29 UTC).
 - The empty static page `microsoft-teams-integration` is already gone from the Designer. It stays live until the next publish; then add a 301 to `/integrations/microsoft-teams`.
 - Remaining cutover steps: see CUTOVER.md (rename the folder slug to `integrations`, un-draft the pages, redirects, publish).
 
@@ -35,7 +35,7 @@
 - Site audit 19 Dec: one render-blocking script (CookieYes in the head; it stays, it's legal). Google Tag Manager GTM-57W9VM3 is 171 KB and its tags reference 3 more scripts (medium).
 
 **Open / pending**
-- Joe: delete the Integrations collection, then finish the cutover.
+- Joe (Designer only, no API for it): rename folder "integrations-static" to "Integrations", slug `untitled` → `integrations`. Then finish the cutover.
 - Build the MS Teams page in Webflow, following the speed rules.
 - Hero video: export with a transparent background and upload to Bunny `optimized/`.
 - Unverified ⚠: the Teams toolbar button order and caller label in walkthrough step 4.
@@ -43,6 +43,13 @@
 ---
 
 ## Log
+
+### 19 Dec 2026 20:55 UTC — Integrations collection deleted (verified)
+- Joe deleted the Integrations CMS collection in the Designer, after the unblock below.
+- Verified with `get_collection_list`: it is gone. Remaining collections: Blog Posts, Authors, 3× Knowledge base, Knowledge base articles Copy.
+- The template page went with it.
+- Folder `6b252c5c59ce6d0952cdfb63` is still "integrations-static" with slug `untitled`, so the static pages would resolve under `/untitled/…`.
+- Next: Joe renames the folder slug to `integrations` (no API action exists). Then the MS Teams page gets built as a draft in that folder (slug `microsoft-teams`).
 
 ### 19 Dec 2026 20:45 UTC — Unblocked deleting the Integrations collection
 - Joe's delete failed: "This collection has fields used by either a Collection List on the site or inside a Collection Page".
