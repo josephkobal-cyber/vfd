@@ -54,6 +54,10 @@
 
 ## Log
 
+### 19 Dec 2026 22:56 UTC — Teams page: multi-location image inset, Best replacement chip
+- CSS: multi-location image inset 20px from the left and top, bleeding off the right edge, as in Figma. New "Best replacement" chip `d9b5b396-…` on the Teams Displays VFD card.
+- Joe is switching Draft off himself, which fixes the staging 404.
+
 ### 19 Dec 2026 22:50 UTC — Teams page: visuals, Figma fixes, staging 404 cause
 - Staging 404: page `6b26f0018a4917192a1c0a34` is still Draft. Switching Draft off + Joe publishing fixes it (same on production).
 - Visuals uploaded to Bunny and swapped in; hero poster/video; CSS fixes for cards, bands, multi-location, hero buttons + pulsing dot.

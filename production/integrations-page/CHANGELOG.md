@@ -3,6 +3,13 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 19 Dec 2026 22:56 UTC: **Webflow** — MS Teams page: multi-location image inset, "Best replacement" chip
+
+- **Joe:** the multi-location card image position didn't match Figma. Page CSS now insets the image 20px from the left and top inside the #0f0f0f panel and lets it run off the right edge, as in Figma `4315:19441`.
+- **Teams Displays:** added a DOM chip `d9b5b396-8974-aa4f-fd34-16361e2c97a8` (`data-vr="best-chip"`, text "Best replacement") as the first child of the VFD card `427703c2-…d459`. Page CSS puts it as a green pill on the card's top edge, on the right.
+- ⚠ The heading "22 lobbies. 22 cities. One Microsoft Teams reception solution." breaks after "cities." in Figma, but stays on one line in Webflow.
+- ⚠ Not checked on staging yet: the page is still Draft, and Joe is switching it off.
+
 ## 19 Dec 2026 22:50 UTC: **Webflow** — MS Teams page: visuals, hero, Figma-match fixes; staging 404 cause
 
 - **Staging 404 on /integrations/microsoft-teams:** the page `6b26f0018a4917192a1c0a34` is still `draft: true`. Slug `microsoft-teams` and folder `integrations` are correct (publishedPath `/integrations/microsoft-teams`). Draft pages are skipped on every publish, so staging and production both 404 until Draft is switched off and Joe publishes again.
