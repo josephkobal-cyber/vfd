@@ -10,9 +10,10 @@
 
 ---
 
-## Current state (updated 19 Dec 2026 20:55 UTC)
+## Current state (updated 19 Dec 2026 21:00 UTC)
 
-**Site:** Webflow site `67581630da28ae25cc79b080`. Last published 15 Dec 2026 21:56 UTC. Joe publishes; Claude never does.
+**Site:** Webflow site `67581630da28ae25cc79b080`. Custom domains last published 15 Dec 2026 21:56 UTC. The webflow.io staging domain was published 19 Dec 2026 20:40 UTC. Joe publishes; Claude never does.
+- ⚠ Don't publish to the custom domains until the cutover is done: all `/integrations/*` URLs would 404 live.
 
 **MS Teams integration page**
 - Figma: page "↳ MS TEAMS PAGE" (`4289:4585`), frame `4307:5372`. Design approved for build: Jeff's review is done and his text edits are in.
@@ -43,6 +44,15 @@
 ---
 
 ## Log
+
+### 19 Dec 2026 21:00 UTC — Checked Joe's 20:40 publish
+- The publish went to **webflow.io staging only**. The custom domains still serve the 15 Dec 21:56 build (Cloudflare HIT, last-modified 15 Dec).
+- Staging after the collection deletion:
+  - `/integrations`, `/integrations/microsoft-teams`, `/microsoft-teams-integration`, `/untitled/slack` all 404. Expected: the static pages and the overview are drafts.
+  - `/features` 200. No links to `/integrations/*` on /, /features, /api, /neat, /video-reception or /pricing.
+- Live www still serves the old CMS pages (`/integrations/microsoft-teams`, `/integrations/slack` 200) and the empty `/microsoft-teams-integration` page.
+- Folder `6b252c5c59ce6d0952cdfb63` is still slug `untitled`, not renamed yet.
+- Risk: a live publish now would take every `/integrations/*` URL to 404. Finish the cutover first (folder rename, un-draft, redirects).
 
 ### 19 Dec 2026 20:55 UTC — Integrations collection deleted (verified)
 - Joe deleted the Integrations CMS collection in the Designer, after the unblock below.
