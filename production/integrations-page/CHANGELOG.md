@@ -3,6 +3,19 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 19 Dec 2026 20:21 UTC: **Figma** — Jeff's review check and FAQ pricing answer aligned with cards
+
+- **Joe:** "Jeff reviewed the MS Teams page … report back if we can start build the page in Webflow", then "Fix FAQ price first".
+- **Review (read-only):**
+  - Every text edit in Jeff's note frame "Text edits made Dec 18, 2026 (approved by Jeff)" (`4354:8431`) is present in frame `4307:5372`.
+  - The licensing copy matches the help center KB word for word.
+  - Card prices and footnotes match the live /pricing page on 19 Dec 2026.
+  - Jeff's "remove Essential card" point is already done: the page shows only Professional and Enterprise.
+- **FAQ "How much does Microsoft Teams visitor management software cost?"**, answer `4307:7665`:
+  - Before: "…Professional plan at US$49 per station per month. Enterprise is US$109 per station per month. You can save up to 20% with prepaid credit. Microsoft licenses and hardware are separate."
+  - After: "…Professional plan at US$49 per station per month, or US$39 effective with $1,000+ prepaid credit (25% bonus). Enterprise is US$109 per station per month, or US$87 effective with prepaid credit. Microsoft licenses and hardware are separate."
+  - Source: live /pricing. $49 → $39 and $109 → $87 are the list prices with the 25% bonus on $1,000+ prepaid credit.
+
 ## 18 Dec 2026 20:59 UTC: **Figma** — step 4 Teams call shows two equal tiles with name labels
 
 - **Joe:** "when you have a video call in Teams the two thumbnails of the participants in the call should be 50/50% of the screen with some labels who are the participants … search the net and see for yourself if my guess is correct".
