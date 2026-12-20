@@ -10,7 +10,7 @@
 
 ---
 
-## Current state (updated 20 Dec 2026 11:57 UTC)
+## Current state (updated 20 Dec 2026 12:21 UTC)
 
 - **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Sharper -v2 images are live in the draft (Joe approved 20 Dec). Band overflow fixed 11:57. Open (Joe, 20 Dec): industry cards to Figma + links to solution pages, setup guide to Figma + KB copy, licensing cards to Figma, missing walkthrough wizard, hero icon tooltips, pricing tabs, hero preload.**
 
@@ -52,6 +52,13 @@
 ---
 
 ## Log
+
+### 20 Dec 2026 12:21 UTC — Teams page: band overflow on wide screens fixed (second pass)
+- Joe's Designer (≈1700–2000 px wide) still showed copy spilling out of the bands, and the copy sat mid-band instead of at the left edge.
+- Cause 1: the site style `.img_section_heading { height: 100vh; max-height: 60rem }`. My min-height (50 vw) passed that 960 px cap above 1918 px, so the copy overflowed. Fix: `max-height: none` on the four bands (≥992px).
+- Cause 2: my flex column centered `.cta_wrap` (885 px wide) in the container. Fix: `align-items: stretch`, `width: 100%`. Copy now starts at the container edge, like Figma (x≈80).
+- Band chips now 10px bold uppercase, like Figma.
+- Checked by Chromium render at 1440/2000/2560: bands 721/1001/1282 px, copy 80 px above the band bottom, titles 2 lines, gaps 12. ⚠ Container inset is 48 px (site-wide) vs 80 in Figma.
 
 ### 20 Dec 2026 11:57 UTC — Teams page: band copy overflow and trust gap fixed
 - Joe saw band copy spilling below the AI, visitor-management, call-routing and video-call bands after the image swap. Cause: the fixed band height from 11:46 plus the 48px site heading wrapping to 3–4 lines.

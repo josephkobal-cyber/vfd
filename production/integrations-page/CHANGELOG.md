@@ -3,6 +3,13 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 20 Dec 2026 12:21 UTC: **Webflow** — MS Teams bands: wide-screen overflow and copy alignment
+
+- **Problem (Joe, Designer screenshots):** copy still overflowed the video-calls band and sat in the middle of the band.
+- **Cause:** site class `.img_section_heading` has `height: 100vh; max-height: 60rem`. The band min-height `max(50.07vw, 38rem)` exceeds 960 px above 1918 px, so content spilled. The flex column added at 11:57 centered `.cta_wrap`.
+- **CSS** (≥992px): `max-height: none` on `#vr-live/#vr-routing/#vr-workflow/#vr-ai > .img_section_heading`; `.cc_img_section` `align-items: stretch`; `.cta_wrap` `width: 100%`. All widths: band `.tag_1` 10px/700 uppercase, padding 6/12 (Figma chip).
+- **Checked:** Chromium render (staging /video-reception structure + Teams copy) at 1440, 2000, 2560: band 721/1001/1282, copy bottom gap 80, 2-line titles, 12px gaps, copy left-aligned. Side by side with Figma 4307:5536 at 1440: matches, except the ⚠ site container inset 48 vs 80.
+
 ## 20 Dec 2026 11:57 UTC: **Webflow** — MS Teams band copy overflow and trust gap
 
 - **Problem (Joe):** copy and buttons overflowed the four image bands after the 11:46 change. The fixed container height did not grow, and the global 48px H2 wrapped to 3–4 lines in the Designer width.
