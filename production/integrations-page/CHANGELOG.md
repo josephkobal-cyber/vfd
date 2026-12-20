@@ -3,6 +3,13 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 20 Dec 2026 12:20 UTC: **Webflow** — MS Teams band copy overflow and trust gap
+
+- **Problem (Joe):** copy and buttons overflowed the four image bands after the 11:46 change. The fixed container height did not grow, and the global 48px H2 wrapped to 3–4 lines in the Designer width.
+- **CSS** (`teams-page-css.html`, embed `c42d8879-…`), ≥992px: container `min-height` instead of `height`; `.cc_img_section` flex column with `.cta_wrap` stretched so the copy stays at the bottom; title 36px/1.25 (Figma 36/45); text column max widths from Figma (566/507/598/561 px); button `margin-top: 0.25rem`. All widths: `.cta_text_wrap` row-gap 12px (Figma auto-layout gap 12).
+- **Trust** (Figma 4307:5452): `.teams_trust` row-gap 0, heading 18px/1.5 weight 500, paragraph 12px below.
+- **Checked:** Chromium render with the Teams copy at 1000/1200/1440/1920 and Pixel 7: titles 2 lines on desktop, gaps 12/12, copy 80px from the band bottom. ⚠ At ~1000px the copy may touch the tablet edge; re-check on the Teams page once Draft is off.
+
 ## 20 Dec 2026 11:46 UTC: **Webflow** — MS Teams sharper images swapped in (Joe: "Approve and swap all")
 
 - **Bunny:** 58 files `virtual-front-desk-teams-*-v2.webp` in `optimized/`. All 404 on the CDN and storage before upload, PUT 201 at 11:35 UTC, sha256 identical through the CDN (58/58).
