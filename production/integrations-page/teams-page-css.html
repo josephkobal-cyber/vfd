@@ -207,25 +207,40 @@ img.card_image.cc-no-ratio[height] { width: 100%; height: auto; }
 #teams-setup [data-vr="setup-grid"] h2 { font-size: 2.25rem; line-height: 1.25; font-weight: 700; color: #fff; margin: 0; text-wrap: wrap; }
 #teams-setup [data-vr="setup-grid"] .section_text_centered { max-width: 25.4375rem; margin: 0; text-align: left; font-size: 1rem; line-height: 1.5; font-weight: 500; color: rgba(255,255,255,.8); }
 #teams-setup [data-vr="setup-grid"] .section_text_centered p { margin: 0; }
-#teams-setup [data-vr="setup-slider"] { flex: 0 1 46.5625rem; width: 100%; height: var(--stage-h, 36.5rem); background: transparent; text-align: left; }
-#teams-setup [data-vr="setup-slider"] .w-slider-mask { height: 100%; overflow: hidden; white-space: normal;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%); }
-#teams-setup [data-vr="setup-slider"] .w-slide { position: absolute !important; top: 0; left: 0; width: 100%; height: auto !important;
-  transform: translate3d(0, var(--y, 0px), 0) !important; visibility: visible !important; opacity: 0 !important;
-  transition: transform .6s cubic-bezier(.4,0,.2,1), opacity .6s ease, filter .6s ease !important; }
-#teams-setup [data-vr="setup-slider"] .w-slide[data-pos="active"] { opacity: 1 !important; z-index: 2; }
-#teams-setup [data-vr="setup-slider"] .w-slide[data-pos="prev"], #teams-setup [data-vr="setup-slider"] .w-slide[data-pos="next"] { opacity: .55 !important; filter: blur(2px); cursor: pointer; z-index: 1; }
-#teams-setup [data-vr="setup-slider"] .w-slide[data-pos="far"] { pointer-events: none; }
+#teams-setup [data-vr="setup-slider"] { flex: 0 1 46.5625rem; width: 100%; min-width: 0; max-width: 46.5625rem; height: auto; background: transparent; text-align: left; }
 #teams-setup [data-vr="setup-slider"] .w-slider-arrow-left, #teams-setup [data-vr="setup-slider"] .w-slider-arrow-right { display: none; }
-#teams-setup [data-vr="setup-slider"] .w-slider-nav { position: absolute; left: 0; right: 0; bottom: 0; height: auto; padding: .5rem 0; z-index: 3; opacity: 0; pointer-events: none; }
-#teams-setup [data-vr="setup-slider"] .w-slider-nav:focus-within { opacity: 1; pointer-events: auto; }
 #teams-setup [data-vr="setup-slider"] .w-slider-dot { background: rgba(255,255,255,.4); }
 #teams-setup [data-vr="setup-slider"] .w-slider-dot.w-active { background: #15b878; }
+/* Without the script (Designer canvas, Preview with custom code off, before the script runs): a CSS-only still of the stack. Step 1 centred, last step peeking above, step 2 below, both blurred. Steps 3-4 hidden until the script takes over. */
+#teams-setup [data-vr="setup-slider"]:not([data-stack]) .w-slider-mask { display: flex; flex-direction: column; justify-content: center; height: auto; min-height: 36.5rem; padding: 4rem 0; overflow: hidden; white-space: normal;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%); }
+#teams-setup [data-vr="setup-slider"]:not([data-stack]) .w-slide { display: none !important; transform: none !important; }
+#teams-setup [data-vr="setup-slider"]:not([data-stack]) .w-slide:first-child, #teams-setup [data-vr="setup-slider"]:not([data-stack]) .w-slide:nth-child(2), #teams-setup [data-vr="setup-slider"]:not([data-stack]) .w-slide:nth-last-child(1 of .w-slide) { display: block !important; position: relative; width: 100%; visibility: visible !important; opacity: 1 !important; }
+#teams-setup [data-vr="setup-slider"]:not([data-stack]) .w-slide:first-child { height: auto !important; z-index: 2; }
+#teams-setup [data-vr="setup-slider"]:not([data-stack]) .w-slide:nth-child(2), #teams-setup [data-vr="setup-slider"]:not([data-stack]) .w-slide:nth-last-child(1 of .w-slide) { height: 0 !important; opacity: .55 !important; filter: blur(2px); z-index: 1; }
+#teams-setup [data-vr="setup-slider"]:not([data-stack]) .w-slide:nth-child(2) { order: 1; }
+#teams-setup [data-vr="setup-slider"]:not([data-stack]) .w-slide:nth-last-child(1 of .w-slide) { order: -1; }
+#teams-setup [data-vr="setup-slider"]:not([data-stack]) .w-slide:nth-child(2) [data-vr="setup-card"] { position: absolute; top: 1.5rem; left: 0; right: 0; }
+#teams-setup [data-vr="setup-slider"]:not([data-stack]) .w-slide:nth-last-child(1 of .w-slide) [data-vr="setup-card"] { position: absolute; bottom: 1.5rem; left: 0; right: 0; }
+#teams-setup [data-vr="setup-slider"]:not([data-stack]) .w-slide:not(:first-child) [data-vr="setup-num"] { display: none; }
+#teams-setup [data-vr="setup-slider"]:not([data-stack]) .w-slider-nav { display: none; }
+/* With the script (data-stack="on"): vertical card stack, active card centred, neighbours blurred */
+#teams-setup [data-vr="setup-slider"][data-stack] { height: var(--stage-h, 36.5rem); padding-bottom: 0; }
+#teams-setup [data-vr="setup-slider"][data-stack] .w-slider-mask { height: 100%; overflow: hidden; white-space: normal;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%); }
+#teams-setup [data-vr="setup-slider"][data-stack] .w-slide { position: absolute !important; top: 0; left: 0; width: 100%; height: auto !important;
+  transform: translate3d(0, var(--y, 0px), 0) !important; visibility: visible !important; opacity: 0 !important;
+  transition: transform .6s cubic-bezier(.4,0,.2,1), opacity .6s ease, filter .6s ease !important; }
+#teams-setup [data-vr="setup-slider"][data-stack] .w-slide[data-pos="active"] { opacity: 1 !important; z-index: 2; }
+#teams-setup [data-vr="setup-slider"][data-stack] .w-slide[data-pos="prev"], #teams-setup [data-vr="setup-slider"][data-stack] .w-slide[data-pos="next"] { opacity: .55 !important; filter: blur(2px); cursor: pointer; z-index: 1; }
+#teams-setup [data-vr="setup-slider"][data-stack] .w-slide[data-pos="far"] { pointer-events: none; }
+#teams-setup [data-vr="setup-slider"][data-stack] .w-slider-nav { position: absolute; left: 0; right: 0; bottom: 0; height: auto; padding: .5rem 0; z-index: 3; opacity: 0; pointer-events: none; }
+#teams-setup [data-vr="setup-slider"][data-stack] .w-slider-nav:focus-within { opacity: 1; pointer-events: auto; }
 #teams-setup [data-vr="setup-card"] { display: flex; flex-direction: column; gap: .75rem; padding: 1.25rem; border-radius: 1.25rem; background-color: #171717; border: 1px solid rgba(213,215,217,.1); color: #fff; }
 #teams-setup [data-vr="setup-head"] { display: flex; align-items: center; gap: .5rem; }
 #teams-setup [data-vr="setup-num"] { flex: none; min-width: 1.9375rem; padding: .25rem .625rem; border-radius: 6.25rem; background-color: #15b878; color: #000; font-size: .625rem; line-height: 1.5; font-weight: 700; text-align: center; }
-#teams-setup .w-slide:not([data-pos="active"]) [data-vr="setup-num"] { display: none; }
+#teams-setup [data-stack] .w-slide:not([data-pos="active"]) [data-vr="setup-num"] { display: none; }
 #teams-setup [data-vr="setup-title"] { margin: 0; font-size: 1.125rem; line-height: 1.375; font-weight: 600; color: #fff; }
 #teams-setup [data-vr="setup-list"] { list-style: none; margin: 0; padding: 1.25rem 4.125rem .5rem 1.25rem; display: flex; flex-direction: column; gap: .75rem; }
 #teams-setup [data-vr="setup-list"] > li { position: relative; margin: 0; padding: 0 0 0 1.25rem; font-size: 1rem; line-height: 1.5; font-weight: 500; color: rgba(255,255,255,.8); overflow-wrap: anywhere; }
@@ -235,10 +250,10 @@ img.card_image.cc-no-ratio[height] { width: 100%; height: auto; }
 @media (max-width: 991px) {
   #teams-setup [data-vr="setup-grid"] { flex-direction: column; align-items: stretch; gap: 3rem; }
   #teams-setup [data-vr="setup-grid"] > .section_heading_centered { flex: none; max-width: 36rem; }
-  #teams-setup [data-vr="setup-slider"] { flex: none; } }
+  #teams-setup [data-vr="setup-slider"] { flex: none; max-width: none; } }
 @media (max-width: 479px) {
   #teams-setup [data-vr="setup-grid"] h2 { font-size: 1.75rem; }
   #teams-setup [data-vr="setup-card"] { padding: 1rem; }
   #teams-setup [data-vr="setup-list"] { padding: 1rem 0 .25rem .25rem; } }
-@media (prefers-reduced-motion: reduce) { #teams-setup [data-vr="setup-slider"] .w-slide { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { #teams-setup [data-vr="setup-slider"][data-stack] .w-slide { transition: none !important; } }
 </style>

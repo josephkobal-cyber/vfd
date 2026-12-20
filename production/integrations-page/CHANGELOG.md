@@ -3,6 +3,17 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 20 Dec 2026 17:30 UTC: **Webflow** — setup guide: blurred stack visible without the script
+
+- **Joe:** "this is what I see" (the Designer and Preview with custom code off showed an empty right column), then "what about the blured out deemed effect? why cant I see it in the Designer".
+- **Cause:** the Designer doesn't run page scripts, and the stack CSS hid every slide until the script ran.
+- **Fix, page CSS** (embed `c42d8879-…`). When the script isn't running (`:not([data-stack])`):
+  - the mask is a 584 px flex column with a top and bottom fade;
+  - step 1 sits in the centre; step 5 (`:nth-last-child(1 of .w-slide)`, since Webflow adds an aria-live div to the mask) peeks 40 px above and step 2 40 px below, at 55% opacity with a 2 px blur;
+  - steps 3–4 and the dots are hidden.
+- **Fix, script:** it sets `data-stack="on"`, and the animated rules are scoped to it.
+- **Checks:** Playwright at 1440 without the script gives the same geometry as with it (section 784, stage 584, card y255); 820 and Pixel 7 are OK. ⚠ The Designer snapshot shows all three cards, but the MCP renderer leaves out the blur and mask.
+
 ## 20 Dec 2026 17:15 UTC: **Webflow** — MS Teams setup guide to Figma (native slider + custom code)
 
 - **Joe:** "this section also looks not like in Figma, and also please read my Figma annotation to this section, how it should work / and the copy for the steps please grab from the Knowledge base article". Annotation on `4307:6867`: "use native webflow slider + custom code to make the cards switch".

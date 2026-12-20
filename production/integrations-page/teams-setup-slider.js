@@ -7,6 +7,7 @@
   var n = slides.length, cur = 0, GAP = 24, timer = null, inView = false, hover = false, stopped = false;
   if (n < 2) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.setAttribute('data-stack', 'on');
   function dots() { return root.querySelectorAll('.w-slider-dot'); }
   function layout() {
     var h = slides.map(function (s) { return s.offsetHeight; });

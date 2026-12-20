@@ -10,9 +10,9 @@
 
 ---
 
-## Current state (updated 20 Dec 2026 17:15 UTC)
+## Current state (updated 20 Dec 2026 17:30 UTC)
 
-- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Sharper -v2 images are live in the draft (Joe approved 20 Dec). Image bands fixed at 720 px tall at every width like /visitor-management (12:34), with the copy fitting inside. Industry cards match Figma and link to their solution pages; licensing cards match Figma; the setup guide is a native Webflow slider shown as a vertical card stack with the KB step copy (17:15, footer script `teams-setup-slider.js`). Open (Joe, 20 Dec): missing walkthrough wizard, hero icon tooltips, pricing tabs, hero preload.**
+- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Sharper -v2 images are live in the draft (Joe approved 20 Dec). Image bands fixed at 720 px tall at every width like /visitor-management (12:34), with the copy fitting inside. Industry cards match Figma and link to their solution pages; licensing cards match Figma; the setup guide is a native Webflow slider shown as a vertical card stack with the KB step copy (17:15, footer script `teams-setup-slider.js`; 17:30 a CSS-only blurred still of the stack shows in the Designer). Open (Joe, 20 Dec): AI band full-bleed with a new photo, cropped industry icons, hero poster without the Teams widget, walkthrough wizard, hero icon tooltips, pricing tabs, hero preload.**
 
 **Site:** Webflow site `67581630da28ae25cc79b080`. Custom domains last published 15 Dec 2026 21:56 UTC. The webflow.io staging domain was published 19 Dec 2026 20:40 UTC. Joe publishes; Claude never does.
 - ⚠ Don't publish to the custom domains until the cutover is done: all `/integrations/*` URLs would 404 live.
@@ -52,6 +52,14 @@
 ---
 
 ## Log
+
+### 20 Dec 2026 17:30 UTC — Teams page: setup guide shows the blurred stack in the Designer
+- Joe saw an empty right column in the Designer and in Preview with custom code off. The Designer doesn't run page scripts, and the CSS hid every slide until the script ran.
+- Page CSS (embed `c42d8879-…`) now has a CSS-only still of the stack for when the script isn't running: step 1 in the centre, step 5 peeking above, step 2 below, both blurred and faded. The mask fades top and bottom, and the stage is 584 px (same geometry as the script at 1440: section 784, card y255). Steps 3–4 and the dots are hidden in that state.
+- The script sets `data-stack="on"` on the slider; every animated-stack rule is scoped to `[data-stack]`.
+- The last slide is matched with `:nth-last-child(1 of .w-slide)`, because Webflow adds an aria-live div as the last child of the slider mask.
+- Checked: Playwright at 1440/820/Pixel 7 with and without the script; Designer snapshot shows the three cards. ⚠ The MCP snapshot leaves out the blur and the mask fade; check them in the real canvas.
+- Trade-off: with no script running, steps 3–4 can't be seen on the canvas (edit them via the Navigator ⚠).
 
 ### 20 Dec 2026 17:15 UTC — Teams page: setup guide rebuilt to Figma as a native Webflow slider
 - Joe: the setup guide did not match Figma `4307:6860`; his annotation on `4307:6867` asks for "native webflow slider + custom code to make the cards switch"; step copy from the KB article.
