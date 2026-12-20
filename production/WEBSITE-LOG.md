@@ -10,9 +10,9 @@
 
 ---
 
-## Current state (updated 20 Dec 2026 21:18 UTC)
+## Current state (updated 20 Dec 2026 21:31 UTC)
 
-- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Sharper -v2 images are live in the draft (Joe approved 20 Dec). Image bands fixed at 720 px tall at every width like /visitor-management (12:34), with the copy fitting inside. Industry cards match Figma and link to their solution pages; licensing cards match Figma; the setup guide is a native Webflow slider shown as a vertical card stack with the KB step copy (17:15, footer script `teams-setup-slider.js`; 17:30 a CSS-only blurred still of the stack shows in the Designer). 17:45: icon badges no longer clip; AI band is full-bleed with the /ai-receptionist knowledge photo. 18:10: hero cover is a `<picture>`: clean laptop on desktop, call cover on phones (Joe confirmed 18:50). 18:55: the walkthrough wizard is built in #overview (white section, 4 step screens from Bunny, HTML tooltips with Back/Next/Done, footer script `teams-walkthrough.js`); Joe to check it in the Designer and Preview. 19:10: overview intro shows 2 paragraphs with Figma's gap and type; the video reception band has an "Explore Video reception" CTA to /video-reception. 20:56: the trust bar is one bordered row: intro text cell plus three logo cells (updated Figma 4307:5452; Joe confirmed). 21:18: pricing has native Webflow tabs Annually ($39/$87) / Monthly ($49/$109). Open (Joe, 20 Dec): hero icon tooltips, hero preload; ⚠ pricing card style (Figma header strip + -20% chip) not matched yet.**
+- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Sharper -v2 images are live in the draft (Joe approved 20 Dec). Image bands fixed at 720 px tall at every width like /visitor-management (12:34), with the copy fitting inside. Industry cards match Figma and link to their solution pages; licensing cards match Figma; the setup guide is a native Webflow slider shown as a vertical card stack with the KB step copy (17:15, footer script `teams-setup-slider.js`; 17:30 a CSS-only blurred still of the stack shows in the Designer). 17:45: icon badges no longer clip; AI band is full-bleed with the /ai-receptionist knowledge photo. 18:10: hero cover is a `<picture>`: clean laptop on desktop, call cover on phones (Joe confirmed 18:50). 18:55: the walkthrough wizard is built in #overview (white section, 4 step screens from Bunny, HTML tooltips with Back/Next/Done, footer script `teams-walkthrough.js`); Joe to check it in the Designer and Preview. 19:10: overview intro shows 2 paragraphs with Figma's gap and type; the video reception band has an "Explore Video reception" CTA to /video-reception. 20:56: the trust bar is one bordered row: intro text cell plus three logo cells (updated Figma 4307:5452; Joe confirmed). 21:18: pricing has native Webflow tabs Annually ($39/$87) / Monthly ($49/$109). 21:31: the 4 pricing cards match the Figma card design (label strip + -20% chip on Annually, inner #171717 panel, CSS check icons, footnote row). Joe to check the tabs and cards in the Designer and Preview. Open (Joe, 20 Dec): hero icon tooltips, hero preload.**
 
 **Site:** Webflow site `67581630da28ae25cc79b080`. Custom domains last published 15 Dec 2026 21:56 UTC. The webflow.io staging domain was published 19 Dec 2026 20:40 UTC. Joe publishes; Claude never does.
 - ⚠ Don't publish to the custom domains until the cutover is done: all `/integrations/*` URLs would 404 live.
@@ -52,6 +52,11 @@
 ---
 
 ## Log
+
+### 20 Dec 2026 21:31 UTC — MS Teams page: pricing cards restyled to Figma
+- All 4 cards (Annually + Monthly) got a `plan-head` row: the "For …" label, plus a "-20%" chip on the Annually cards only. New price blocks ("$" + number + unit, no asterisk) replace the old ones. Enterprise lists start with "Everything in Professional +".
+- Page CSS: Professional outer #15b878 / Enterprise #0f0f0f, inner #171717 panel, CSS-only check icons, footnote row. Embed readback identical. Details in the integrations CHANGELOG.
+- Open: Joe checks in the Designer and Preview. ⚠ Figma's underlined "Everything in Professional" link is not built.
 
 ### 20 Dec 2026 21:18 UTC — MS Teams page: pricing tabs
 - Native Webflow Tabs `701228aa-…7667`: the Annually pane holds the existing cards and note; the Monthly pane is a new grid at $49/$109 (live /pricing). Pill toggle CSS per Figma 4307:6986. Embed readback identical. Joe confirmed the trust bar.

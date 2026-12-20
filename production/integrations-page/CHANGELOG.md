@@ -3,6 +3,38 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 20 Dec 2026 21:31 UTC: **Webflow** — pricing cards restyled to the Figma card design
+
+- **Figma 4307:7035 / 4307:7110** (inside section 4307:6976): an outer card with a plan label strip and a chip, then an inner #171717 panel.
+- **Structure, all 4 cards (Annually + Monthly):**
+  - New `data-vr="plan-head"` row first in each card. The "For …" label moved into it. The Annually cards add a "-20%" chip (`data-vr="plan-chip"`). The Monthly cards have no chip, because the live /pricing Monthly tab shows none.
+    - Heads: A-pro `80de17a4-…`, A-ent `ab9d37d3-…`, M-pro `b38e1bcf-…`, M-ent `bc56604b-…`.
+  - New price blocks: "$" span (`data-vr="cur"`) + number + "station / month", without the asterisk.
+    - A-pro `4d295a56-…` $39, A-ent `6c38502f-…` $87, M-pro `f555cab4-…` $49, M-ent `6b93185d-…` $109.
+    - The old price blocks (`…574b`, `…577b`, `d26b2c39-…`, `88de45d6-…`) are removed.
+  - Enterprise: the list heading now reads "What's included?". "Everything in Professional +" is the first list item (`a97ba781-…`, `42ac0e02-…`), as in Figma.
+- **Page CSS (all under `#teams-pricing [data-vr="price-tabs"]`):**
+  - Outer card: 860 px grid, 2 equal columns, gap 16. Outer padding 12/4/4/4, radius 23, 1 px #2a2a2a border.
+    - Professional is #15b878 with a black-80% SemiBold label and a #0f0f0f chip.
+    - Enterprise is #0f0f0f with a white-80% label and a green chip.
+  - Inner panel: #171717, radius 20, 1 px #2a2a2a border.
+  - Type: title 36 Bold. Subtitle 18 Medium #ababab. Price "$" 26 / number 56 ExtraBold, "station / month" 16 Bold #ababab.
+  - Button: 54 px tall, full width, radius 48, 16 SemiBold.
+  - Divider: 20% white, 24 px above and below. "What's included?" 16 Bold.
+  - List items: 16 Medium, 180% line height, 8 px gap, with a 15 px #323232 circle and a white check drawn in CSS (no images, no data URIs).
+  - Footnote row: border-top #2a2a2a, 12 Medium white 50%, pinned to the card bottom so both cards line up.
+  - Phones: one column, 32 px title.
+  - The old check-icon background rule and the old pricing card bg/border rule are removed (replaced).
+  - Embed readback identical (40,374 chars).
+- **Local mock** (live shared Webflow CSS + page CSS + the comparison embed rules), checked at 1440 and Pixel 7, Annually and Monthly:
+  - Cards 421 px wide (Figma 428/416), heads 24 px, chip 55×24, button 54 px, footnote on one line.
+  - Comparison image: `review-2026-12-20/pricing-cards-figma-vs-build.png`.
+- ⚠ Not matched:
+  - Figma's cards are 428/416 px wide; they are built equal.
+  - In Figma, "Everything in Professional" is underlined like a link; the build has plain text (no link target given).
+  - Figma spells "Whats included?"; the build keeps "What's included?".
+- ⚠ Unverified in the real Designer/Preview: the `:has()` selector (no-footnote padding) needs a current browser. Older browsers only get 24 px more bottom space.
+
 ## 20 Dec 2026 21:18 UTC: **Webflow** — pricing tabs (Annually / Monthly)
 
 - Joe confirmed the 20:56 trust bar in the Designer ("Trust bar looks right").
