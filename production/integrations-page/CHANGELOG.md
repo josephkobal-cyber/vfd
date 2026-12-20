@@ -3,6 +3,19 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 20 Dec 2026 18:55 UTC: **Webflow** — walkthrough wizard in #overview
+
+- **Bunny (18:34 UTC):** 16 WebPs `virtual-front-desk-teams-walkthrough-step-{1..4}-{960,1440,1920,2564}.webp`, exported at 2× from Figma frame `4428:1515` (tooltips hidden). 404-checked, PUT 201 ×16, sha256 16/16.
+- **Structure:** the old video card `4a7dd55e-…23684` was removed. The wizard root is `47776428-2845-2c9d-f652-aa380e30d494`. It holds the stage (4 imgs, lazy, srcset 960–2564w, 1282×671) and tooltips `4b61a3f8` / `054ff435` / `94897ab5` / `3fc2d210`.
+- **Step 3 Back button** (Joe): new button `80a2dfd4-2314-3ed8-728f-df5cf2222934`. Steps 2–4 now all have Back. ⚠ Figma hides it on step 3.
+- **Step 2 copy** (Joe, "the visitor" instead of "they"): "The visitor finds their host" / "The visitor searches the employee directory, imported from Microsoft Entra ID, and taps the person they're visiting."
+- **CSS** (`teams-page-css.html`, embed `c42d8879-…`):
+  - The wizard rules.
+  - `#overview.section_light_contrast { background-color: #fff }`, so the grey panel stands out (Joe). The shared class is untouched.
+  - Readback identical.
+- **JS:** `teams-walkthrough.js` was appended to the page footer code. Accordion and setup-slider scripts are unchanged.
+- **Checks:** local Playwright mock at 1440, 820 and Pixel 7: step cycling, Back, Done, and the no-script default. Comparison: `review-2026-12-20/wizard-figma-vs-build.png`.
+
 ## 20 Dec 2026 18:40 UTC: **Webflow** — page CSS restored in the Designer
 
 - **Joe:** "Still broken". All of the page CSS was missing in the Designer, not only the hero rules.

@@ -10,9 +10,9 @@
 
 ---
 
-## Current state (updated 20 Dec 2026 18:10 UTC)
+## Current state (updated 20 Dec 2026 18:55 UTC)
 
-- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Sharper -v2 images are live in the draft (Joe approved 20 Dec). Image bands fixed at 720 px tall at every width like /visitor-management (12:34), with the copy fitting inside. Industry cards match Figma and link to their solution pages; licensing cards match Figma; the setup guide is a native Webflow slider shown as a vertical card stack with the KB step copy (17:15, footer script `teams-setup-slider.js`; 17:30 a CSS-only blurred still of the stack shows in the Designer). 17:45: icon badges no longer clip; AI band is full-bleed with the /ai-receptionist knowledge photo. 18:10: hero cover is a `<picture>`: clean laptop on desktop, call cover on phones. Open (Joe, 20 Dec): walkthrough wizard, hero icon tooltips, pricing tabs, hero preload.**
+- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Sharper -v2 images are live in the draft (Joe approved 20 Dec). Image bands fixed at 720 px tall at every width like /visitor-management (12:34), with the copy fitting inside. Industry cards match Figma and link to their solution pages; licensing cards match Figma; the setup guide is a native Webflow slider shown as a vertical card stack with the KB step copy (17:15, footer script `teams-setup-slider.js`; 17:30 a CSS-only blurred still of the stack shows in the Designer). 17:45: icon badges no longer clip; AI band is full-bleed with the /ai-receptionist knowledge photo. 18:10: hero cover is a `<picture>`: clean laptop on desktop, call cover on phones (Joe confirmed 18:50). 18:55: the walkthrough wizard is built in #overview (white section, 4 step screens from Bunny, HTML tooltips with Back/Next/Done, footer script `teams-walkthrough.js`); Joe to check it in the Designer and Preview. Open (Joe, 20 Dec): hero icon tooltips, pricing tabs, hero preload.**
 
 **Site:** Webflow site `67581630da28ae25cc79b080`. Custom domains last published 15 Dec 2026 21:56 UTC. The webflow.io staging domain was published 19 Dec 2026 20:40 UTC. Joe publishes; Claude never does.
 - ⚠ Don't publish to the custom domains until the cutover is done: all `/integrations/*` URLs would 404 live.
@@ -52,6 +52,26 @@
 ---
 
 ## Log
+
+### 20 Dec 2026 18:55 UTC — Teams page: walkthrough wizard built in #overview
+- Joe: "Build walkthrough wizard". Figma section `4307:5492`, component `4344:1783`.
+- **Images:** the 4 step screens were exported at 2× without tooltips from my Figma frame `4428:1515` and uploaded to Bunny `optimized/virtual-front-desk-teams-walkthrough-step-{1..4}-{960,1440,1920,2564}.webp` (18:34 UTC). 16 files: 404-checked first, PUT 201, sha256 verified through the CDN.
+- **Webflow (draft page `6b26f0018a4917192a1c0a34`):**
+  - The old video-reception video card in #overview was removed.
+  - The wizard root `47776428-…` holds a stage with 4 lazy, srcset images and 4 HTML tooltips. Each tooltip has an h3, body text, an n/4 counter and real buttons.
+  - CSS is appended to embed `c42d8879-…`; the readback is identical to `teams-page-css.html`.
+  - The script is appended to the page footer after the Accordion and setup-guide scripts (readback OK). The source is `production/integrations-page/teams-walkthrough.js`.
+  - Without the script (Designer), step 1 shows. Below 992 px the tooltip sits under the screen.
+- **Joe, mid-task:**
+  - The section is now white: page-scoped `#overview.section_light_contrast { background-color: #fff }`. The shared class is unchanged, and Figma has this section white too.
+  - Step 3 now has a Back button, so steps 2–4 all have Back. ⚠ This differs from Figma, which hides Back on step 3.
+  - Step 2 copy now says "The visitor finds their host" / "The visitor searches the employee directory, imported from Microsoft Entra ID, and taps the person they're visiting." Steps 1, 3 and 4 had no "they" phrasing. ⚠ The Figma tooltip copy has not been updated.
+- **Local Playwright mock (1440 / 820 / Pixel 7):**
+  - Next, Back and Done cycle through 1→4→1, and focus moves to the next button.
+  - The no-script default shows step 1 only.
+  - The tooltip is 340 px wide at 1440, as in Figma (box-sizing fixed).
+  - Comparison: `production/integrations-page/review-2026-12-20/wizard-figma-vs-build.png`.
+- ⚠ Not yet seen in the real Designer or Preview; element snapshots still fail.
 
 ### 20 Dec 2026 18:40 UTC — Teams hero still broken in the Designer: the whole page CSS was off
 - Joe: "Still broken". In his screenshot the icon row was ~540 px wide instead of 219 and the buttons were stacked, so none of the page CSS was applying in the Designer, not only the poster rule.

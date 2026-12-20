@@ -261,4 +261,45 @@ img.card_image.cc-no-ratio[height] { width: 100%; height: auto; }
   #teams-setup [data-vr="setup-card"] { padding: 1rem; }
   #teams-setup [data-vr="setup-list"] { padding: 1rem 0 .25rem .25rem; } }
 @media (prefers-reduced-motion: reduce) { #teams-setup [data-vr="setup-slider"][data-stack] .w-slide { transition: none !important; } }
+/* ---------- Walkthrough wizard (Figma 4307:5492, component 4344:1783): 4 step screens, an HTML tooltip per step.
+   teams-walkthrough.js sets data-wz="on" and moves .is-active. Without the script (Designer), step 1 shows. ---------- */
+/* Joe, 20 Dec: the section is white on this page so the grey wizard panel stands out (the shared section_light_contrast class stays grey elsewhere) */
+#overview.section_light_contrast { background-color: #fff; }
+#overview [data-vr="wz"] { position: relative; margin-top: 6.25rem; }
+#overview [data-vr="wz-stage"] { position: relative; aspect-ratio: 1282 / 671; border-radius: 1.125rem; overflow: hidden; background-color: #edeff1; }
+#overview [data-vr="wz-img"] { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 0; transition: opacity .3s ease; }
+#overview [data-vr="wz-tip"] { position: absolute; z-index: 2; box-sizing: border-box; width: clamp(16rem, 26.52%, 21.25rem); padding: 1.25rem 1.375rem 1.125rem; border-radius: 1rem; background-color: #fff;
+  box-shadow: 0 2px 6px rgba(15,20,31,.06), 0 18px 44px rgba(15,20,31,.16); text-align: left; visibility: hidden; opacity: 0; transition: opacity .3s ease, visibility 0s linear .3s; }
+#overview [data-vr="wz-tip"]::before { content: ""; position: absolute; left: -.6875rem; top: 5.25rem; width: .75rem; height: 1.375rem; background-color: #fff; clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+#overview [data-vr="wz-tip"][data-step="1"] { left: 64.82%; top: 54.4%; }
+#overview [data-vr="wz-tip"][data-step="2"] { left: 64.82%; top: 42.62%; }
+#overview [data-vr="wz-tip"][data-step="3"] { left: 55.85%; top: 50.07%; }
+#overview [data-vr="wz-tip"][data-step="4"] { left: 56.55%; top: 36.36%; }
+#overview [data-vr="wz"]:not([data-wz]) [data-vr="wz-img"][data-step="1"], #overview [data-vr="wz-img"].is-active { opacity: 1; }
+#overview [data-vr="wz"]:not([data-wz]) [data-vr="wz-tip"][data-step="1"], #overview [data-vr="wz-tip"].is-active { visibility: visible; opacity: 1; transition-delay: 0s; }
+#overview [data-vr="wz-title"] { margin: 0 0 .375rem; font-size: 1.0625rem; line-height: 1.35; font-weight: 700; letter-spacing: 0; color: #0a0a0a; }
+#overview [data-vr="wz-body"] { margin: 0; font-size: .9375rem; line-height: 1.45; font-weight: 500; color: #4a4d50; }
+#overview [data-vr="wz-foot"] { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: .75rem; margin-top: .375rem; }
+#overview [data-vr="wz-count"] { font-size: .875rem; line-height: 1.35; font-weight: 600; color: #8b8d8f; }
+#overview [data-vr="wz-actions"] { display: flex; align-items: center; gap: 1.125rem; }
+#overview [data-vr="wz-back"], #overview [data-vr="wz-next"] { margin: 0; border: 0; font: inherit; font-size: .9375rem; line-height: 1.25rem; font-weight: 600; cursor: pointer; }
+#overview [data-vr="wz-back"] { padding: .5625rem 0; background: none; color: #0a0a0a; }
+#overview [data-vr="wz-next"] { padding: .5625rem 1.125rem; border-radius: .625rem; background-color: #171717; color: #fff; transition: background-color .2s ease; }
+#overview [data-vr="wz-next"]:hover { background-color: #000; }
+#overview [data-vr="wz-back"]:hover { text-decoration: underline; }
+#overview [data-vr="wz-back"]:focus-visible, #overview [data-vr="wz-next"]:focus-visible { outline: 2px solid #15b878; outline-offset: 2px; }
+/* Up to 991px: the tooltip sits under the screen, only the active one is shown */
+@media screen and (max-width: 991px) {
+  #overview [data-vr="wz"] { margin-top: 3rem; }
+  #overview [data-vr="wz-tip"] { position: relative; left: auto !important; top: auto !important; width: auto; max-width: 30rem; margin: 1rem auto 0; display: none; visibility: visible; opacity: 1; transition: none; }
+  #overview [data-vr="wz-tip"]::before { display: none; }
+  #overview [data-vr="wz"]:not([data-wz]) [data-vr="wz-tip"][data-step="1"], #overview [data-vr="wz-tip"].is-active { display: block; }
+}
+/* Phones: a 6:5 crop around each step's highlight */
+@media screen and (max-width: 767px) {
+  #overview [data-vr="wz-stage"] { aspect-ratio: 6 / 5; }
+  #overview [data-vr="wz-img"][data-step="3"] { object-position: 30% 50%; }
+  #overview [data-vr="wz-img"][data-step="4"] { object-position: 0% 50%; }
+}
+@media (prefers-reduced-motion: reduce) { #overview [data-vr="wz-img"], #overview [data-vr="wz-tip"] { transition: none; } }
 </style>
