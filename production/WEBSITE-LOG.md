@@ -54,6 +54,11 @@
 
 ## Log
 
+### 20 Dec 2026 10:17 UTC — Teams hero matched to Figma; chip as a tab
+- Hero: Figma icon row replaces the text pills (Bunny SVG). H1 46px with the Figma line breaks. Laptop 614px beside the copy, at the Figma position.
+- "Best replacement" chip is now a top tab with black text. The multi-location heading stays on one line (Joe).
+- Open: AI section, pricing tabs, setup slider, hero preload. The page is still Draft, so staging 404s.
+
 ### 19 Dec 2026 22:56 UTC — Teams page: multi-location image inset, Best replacement chip
 - CSS: multi-location image inset 20px from the left and top, bleeding off the right edge, as in Figma. New "Best replacement" chip `d9b5b396-…` on the Teams Displays VFD card.
 - Joe is switching Draft off himself, which fixes the staging 404.

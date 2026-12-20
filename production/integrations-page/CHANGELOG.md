@@ -3,6 +3,26 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 20 Dec 2026 10:17 UTC: **Webflow** — MS Teams hero matched to Figma, chip as a tab
+
+- **Hero (Figma `4307:5373`), after Joe's review** ("position of the video is off", "hero missing a lot of elements"):
+  - Removed the 3 text pills (`b994f65e-…182`) and added the Figma icon row as one image, `71e78fb1-2473-6148-6212-166cfac9a3c9` (`data-vr="hero-logos"`, 219×38, eager). It shows VFD, Teams, Entra ID, Azure and Microsoft.
+    - File: `https://cdn.virtualfrontdesk.com/optimized/virtual-front-desk-teams-hero-integrations-row.svg`. Exported from Figma `4307:5389`, background rects stripped, svgo 9.3 → 5.2 KB.
+    - Bunny: 404 before upload, PUT 201 at 20 Dec 01:12 UTC, sha256 `9f5db186ea698daf…` identical through the CDN.
+  - Desktop (≥992px): copy and laptop sit side by side.
+    - The H1 is 46px in a 643px box, so the lines break as in Figma: "Microsoft Teams visitor / management and video / reception". The paragraph is 18px and 442px wide.
+    - The laptop is 614×568 with a dark left-edge fade. It now sits 124px above the icon row and 10px below the note; Figma has 111px and 12px.
+  - The poster and video use `mix-blend-mode: lighten`, so their black background blends into the hero's #090909 and no box shows.
+  - The poster `sizes` is now `(min-width: 992px) 38.375rem, (min-width: 480px) 30rem, 100vw`.
+  - Checked with a local Playwright render: the Teams hero markup and CSS injected into staging /video-reception, which has the same structure, compared against a Figma export at 1440 and Pixel 7. The Teams page itself still 404s on staging because it is a draft.
+- **"Best replacement" chip:** now a tab on the card's top edge, with only the top corners rounded, black text, and 3.5rem between stacked rows so it doesn't cover the card above on phones. Rendered locally next to Figma.
+- **Joe:** the multi-location heading stays on one line.
+- The page CSS source is now committed as `production/integrations-page/teams-page-css.html`.
+- **Open:**
+  - AI section rebuild, pricing tabs, setup slider.
+  - Hero LCP preload in the page head.
+  - ⚠ Verify on staging once Draft is off.
+
 ## 19 Dec 2026 22:56 UTC: **Webflow** — MS Teams page: multi-location image inset, "Best replacement" chip
 
 - **Joe:** the multi-location card image position didn't match Figma. Page CSS now insets the image 20px from the left and top inside the #0f0f0f panel and lets it run off the right edge, as in Figma `4315:19441`.
