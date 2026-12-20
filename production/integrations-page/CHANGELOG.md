@@ -3,6 +3,18 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 20 Dec 2026 17:45 UTC: **Webflow** — icon badges, AI band full-bleed, clean hero cover staged
+
+- **Icon badges** (Joe: "the icons in this section are cropped" / "icons are still cropped"):
+  - Cause: `border-radius: 50%` on the padded img clips the image content to the inner curve, a 24 px circle, which cut off the icon corners.
+  - Fix: the circle is drawn as `radial-gradient(circle closest-side, #edeff1 …)` with `border-radius: 0`, on `#teams-industries` and `#teams-licensing` `[data-vr="card-icon"]`.
+  - The 13 icon srcs now point to `-v2.svg` files: the Figma originals with `viewBox`, whitespace-minified. Bunny: 404 before upload, PUT 201 at 17:32 UTC, sha256 13/13.
+- **AI band** `#vr-ai`:
+  - img `77662c1e-9f3d-cb98-0648-bc6a6490017f` now uses the /ai-receptionist knowledge photo: `virtual-front-desk-teams-band-ai-knowledge-{960,1440,2160}-v2.webp` (new; PUT 201 at 17:37 UTC; sha256 verified) plus the existing 2880 file.
+  - CSS: cover, centred at every width (62% at ≤991 px).
+- **Hero cover:** clean laptop frame rendered from `teams-hero-video/source/scene.html` at t = 0 and encoded at q90 (1228/960/640). Staged in the scratchpad, waiting for Joe's OK; not uploaded.
+- The embed was read back after the write; it is identical to `teams-page-css.html`.
+
 ## 20 Dec 2026 17:30 UTC: **Webflow** — setup guide: blurred stack visible without the script
 
 - **Joe:** "this is what I see" (the Designer and Preview with custom code off showed an empty right column), then "what about the blured out deemed effect? why cant I see it in the Designer".

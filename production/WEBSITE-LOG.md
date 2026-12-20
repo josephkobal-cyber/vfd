@@ -10,9 +10,9 @@
 
 ---
 
-## Current state (updated 20 Dec 2026 17:30 UTC)
+## Current state (updated 20 Dec 2026 17:45 UTC)
 
-- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Sharper -v2 images are live in the draft (Joe approved 20 Dec). Image bands fixed at 720 px tall at every width like /visitor-management (12:34), with the copy fitting inside. Industry cards match Figma and link to their solution pages; licensing cards match Figma; the setup guide is a native Webflow slider shown as a vertical card stack with the KB step copy (17:15, footer script `teams-setup-slider.js`; 17:30 a CSS-only blurred still of the stack shows in the Designer). Open (Joe, 20 Dec): AI band full-bleed with a new photo, cropped industry icons, hero poster without the Teams widget, walkthrough wizard, hero icon tooltips, pricing tabs, hero preload.**
+- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Sharper -v2 images are live in the draft (Joe approved 20 Dec). Image bands fixed at 720 px tall at every width like /visitor-management (12:34), with the copy fitting inside. Industry cards match Figma and link to their solution pages; licensing cards match Figma; the setup guide is a native Webflow slider shown as a vertical card stack with the KB step copy (17:15, footer script `teams-setup-slider.js`; 17:30 a CSS-only blurred still of the stack shows in the Designer). 17:45: icon badges no longer clip; AI band is full-bleed with the /ai-receptionist knowledge photo. Open (Joe, 20 Dec): OK for the clean hero cover (staged, not uploaded) and how phones should look, walkthrough wizard, hero icon tooltips, pricing tabs, hero preload.**
 
 **Site:** Webflow site `67581630da28ae25cc79b080`. Custom domains last published 15 Dec 2026 21:56 UTC. The webflow.io staging domain was published 19 Dec 2026 20:40 UTC. Joe publishes; Claude never does.
 - ⚠ Don't publish to the custom domains until the cutover is done: all `/integrations/*` URLs would 404 live.
@@ -52,6 +52,17 @@
 ---
 
 ## Log
+
+### 20 Dec 2026 17:45 UTC — Teams page: icon badges no longer clip, AI band full-bleed, clean hero cover staged
+- **Cropped icons** (Joe: "the icons in this section are cropped", then "icons are still cropped"):
+  - Cause: the grey circle was `border-radius: 50%` on the img itself. With 19.5 px padding, browsers clip the image content to the inner curve, a 24 px circle, which cut off icon corners (stethoscope ear, factory corners).
+  - Fix (page CSS embed `c42d8879-…`): the circle is now a radial-gradient background with `border-radius: 0`, on the industry (9) and licensing (4) badges. Reproduced and verified in Chromium.
+  - Also swapped all 13 icon srcs to `optimized/virtual-front-desk-teams-icon-*-v2.svg`: the original Figma paths with `viewBox` (svgo had stripped it). Bunny: 404 before upload, PUT 201 at 17:32 UTC, sha256 13/13 through the CDN.
+- **AI band `#vr-ai`** (Joe: fill the section instead of sitting right, and use the photo from /ai-receptionist "Answers specific to your building"):
+  - img `77662c1e-…017f`: srcset `virtual-front-desk-teams-band-ai-knowledge-{960,1440,2160}-v2.webp` (q92, new, PUT 201 at 17:37 UTC, sha256 verified) plus the existing 2880 `virtual-front-desk-ai-receptionist-your-front-desk-knowledge-2.webp`. New alt text.
+  - CSS: `object-fit: cover`, centred at every width (62% on phones); the contain rule above 1440 is removed for #vr-ai. The photo's dark left and bottom fade keeps the copy readable.
+  - Checked with Playwright at 1440, 1920, 2560, 820 and Pixel 7.
+- **Hero cover without the Teams pop-up** (Joe): clean laptop frame (t = 0 s of the hero scene) encoded as `virtual-front-desk-teams-hero-laptop-clean-v2{,-960,-640}.webp` (26/18/9 KB, q90, no banding at 1:1). **Not uploaded or swapped; waiting for Joe's OK.** Open question: phones don't play the video, so with this cover they would never see the Teams call.
 
 ### 20 Dec 2026 17:30 UTC — Teams page: setup guide shows the blurred stack in the Designer
 - Joe saw an empty right column in the Designer and in Preview with custom code off. The Designer doesn't run page scripts, and the CSS hid every slide until the script ran.
