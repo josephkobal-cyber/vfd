@@ -53,6 +53,12 @@
 
 ## Log
 
+### 20 Dec 2026 18:25 UTC — Teams hero: Designer showed the laptop at full size
+- Joe's screenshot ("something went wrong with the hero"): in the Designer at 1626 px the laptop rendered at its natural size, with a small empty box beside it. The text column was squeezed, so the buttons stacked.
+- Likely cause (⚠ unverified, the snapshot tool still fails): the poster rules used child selectors (`.hero_img_live > picture > img`), and the Designer canvas probably wraps DOM elements, so they didn't match. The empty box is probably the `<source>`.
+- Fix (page CSS embed, read back identical): rules now target `[data-vr="hero-poster"]` and `[data-vr="hero-poster"] img` (descendant), img gets `max-width: 100%`, and `source` gets `display: none`.
+- Checked in Chromium with a wrapped variant at 1626: 614×567, as designed. Not yet confirmed in Joe's Designer.
+
 ### 20 Dec 2026 18:10 UTC — Teams page: clean hero cover on desktop, call cover kept on phones
 - Joe: "Clean on desktop only".
 - Bunny: `optimized/virtual-front-desk-teams-hero-laptop-clean-v2{,-960,-640}.webp` (1228/960/640 wide, q90). 404 checked on storage and the CDN, PUT 201 at 18:03 UTC, sha256 3/3 through the CDN.

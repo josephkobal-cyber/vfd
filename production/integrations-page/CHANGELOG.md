@@ -3,6 +3,11 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 20 Dec 2026 18:25 UTC: **Webflow** — hero poster sized in the Designer too
+
+- **Joe:** "something went wrong with the hero". The Designer showed the laptop at full size.
+- **CSS:** poster rules switched from child selectors to `[data-vr="hero-poster"]` descendant selectors, with `max-width: 100%` on the img and `display: none` on `source`. The embed is identical to the file.
+
 ## 20 Dec 2026 18:10 UTC: **Webflow** — hero cover: clean laptop on desktop, call frame on phones
 
 - **Joe:** "Clean on desktop only". The video plays only at ≥992 px, so phones keep the frame that shows the Teams call.
