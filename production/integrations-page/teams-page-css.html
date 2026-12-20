@@ -48,6 +48,24 @@
   #vr-hero .hero_img_live, #vr-hero .hero_img_live.cc-hide { width: 100%; max-width: 30rem; margin: 0 auto; }
   #vr-hero .teams_hero_video { display: none; }
 }
+/* ---------- Trust logos (Figma 4307:5452): 18px heading, 14px text, three equal cells with a 20% white hairline, white logos at Figma widths ---------- */
+#teams-trust .teams_trust { max-width: none; }
+#teams-trust .teams_trust > h2 { font-size: 1.125rem; font-weight: 500; line-height: 1.5; }
+#teams-trust .teams_trust_text { max-width: 41.875rem; margin-top: 0.75rem; font-size: 0.875rem; font-weight: 500; line-height: 1.5; color: #ababab; }
+#teams-trust .teams_logo_row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; width: 100%; margin-top: 1.25rem;
+  border: 1px solid rgba(255,255,255,0.2); }
+#teams-trust .teams_logo_item { justify-content: center; height: 10rem; }
+#teams-trust .teams_logo_item + .teams_logo_item { border-left: 1px solid rgba(255,255,255,0.2); }
+/* The SVGs have only a viewBox, so the global height: 100% collapses them to 0x0 in the flex cell: give each a width */
+#teams-trust .teams_logo_item > .logo_wrap_img { height: auto; max-width: none; filter: brightness(0) invert(1); }
+#teams-trust .teams_logo_item:nth-child(1) > .logo_wrap_img { width: 7.4375rem; }
+#teams-trust .teams_logo_item:nth-child(2) > .logo_wrap_img { width: 7.25rem; }
+#teams-trust .teams_logo_item:nth-child(3) > .logo_wrap_img { width: 7.9375rem; }
+@media screen and (max-width: 767px) {
+  #teams-trust .teams_logo_row { grid-template-columns: minmax(0, 1fr); }
+  #teams-trust .teams_logo_item { height: 6.5rem; }
+  #teams-trust .teams_logo_item + .teams_logo_item { border-left: 0; border-top: 1px solid rgba(255,255,255,0.2); }
+}
 /* ---------- Card images with width/height attributes: keep the image's own aspect ratio ---------- */
 img.card_image.cc-no-ratio[height] { width: 100%; height: auto; }
 /* Multi-location: both images the same height */
@@ -57,17 +75,28 @@ img.card_image.cc-no-ratio[height] { width: 100%; height: auto; }
 @media screen and (max-width: 991px) { #overview .featires_frid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media screen and (max-width: 479px) { #overview .featires_frid { grid-template-columns: minmax(0, 1fr); } }
 /* ---------- Image bands: scrim ---------- */
-#vr-live > .img_section_heading, #vr-routing > .img_section_heading, #vr-workflow > .img_section_heading { position: relative; }
+#vr-live > .img_section_heading, #vr-routing > .img_section_heading, #vr-workflow > .img_section_heading, #vr-ai > .img_section_heading { position: relative; }
 #vr-live > .img_section_heading::after, #vr-routing > .img_section_heading::after, #vr-workflow > .img_section_heading::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
   background:
     linear-gradient(to top,  rgba(9,9,9,0.92) 0%, rgba(9,9,9,0.70) 20%, rgba(9,9,9,0) 58%),
     linear-gradient(to right, rgba(9,9,9,0.80) 0%, rgba(9,9,9,0.30) 38%, rgba(9,9,9,0) 62%); }
 #vr-live > .img_section_heading > .u-container, #vr-routing > .img_section_heading > .u-container,
-#vr-workflow > .img_section_heading > .u-container { position: relative; z-index: 2; }
+#vr-workflow > .img_section_heading > .u-container, #vr-ai > .img_section_heading > .u-container { position: relative; z-index: 2; }
 /* Bands: button hugs its text, heading wraps to 2 lines like Figma */
-#vr-live .cta_text_wrap > .btn_main_wrap, #vr-routing .cta_text_wrap > .btn_main_wrap, #vr-workflow .cta_text_wrap > .btn_main_wrap { align-self: flex-start; }
-#vr-live .cta_text_wrap > .u-max-width-32rem, #vr-routing .cta_text_wrap > .u-max-width-32rem, #vr-workflow .cta_text_wrap > .u-max-width-32rem { max-width: 38rem; }
+#vr-live .cta_text_wrap > .btn_main_wrap, #vr-routing .cta_text_wrap > .btn_main_wrap, #vr-workflow .cta_text_wrap > .btn_main_wrap, #vr-ai .cta_text_wrap > .btn_main_wrap { align-self: flex-start; }
+#vr-live .cta_text_wrap > .u-max-width-32rem, #vr-routing .cta_text_wrap > .u-max-width-32rem, #vr-workflow .cta_text_wrap > .u-max-width-32rem, #vr-ai .cta_text_wrap > .u-max-width-32rem { max-width: 38rem; }
+/* AI band (Figma 4307:6315): no extra scrim (the band image has its own fade); 36px title on two lines; band height follows the 1440x721 image so the chat panel stays in view */
+@media screen and (min-width: 992px) {
+  #vr-ai > .img_section_heading { height: auto; }
+  #vr-ai > .img_section_heading > .u-container { height: max(50.07vw, 38rem); }
+  #vr-ai .cta_text_wrap > .u-max-width-32rem { width: 100%; max-width: 35.0625rem; }
+  #vr-ai .cta_title h2 { font-size: 2.25rem; line-height: 1.25; }
+  #vr-ai .cta_text_wrap > .cta_text { max-width: 35.0625rem; }
+  #vr-ai .cta_text_wrap > .btn_main_wrap { margin-top: 1rem; }
+  #vr-ai > .img_section_heading > .cc_img_section { padding-bottom: 5rem; }
+}
+@media screen and (max-width: 991px) { #vr-ai .section_img { object-position: 88% center; } }
 /* ---------- Dark card sections (hardware, multi-location, setup, pricing) ---------- */
 #vr-devices .section_heading_centered { margin-bottom: 4rem; }
 #vr-devices .section_title { width: 100%; max-width: 48.75rem; }
@@ -96,6 +125,4 @@ img.card_image.cc-no-ratio[height] { width: 100%; height: auto; }
 #teams-pricing .alternative_comparison .card_w_img:first-child li {
   background: url('https://cdn.prod.website-files.com/67581630da28ae25cc79b080/69c3482307bb841fc6836af8_Vector.svg') no-repeat left center;
   background-size: 1.25rem; }
-/* ---------- AI band visual ---------- */
-#vr-ai [data-vr="ai-visual"] { width: 100%; max-width: 30rem; margin-left: auto; margin-right: auto; }
 </style>

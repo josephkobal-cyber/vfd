@@ -10,9 +10,9 @@
 
 ---
 
-## Current state (updated 19 Dec 2026 22:50 UTC)
+## Current state (updated 20 Dec 2026 11:30 UTC)
 
-- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Figma-match fixes in progress (AI section, pricing tabs, setup slider open).**
+- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. AI section rebuilt and trust logos fixed (20 Dec). Open: sharper image set waits for Joe's OK (58 `-v2` WebPs staged locally, not uploaded), hero icon tooltips, pricing tabs, setup slider.**
 
 **Site:** Webflow site `67581630da28ae25cc79b080`. Custom domains last published 15 Dec 2026 21:56 UTC. The webflow.io staging domain was published 19 Dec 2026 20:40 UTC. Joe publishes; Claude never does.
 - ⚠ Don't publish to the custom domains until the cutover is done: all `/integrations/*` URLs would 404 live.
@@ -53,6 +53,12 @@
 ---
 
 ## Log
+
+### 20 Dec 2026 11:30 UTC — Teams page: AI section rebuilt, trust logos fixed, sharper images staged
+- AI section `#vr-ai` (`b47629e4-…0e0`) rebuilt from Figma `4307:6315` with the /ai-receptionist structure and 3 cards. Band height follows the 1440×721 image on desktop.
+- Trust logos (`#teams-trust`) were 0×0 (viewBox-only SVGs under the global `height: 100%`). Now a 3-cell bordered grid like Figma `4307:5452`, white logos. CSS only.
+- Images (Joe: pixelated, banding): re-exported 4 bands at 2×, 12 cards at 3×, 2 multi-location cards at 2× from Figma. Encoded as WebP: bands q95 at 960/1440/2160/2880, cards q92 at 590/786/1179, multi-location lossless at 624/936/1248 (lossy WebP stripped Figma's dither and caused the stripes). Comparison sheets in `production/integrations-page/image-review-2026-12-20/` (not committed).
+- Open: Joe's OK → Bunny upload (`-v2`) → swap src/srcset/sizes and lock desktop band height to 1440:721. Hero icon tooltips not started.
 
 ### 20 Dec 2026 10:17 UTC — Teams hero matched to Figma; chip as a tab
 - Hero: Figma icon row replaces the text pills (Bunny SVG). H1 46px with the Figma line breaks. Laptop 614px beside the copy, at the Figma position.

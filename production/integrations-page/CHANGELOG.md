@@ -3,6 +3,22 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 20 Dec 2026 11:30 UTC: **Webflow** — MS Teams AI section, trust logos, sharper image set (staged)
+
+- **AI section** (Figma `4307:6315`, Joe: "Rebuild AI section"): new `#vr-ai` (`b47629e4-94ac-7dba-1253-551b483450e0`) after `#teams-multi-location`, structure and classes copied from /ai-receptionist.
+  - Band: tag "AI RECEPTIONIST", H2 "Combine an AI receptionist with Microsoft Teams video calling" (36px, 2 lines), button "Explore the AI receptionist" → /ai-receptionist. Image `77662c1e-…` (band-ai-receptionist 960/1440/2160, lazy).
+  - Desktop band height `max(50.07vw, 38rem)` so the chat panel stays in view; no extra scrim; phone `object-position: 88%`.
+  - 3 cards reuse the /ai-receptionist images: Activates on approach, Real-time voice listening, Understands natural questions.
+  - ⚠ Left container padding is 48px vs Figma 79px (site-global class, not changed).
+- **Trust logos** (Joe: "hero still missing client logos"): the SVGs have only a viewBox, so the global `.logo_wrap_img { height: 100% }` collapsed them to 0×0. Scoped CSS gives each logo its Figma width, white via filter, in a 3-cell grid with 20% white hairlines (Figma `4307:5452`). Stacks to 1 column on phones. Checked at 1440 and Pixel 7.
+- **Images re-exported for sharpness** (Joe: pixelated tablet screens; "color goes tile by tile" in the multi-location gradients):
+  - Cause 1: bands use `object-fit: cover` in a 900px-tall box, so a 2160w file was stretched to ~3600 device px on a Retina laptop (and ~2500 on Pixel 7 from a 1440w pick).
+  - Cause 2: lossy WebP removes Figma's 1-level gradient dither, leaving hard steps in dark gradients (even at q100). Only lossless keeps it smooth.
+  - New masters from Figma (`download_assets`, PNG): bands 2× (2880×1442; temporary clones with the copy hidden, deleted after), cards 3× (1179×1365), multi-location 2× (1248×710 / 1248×652).
+  - Encodes: bands q95 sharp_yuv 960/1440/2160/2880 (2880: 33–179 KB); cards q92 590/786/1179 (1179: 23–136 KB); multi-location lossless 624/936/1248 (≤98 KB). All below the fold and lazy.
+  - Proposed swap: `-v2` filenames on Bunny, bands `sizes="(max-width: 991px) 233vw, 100vw"` plus desktop band height locked to 1440:721 like `#vr-ai` (Figma bands are 1440×721); card and multi-location srcset.
+  - Comparison sheets (browser-rendered, 1:1 device pixels): `production/integrations-page/image-review-2026-12-20/`. **Waiting for Joe's OK; nothing uploaded or swapped.**
+
 ## 20 Dec 2026 10:17 UTC: **Webflow** — MS Teams hero matched to Figma, chip as a tab
 
 - **Hero (Figma `4307:5373`), after Joe's review** ("position of the video is off", "hero missing a lot of elements"):
