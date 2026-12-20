@@ -3,6 +3,21 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 20 Dec 2026 15:54 UTC: **Webflow** — MS Teams licensing cards to Figma
+
+- **Joe:** "also not matching the Figma" (the licensing section was centered, without icons).
+- **Structure:** DOM img icons prepended to the 4 `.card_w_img` cards (`79daa9ba-…`, `e78f8d06-…`, `e459f786-…`, `6ae61411-…`). Sources: `virtual-front-desk-teams-icon-{users-three, magnifying-glass, files, export}.svg` from Bunny; `alt=""`, 24×24, lazy, `data-vr="card-icon"`.
+- **CSS** (Figma `4307:6925` via metadata):
+  - Section: background #EDEFF1, padding 100/100.
+  - Heading: left, max 616 px, 36/49 bold, normal wrapping. Balanced wrapping broke the line in a different place from Figma.
+  - Intro: 18/27 medium #676767, max 672 px, 16 px below the heading; grid 80 px below.
+  - Grid: 4 columns, gap 16.
+  - Cards: white, min-height 236, radius 20, padding 20. Badge to title 12 px, title to text 10 px. Badge 63 px #EDEFF1.
+  - Type: title 21/29 bold, text 14/21 #676767.
+  - Responsive: 2 columns below 992 px; 1 below 480 px (28 px heading, 16 px intro, auto card height).
+- **Checked** in Chromium with the site CSS at 1440, 820 and Pixel 7. Every value matches Figma at 1440, and the side-by-side matches.
+  - ⚠ Cards are 324 px wide vs 308 in Figma (48 px site container inset).
+
 ## 20 Dec 2026 15:49 UTC: **Webflow** — MS Teams industry cards to Figma, linked to solution pages
 
 - **Joe:** "this section looks nothing like in Figma / and each of those card should open the dedicated solution page".

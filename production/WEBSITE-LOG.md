@@ -10,9 +10,9 @@
 
 ---
 
-## Current state (updated 20 Dec 2026 15:49 UTC)
+## Current state (updated 20 Dec 2026 15:54 UTC)
 
-- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Sharper -v2 images are live in the draft (Joe approved 20 Dec). Image bands fixed at 720 px tall at every width like /visitor-management (12:34), with the copy fitting inside. Industry cards match Figma and link to their solution pages. Open (Joe, 20 Dec): setup guide to Figma + KB copy, licensing cards to Figma, missing walkthrough wizard, hero icon tooltips, pricing tabs, hero preload.**
+- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Sharper -v2 images are live in the draft (Joe approved 20 Dec). Image bands fixed at 720 px tall at every width like /visitor-management (12:34), with the copy fitting inside. Industry cards match Figma and link to their solution pages; licensing cards match Figma. Open (Joe, 20 Dec): setup guide to Figma + KB copy, missing walkthrough wizard, hero icon tooltips, pricing tabs, hero preload.**
 
 **Site:** Webflow site `67581630da28ae25cc79b080`. Custom domains last published 15 Dec 2026 21:56 UTC. The webflow.io staging domain was published 19 Dec 2026 20:40 UTC. Joe publishes; Claude never does.
 - ⚠ Don't publish to the custom domains until the cutover is done: all `/integrations/*` URLs would 404 live.
@@ -52,6 +52,17 @@
 ---
 
 ## Log
+
+### 20 Dec 2026 15:54 UTC — Teams page: licensing cards matched to Figma
+- Joe: the licensing section did not match Figma `4307:6925` (centered 3-column cards without icons).
+- Webflow `#teams-licensing` (`cf8e98af-…eecf1`): Figma icon badges (Bunny SVG, lazy) added at the top of the 4 cards: users-three, magnifying-glass, files, export. Copy unchanged; it already matched Figma.
+- Page CSS (embed `c42d8879-…`):
+  - background #EDEFF1; 100 px top and bottom padding;
+  - left-aligned 36/49 heading in 616 px, breaking after "licensing" like Figma;
+  - 18 px #676767 intro in 672 px, 16 px under the heading, 80 px above the grid;
+  - 4 columns with 16 px gaps (2 below 992 px, 1 below 480);
+  - white cards 236 px tall, radius and padding 20, 63 px badge, 12/10 px inner gaps, 21 px bold titles, 14 px grey text.
+- Checked by Chromium render at 1440, 820 and Pixel 7: every measurement matches Figma at 1440. ⚠ Cards are 324 px wide instead of 308 (site-wide 48 px container inset).
 
 ### 20 Dec 2026 15:49 UTC — Teams page: industry cards rebuilt to Figma, each links to its solution page
 - Joe: the industry section looked nothing like Figma, and each card should open its solution page.
