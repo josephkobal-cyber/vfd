@@ -52,12 +52,14 @@
   #vr-hero .hero_img_live, #vr-hero .hero_img_live.cc-hide { width: 100%; max-width: 30rem; margin: 0 auto; }
   #vr-hero .teams_hero_video { display: none; }
 }
-/* ---------- Trust logos (Figma 4307:5452): 18px heading, 14px text, three equal cells with a 20% white hairline, white logos at Figma widths ---------- */
-#teams-trust .teams_trust { max-width: none; row-gap: 0; }
-#teams-trust .teams_trust > h2 { margin: 0; font-size: 1.125rem; font-weight: 500; line-height: 1.5; }
-#teams-trust .teams_trust_text { max-width: 41.875rem; margin-top: 0.75rem; font-size: 0.875rem; font-weight: 500; line-height: 1.5; color: #ababab; }
-#teams-trust .teams_logo_row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; width: 100%; margin-top: 1.25rem;
-  border: 1px solid rgba(255,255,255,0.2); }
+/* ---------- Trust logos (Figma 4307:5452, 20 Dec): one bordered row of four cells, the intro text cell (348) then three logo cells (311 each), 20% white hairlines ---------- */
+#teams-trust .teams_trust { display: grid; grid-template-columns: minmax(0, 348fr) minmax(0, 934fr); align-items: stretch; max-width: none; gap: 0;
+  text-align: left; border: 1px solid rgba(255,255,255,0.2); }
+#teams-trust [data-vr="trust-intro"] { display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; min-height: 10rem;
+  padding: 1.125rem 1.25rem; border-right: 1px solid rgba(255,255,255,0.2); }
+#teams-trust [data-vr="trust-intro"] > h2 { max-width: 16rem; margin: 0; font-size: 1rem; font-weight: 500; line-height: 1.5; color: #fff; }
+#teams-trust .teams_trust_text { max-width: none; margin-top: 0.75rem; font-size: 0.875rem; font-weight: 500; line-height: 1.5; color: #ababab; }
+#teams-trust .teams_logo_row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; width: 100%; margin-top: 0; border: 0; }
 #teams-trust .teams_logo_item { justify-content: center; height: 10rem; }
 #teams-trust .teams_logo_item + .teams_logo_item { border-left: 1px solid rgba(255,255,255,0.2); }
 /* The SVGs have only a viewBox, so the global height: 100% collapses them to 0x0 in the flex cell: give each a width */
@@ -65,6 +67,11 @@
 #teams-trust .teams_logo_item:nth-child(1) > .logo_wrap_img { width: 7.4375rem; }
 #teams-trust .teams_logo_item:nth-child(2) > .logo_wrap_img { width: 7.25rem; }
 #teams-trust .teams_logo_item:nth-child(3) > .logo_wrap_img { width: 7.9375rem; }
+@media screen and (max-width: 991px) {
+  #teams-trust .teams_trust { grid-template-columns: minmax(0, 1fr); }
+  #teams-trust [data-vr="trust-intro"] { min-height: 0; padding: 1.5rem 1.25rem; border-right: 0; border-bottom: 1px solid rgba(255,255,255,0.2); }
+  #teams-trust [data-vr="trust-intro"] > h2 { max-width: none; }
+}
 @media screen and (max-width: 767px) {
   #teams-trust .teams_logo_row { grid-template-columns: minmax(0, 1fr); }
   #teams-trust .teams_logo_item { height: 6.5rem; }

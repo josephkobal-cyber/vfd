@@ -3,6 +3,15 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 20 Dec 2026 20:56 UTC: **Webflow** — trust bar as one bordered four-cell row
+
+- Joe's reference matches the updated Figma frame `4307:5452`: intro text cell (348 px) plus three logo cells (311 px each), all 160 px tall, with 1 px 20% white hairlines.
+- **Structure:** new wrapper `47097ad4-dfa4-8860-99de-39971578ff56` (`data-vr="trust-intro"`) is the first child of `.teams_trust`. The h2 `…44b4c` and the paragraph `…44b4e` were moved into it; the logo list `…44b52` is unchanged.
+- **Copy** (Figma `4435:21122`): "Virtual Front Desk connects visitors with employees, centralizes reception, and automates check-in through Microsoft Teams."
+- **Type:** heading 16px Medium white, breaking after "using" as in Figma; text 14px Medium #ababab; 12px between them.
+- **Page CSS:** `.teams_trust` is a 348fr/934fr grid. Up to 991 px the intro sits full width above the three logos. Up to 767 px the logos stack, as before. No global class was changed. The embed readback is identical.
+- Local mock at 1440 px: cells 348/311/311/311 × 160. Comparison image: `review-2026-12-20/trust-figma-vs-build.png`.
+
 ## 20 Dec 2026 19:10 UTC: **Webflow** — overview intro paragraphs, video band CTA
 
 - **Intro** (`866613ce-…24e1c`, 2 paragraphs):
