@@ -3,6 +3,10 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 20 Dec 2026 23:05 UTC: **Webflow** — setup guide buttons loop
+
+- Joe: the buttons loop like the stack (step 1 up → step 5, step 5 down → step 1). The end stops and the dimmed state are removed from the script and the CSS. Tested at 1440, 820 and Pixel 7: all PASS. Readbacks identical (CSS 47,314 chars).
+
 ## 20 Dec 2026 22:54 UTC: **Webflow** — setup guide up/down buttons
 
 - The native slider arrows are restyled as Joe's Figma buttons (`4448:21809`): 30px, #232323, 1px #2a2a2a, 12px right of the cards, 8px gap. The slider column is now 787px, with padding-right 42px.

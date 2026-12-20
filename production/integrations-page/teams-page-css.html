@@ -329,7 +329,7 @@ img.card_image.cc-no-ratio[height] { width: 100%; height: auto; }
 #teams-setup [data-vr="setup-grid"] .section_text_centered { max-width: 25.4375rem; margin: 0; text-align: left; font-size: 1rem; line-height: 1.5; font-weight: 500; color: rgba(255,255,255,.8); }
 #teams-setup [data-vr="setup-grid"] .section_text_centered p { margin: 0; }
 #teams-setup [data-vr="setup-slider"] { flex: 0 1 49.1875rem; width: 100%; min-width: 0; max-width: 49.1875rem; height: auto; padding-right: 2.625rem; background: transparent; text-align: left; }
-/* Up / down buttons (Figma 4448:21809): the native slider arrows, 30px squares 12px right of the cards, 8px apart. Left arrow = previous step (up), right arrow = next step (down). teams-setup-slider.js handles the clicks and sets data-at on the first and last step. */
+/* Up / down buttons (Figma 4448:21809): the native slider arrows, 30px squares 12px right of the cards, 8px apart. Left arrow = previous step (up), right arrow = next step (down). teams-setup-slider.js handles the clicks; both loop (Joe), so neither is dimmed. */
 #teams-setup [data-vr="setup-slider"] .w-slider-arrow-left, #teams-setup [data-vr="setup-slider"] .w-slider-arrow-right { display: block; position: absolute; top: 50%; bottom: auto; left: auto; right: 0; z-index: 4; width: 1.875rem; height: 1.875rem; margin: 0; padding: 0;
   border: 1px solid #2a2a2a; border-radius: .625rem; background-color: #232323; color: #fff; font-size: 0; line-height: 0; cursor: pointer; overflow: hidden; transition: background-color .15s, border-color .15s, opacity .15s; }
 #teams-setup [data-vr="setup-slider"] .w-slider-arrow-left { margin-top: -2.125rem; }
@@ -341,8 +341,6 @@ img.card_image.cc-no-ratio[height] { width: 100%; height: auto; }
 #teams-setup [data-vr="setup-slider"] .w-slider-arrow-right::before { transform: translate(-50%, -75%) rotate(45deg); }
 #teams-setup [data-vr="setup-slider"] .w-slider-arrow-left:hover, #teams-setup [data-vr="setup-slider"] .w-slider-arrow-right:hover { background-color: #2e2e2e; border-color: #3a3a3a; }
 #teams-setup [data-vr="setup-slider"] .w-slider-arrow-left:focus-visible, #teams-setup [data-vr="setup-slider"] .w-slider-arrow-right:focus-visible { outline: 2px solid #15b878; outline-offset: 2px; }
-#teams-setup [data-vr="setup-slider"]:not([data-stack]) .w-slider-arrow-left, #teams-setup [data-vr="setup-slider"][data-at="first"] .w-slider-arrow-left, #teams-setup [data-vr="setup-slider"][data-at="last"] .w-slider-arrow-right { opacity: .5; cursor: default; }
-#teams-setup [data-vr="setup-slider"][data-at="first"] .w-slider-arrow-left:hover, #teams-setup [data-vr="setup-slider"][data-at="last"] .w-slider-arrow-right:hover { background-color: #232323; border-color: #2a2a2a; }
 #teams-setup [data-vr="setup-slider"] .w-slider-dot { background: rgba(255,255,255,.4); }
 #teams-setup [data-vr="setup-slider"] .w-slider-dot.w-active { background: #15b878; }
 /* Without the script (Designer canvas, Preview with custom code off, before the script runs): a CSS-only still of the stack. Step 1 centred, last step peeking above, step 2 below, both blurred. Steps 3-4 hidden until the script takes over. */

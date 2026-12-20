@@ -8,7 +8,7 @@
   if (n < 2) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   root.setAttribute('data-stack', 'on');
-  // Up / down buttons = the native arrows. Clicks are caught on the way down so Webflow's own handler (which loops) never runs; the buttons stop at the first and last step, as in Figma.
+  // Up / down buttons = the native arrows. Clicks are caught on the way down so Webflow's own handler never runs; the buttons loop (step 5 down goes to step 1), like the stack (Joe, 20 Dec).
   var up = root.querySelector('.w-slider-arrow-left'), down = root.querySelector('.w-slider-arrow-right');
   if (up) up.setAttribute('aria-label', 'Previous step');
   if (down) down.setAttribute('aria-label', 'Next step');
@@ -17,9 +17,7 @@
     if (!t || !root.contains(t)) return;
     if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
     e.preventDefault(); e.stopPropagation();
-    var step = t === up ? -1 : 1, next = cur + step;
-    if (next < 0 || next > n - 1) return;
-    go(next, true);
+    go(cur + (t === up ? -1 : 1), true);
   }
   root.addEventListener('click', arrow, true);
   root.addEventListener('keydown', arrow, true);
@@ -38,9 +36,6 @@
       s.setAttribute('data-pos', d === 0 ? 'active' : d === -1 ? 'prev' : d === 1 ? 'next' : 'far');
       s.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
     });
-    root.setAttribute('data-at', cur === 0 ? 'first' : cur === n - 1 ? 'last' : 'mid');
-    if (up) up.setAttribute('aria-disabled', cur === 0 ? 'true' : 'false');
-    if (down) down.setAttribute('aria-disabled', cur === n - 1 ? 'true' : 'false');
   }
   // The script owns the current step. Webflow's own dots are not used: with the slides stacked at the same x, Webflow builds 3 or 5 dots depending on the width.
   function go(i, fromUser) {
