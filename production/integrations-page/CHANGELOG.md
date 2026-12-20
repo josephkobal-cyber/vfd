@@ -3,6 +3,10 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 20 Dec 2026 22:26 UTC: **Webflow** — OG images on all integration pages checked (no change)
+
+- Joe asked for the Bunny OG images on every integration page. All 13 pages (overview + 12) already have their own `https://cdn.virtualfrontdesk.com/open%20graph%20images/…` image in page settings; all 12 integration files return 200 image/png, and staging outputs them as og:image. Live www shows them after Joe's next custom-domain publish.
+
 ## 20 Dec 2026 22:25 UTC: **Webflow** — hero icon tooltips; trial and Get Started links go to Sign up
 
 - **Hero icon tooltips** (Joe): wrapper `b34ec6c8-cb5b-c6c5-d03a-7e64bc856a44` around the icon row image with 5 hover spans named Virtual Front Desk, Microsoft Teams, Microsoft Entra ID, Microsoft Azure, Microsoft Marketplace (Figma 4307:5389 tile positions). CSS-only tooltips in the page CSS embed; readback identical (44,742 chars). Image alt updated to "…and Microsoft Marketplace".
