@@ -209,6 +209,28 @@ img.card_image.cc-no-ratio[height] { width: 100%; height: auto; }
 #teams-pricing .alternative_comparison .card_w_img:first-child li {
   background: url('https://cdn.prod.website-files.com/67581630da28ae25cc79b080/69c3482307bb841fc6836af8_Vector.svg') no-repeat left center;
   background-size: 1.25rem; }
+/* Pricing tabs (Figma 4307:6986, note "this should be a webflow tab switcher"): native Webflow Tabs, Annually / Monthly.
+   Plans column 857px centred; 158x36 pill on the right edge, #0f0f0f with a #2a2a2a 1px border; current tab #15b878, 12px Bold #090909;
+   other tab 12px Medium, white 80%. The prepaid note sits in the Annually pane only, so the Monthly grid keeps the same top offset. */
+#teams-pricing [data-vr="price-tabs"] { width: 100%; max-width: 53.5625rem; margin: 4.75rem auto 0; }
+#teams-pricing [data-vr="price-tabs"] .w-tab-menu { display: flex; gap: 0.125rem; width: max-content; margin-left: auto; padding: 0.125rem;
+  border: 1px solid #2a2a2a; border-radius: 3.125rem; background-color: #0f0f0f; }
+#teams-pricing [data-vr="price-tabs"] .w-tab-link { box-sizing: border-box; min-width: 4.6875rem; padding: 0.375rem 0.75rem; border-radius: 3.125rem;
+  background-color: transparent; color: rgba(255,255,255,0.8); font-size: 0.75rem; line-height: 1.5; font-weight: 500; text-align: center;
+  transition: background-color 0.2s ease, color 0.2s ease; }
+#teams-pricing [data-vr="price-tabs"] .w-tab-link:hover { color: #fff; }
+#teams-pricing [data-vr="price-tabs"] .w-tab-link.w--current { background-color: #15b878; color: #090909; font-weight: 700; }
+#teams-pricing [data-vr="price-tabs"] .w-tab-link:focus-visible { outline: 2px solid #15b878; outline-offset: 2px; }
+#teams-pricing [data-vr="price-tabs"] .w-tab-content { overflow: visible; }
+#teams-pricing [data-vr="price-tabs"] .teams_price_save { margin: 1.25rem 0 0; text-align: right; font-size: 0.75rem; line-height: 1.5; }
+#teams-pricing [data-vr="price-tabs"] .alternative_comparison { margin-top: 1.5rem; }
+#teams-pricing [data-vr="price-tabs"] .w-tab-pane:nth-child(2) > .alternative_comparison { margin-top: 3.875rem; }
+@media screen and (max-width: 767px) {
+  #teams-pricing [data-vr="price-tabs"] { margin-top: 3rem; }
+  #teams-pricing [data-vr="price-tabs"] .w-tab-menu { margin-right: auto; }
+  #teams-pricing [data-vr="price-tabs"] .teams_price_save { text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { #teams-pricing [data-vr="price-tabs"] .w-tab-link { transition: none; } }
 /* Setup guide (Figma 4307:6860): copy left, native Webflow slider right, restyled as a vertical card stack. teams-setup-slider.js sets data-pos and --y on each slide. */
 #teams-setup { background-color: #000; }
 #teams-setup [data-vr="setup-grid"], #teams-setup [data-vr="setup-grid"] h2, #teams-setup [data-vr="setup-grid"] h3, #teams-setup [data-vr="setup-grid"] .tag_1 { letter-spacing: 0; }

@@ -3,6 +3,18 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 20 Dec 2026 21:18 UTC: **Webflow** — pricing tabs (Annually / Monthly)
+
+- Joe confirmed the 20:56 trust bar in the Designer ("Trust bar looks right").
+- **Figma 4307:6986** note: "this should be a webflow tab switcher". Essential is hidden in Figma, so the section stays at two plans.
+- **Structure:** native Webflow Tabs `701228aa-32cc-0f60-0b18-3964dbaa7667` (`data-vr="price-tabs"`) sits after the heading block. Links read "Annually" (Tab 1, current) and "Monthly" (Tab 2); the default third tab was removed.
+  - Annually pane `…7673`: the existing "*Save up to 20% with prepaid credit" note `…5740` and the existing grid `…57a4` were moved in unchanged ($39 / $87, effective price with prepaid credit, footnotes kept).
+  - Monthly pane `…7674`: new grid `2f53964c-da4a-f21d-ea6c-7de64cc6a8f0` with the same classes. Professional $49 and Enterprise $109 "station / month", no asterisk or prepaid footnote. Same feature lists; each item is li > span, because the builder can't set text on li. Screen-reader button text: "Get Started with …, billed monthly".
+  - Prices are from the live /pricing Monthly tab and its FAQ ($49 per active station per month; $109 per month per active station), checked 20 Dec.
+- **Page CSS:** 857 px plans column, centred, 76 px below the intro. The toggle is a 158×36 pill on the right edge: #0f0f0f with a #2a2a2a border, current tab #15b878 with 12px Bold #090909, other tab 12px Medium white 80%. The note is right-aligned under the toggle; the Monthly grid keeps the same top offset so the cards don't jump. Phones: pill and note centred. Embed readback identical.
+- Local mock with Webflow's default tab CSS, 1440 and Pixel 7: pill 158×36, tabs 75×30, the pill's right edge matches the cards' right edge (1149), Monthly shows $49/$109. Comparison image: `review-2026-12-20/pricing-tabs-figma-vs-build.png`.
+- ⚠ Not matched (card design, outside this task): Figma's cards have a coloured header strip with the "For …" label and a "-20%" chip (green outer frame on Professional). The built cards still use the `card_w_img` layout. ⚠ Unverified Webflow behaviour: tab switching relies on Webflow's own tabs script, which loads site-wide.
+
 ## 20 Dec 2026 20:56 UTC: **Webflow** — trust bar as one bordered four-cell row
 
 - Joe's reference matches the updated Figma frame `4307:5452`: intro text cell (348 px) plus three logo cells (311 px each), all 160 px tall, with 1 px 20% white hairlines.
