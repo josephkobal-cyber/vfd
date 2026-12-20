@@ -10,9 +10,9 @@
 
 ---
 
-## Current state (updated 20 Dec 2026 12:20 UTC)
+## Current state (updated 20 Dec 2026 11:57 UTC)
 
-- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Sharper -v2 images are live in the draft (Joe approved 20 Dec). Band overflow fixed 12:20. Open (Joe, 20 Dec): industry cards to Figma + links to solution pages, setup guide to Figma + KB copy, licensing cards to Figma, missing walkthrough wizard, hero icon tooltips, pricing tabs, hero preload.**
+- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Sharper -v2 images are live in the draft (Joe approved 20 Dec). Band overflow fixed 11:57. Open (Joe, 20 Dec): industry cards to Figma + links to solution pages, setup guide to Figma + KB copy, licensing cards to Figma, missing walkthrough wizard, hero icon tooltips, pricing tabs, hero preload.**
 
 **Site:** Webflow site `67581630da28ae25cc79b080`. Custom domains last published 15 Dec 2026 21:56 UTC. The webflow.io staging domain was published 19 Dec 2026 20:40 UTC. Joe publishes; Claude never does.
 - ⚠ Don't publish to the custom domains until the cutover is done: all `/integrations/*` URLs would 404 live.
@@ -53,7 +53,7 @@
 
 ## Log
 
-### 20 Dec 2026 12:20 UTC — Teams page: band copy overflow and trust gap fixed
+### 20 Dec 2026 11:57 UTC — Teams page: band copy overflow and trust gap fixed
 - Joe saw band copy spilling below the AI, visitor-management, call-routing and video-call bands after the image swap. Cause: the fixed band height from 11:46 plus the 48px site heading wrapping to 3–4 lines.
 - Page CSS (embed `c42d8879-…`): bands use `min-height: max(50.07vw, 38rem)` (they grow with longer copy), Figma typography (36px/45 title, per-band text widths 507–598 px), 12px gaps, copy kept at the band bottom with flex.
 - Trust section: heading 18px with 12px to the paragraph (Figma 4307:5452).

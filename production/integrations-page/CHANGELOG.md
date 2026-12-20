@@ -3,7 +3,7 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
-## 20 Dec 2026 12:20 UTC: **Webflow** — MS Teams band copy overflow and trust gap
+## 20 Dec 2026 11:57 UTC: **Webflow** — MS Teams band copy overflow and trust gap
 
 - **Problem (Joe):** copy and buttons overflowed the four image bands after the 11:46 change. The fixed container height did not grow, and the global 48px H2 wrapped to 3–4 lines in the Designer width.
 - **CSS** (`teams-page-css.html`, embed `c42d8879-…`), ≥992px: container `min-height` instead of `height`; `.cc_img_section` flex column with `.cta_wrap` stretched so the copy stays at the bottom; title 36px/1.25 (Figma 36/45); text column max widths from Figma (566/507/598/561 px); button `margin-top: 0.25rem`. All widths: `.cta_text_wrap` row-gap 12px (Figma auto-layout gap 12).
