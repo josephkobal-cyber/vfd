@@ -3,6 +3,11 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 20 Dec 2026 22:25 UTC: **Webflow** — hero icon tooltips; trial and Get Started links go to Sign up
+
+- **Hero icon tooltips** (Joe): wrapper `b34ec6c8-cb5b-c6c5-d03a-7e64bc856a44` around the icon row image with 5 hover spans named Virtual Front Desk, Microsoft Teams, Microsoft Entra ID, Microsoft Azure, Microsoft Marketplace (Figma 4307:5389 tile positions). CSS-only tooltips in the page CSS embed; readback identical (44,742 chars). Image alt updated to "…and Microsoft Marketplace".
+- **Links** (Joe: "start free trial should navigate to the same link as sign up in the navbar" / "get started on the pricing cards same"): 7 links now go to `https://app.virtualfrontdesk.com/register` in a new tab: hero Start Free Trial, the 4 pricing Get Started buttons, 2 FAQ "Start a free trial" links. Book a demo links unchanged.
+
 ## 20 Dec 2026 21:51 UTC: **Webflow** — Annually tab always shows as active
 
 - Joe: "the annually tab is not active if out of scroll, fix it". In the Designer, neither tab link carried Webflow's `w--current` class, so the toggle pill showed no active tab.
