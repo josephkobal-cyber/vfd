@@ -63,7 +63,7 @@
   - New `btn_main_wrap` `f71c6acc-5378-2aa2-b8a1-94706ad4fcc5` links to `/video-reception`.
   - Same structure and classes as the "Explore Visitor Management" button: secondary, sr-only link text, aria-hidden label.
   - ⚠ The Figma band `4307:5536` has no button.
-- ⚠ Not yet seen in the Designer.
+- 19:15 UTC: Joe confirmed both in the Designer: "Both look right".
 
 ### 20 Dec 2026 18:55 UTC — Teams page: walkthrough wizard built in #overview
 - Joe: "Build walkthrough wizard". Figma section `4307:5492`, component `4344:1783`.

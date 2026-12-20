@@ -11,6 +11,7 @@ Figma entries are design only. Entries marked **Webflow** changed the Webflow si
 - **CTA:** new `btn_main_wrap` `f71c6acc-5378-2aa2-b8a1-94706ad4fcc5` in the Microsoft Teams video reception band. It reads "Explore Video reception" and links to `/video-reception`.
   - Cloned the structure of the "Explore Visitor Management" button.
   - ⚠ There's no button in Figma band `4307:5536`; Joe asked for it.
+- **Confirmed** by Joe in the Designer at 19:15 UTC.
 
 ## 20 Dec 2026 18:55 UTC: **Webflow** — walkthrough wizard in #overview
 
