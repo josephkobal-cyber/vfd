@@ -10,9 +10,9 @@
 
 ---
 
-## Current state (updated 20 Dec 2026 12:34 UTC)
+## Current state (updated 20 Dec 2026 15:49 UTC)
 
-- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Sharper -v2 images are live in the draft (Joe approved 20 Dec). Image bands fixed at 720 px tall at every width like /visitor-management (12:34), with the copy fitting inside. Open (Joe, 20 Dec): industry cards to Figma + links to solution pages, setup guide to Figma + KB copy, licensing cards to Figma, missing walkthrough wizard, hero icon tooltips, pricing tabs, hero preload.**
+- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Sharper -v2 images are live in the draft (Joe approved 20 Dec). Image bands fixed at 720 px tall at every width like /visitor-management (12:34), with the copy fitting inside. Industry cards match Figma and link to their solution pages. Open (Joe, 20 Dec): setup guide to Figma + KB copy, licensing cards to Figma, missing walkthrough wizard, hero icon tooltips, pricing tabs, hero preload.**
 
 **Site:** Webflow site `67581630da28ae25cc79b080`. Custom domains last published 15 Dec 2026 21:56 UTC. The webflow.io staging domain was published 19 Dec 2026 20:40 UTC. Joe publishes; Claude never does.
 - ⚠ Don't publish to the custom domains until the cutover is done: all `/integrations/*` URLs would 404 live.
@@ -52,6 +52,18 @@
 ---
 
 ## Log
+
+### 20 Dec 2026 15:49 UTC — Teams page: industry cards rebuilt to Figma, each links to its solution page
+- Joe: the industry section looked nothing like Figma, and each card should open its solution page.
+- Webflow `#teams-industries` (`5e025b7a-…2331bb`): the 9 cards are now Link Blocks (`card_w_img cc-4col`, `data-vr="industry-card"`) linking to /solutions/professional-offices, healthcare, public-spaces, manufacturing, coworking, hospitality, retail, government and outdoor-stations. Each has its Figma icon (Bunny SVG, lazy, 24×24) above the existing title and text. The old div cards were removed after their text was moved.
+- Page CSS (embed `c42d8879-…`), matching Figma `4307:6741`:
+  - background #EDEFF1; 50 px top and 100 px bottom padding;
+  - left-aligned 36/49 heading, 80 px above the grid;
+  - 4 columns with 16 px gaps (2 columns below 992 px, 1 below 480);
+  - white cards, 20 px radius and padding, 10 px gaps inside; 63 px #EDEFF1 icon badge;
+  - title 16 px bold black; text 14/1.5 #676767;
+  - a light hover lift and a green focus ring.
+- Checked by Chromium render at 1440, 820 and Pixel 7: every measurement matches Figma (cards 208 px tall, heading line break the same). ⚠ Cards are 324 px wide instead of 308 because of the site-wide 48 px container inset (Figma 80).
 
 ### 20 Dec 2026 12:34 UTC — Teams page: bands back to a fixed height, copy fits (third pass)
 - Joe rejected the growing band height (12:21): at wide screens the band no longer fit the viewport and the CTA needed a scroll. He asked for the /visitor-management approach.

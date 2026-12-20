@@ -3,6 +3,24 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 20 Dec 2026 15:49 UTC: **Webflow** — MS Teams industry cards to Figma, linked to solution pages
+
+- **Joe:** "this section looks nothing like in Figma / and each of those card should open the dedicated solution page".
+- **Structure:**
+  - 9 new Link Blocks in `.featires_frid` (`5e025b7a-…2331b9`), classes `card_w_img cc-4col`, `data-vr="industry-card"`, one URL each under /solutions/ (the same targets as the homepage cards).
+  - Each starts with a DOM img icon from Bunny: `virtual-front-desk-teams-icon-{briefcase, stethoscope, users, factory, building, bed, shopping-bag, landmark, residential}.svg`.
+  - The existing `.card_w_img_text_wrap` (h3 and p) was moved into each link, and the 9 old div cards were removed.
+- **CSS** (Figma `4307:6741` via metadata):
+  - Section: background #EDEFF1, padding 50/100.
+  - Heading: left, max 493 px, 36/49 bold, 80 px above the grid.
+  - Grid: 4 columns, gap 16.
+  - Cards: white, radius 20, padding 20, column with gap 10. Icon badge 63 px (24 px icon, 19.5 px padding), #EDEFF1, round.
+  - Type: title 16/22 bold #000, text 14/21 medium #676767.
+  - Hover: shadow plus a 2 px lift (off when reduced motion is on); focus-visible gets a green outline.
+  - Responsive: 2 columns below 992 px, 1 column below 480 px with a 28 px heading.
+- **Checked** in Chromium with the site CSS (section injected into staging /video-reception) at 1440, 820 and Pixel 7. Padding top 50, heading 98 px tall on 2 lines like Figma, 80 px to the grid, cards 208 px tall, gaps 16, badge 63, inner gaps 10/10, bottom 20.
+  - ⚠ Cards are 324 px wide vs 308 in Figma: the site container inset is 48 px vs 80.
+
 ## 20 Dec 2026 12:34 UTC: **Webflow** — MS Teams bands: fixed 720 px height like /visitor-management
 
 - **Joe:** the 12:21 fix made the bands too tall at wide screens, so the CTA needed a scroll. He wants the original height with the copy fitting, done the /visitor-management way.
