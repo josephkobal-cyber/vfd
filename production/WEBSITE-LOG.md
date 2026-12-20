@@ -58,6 +58,7 @@
 - Likely cause (⚠ inferred): the 18:10 CSS comment contained the text `<picture>`. Inside a style tag a browser ignores it, but the Designer's embed parser most likely read it as a tag and dropped the stylesheet.
 - Fix: the comment now says "picture element"; no `<` is left in the CSS except the style tags. Embed read back, identical to the file.
 - **Rule for next time:** never write HTML tag names with angle brackets inside CSS or JS comments in a Webflow embed.
+- 18:50 UTC: Joe confirmed in the Designer: "Hero looks right".
 
 ### 20 Dec 2026 18:25 UTC — Teams hero: Designer showed the laptop at full size
 - Joe's screenshot ("something went wrong with the hero"): in the Designer at 1626 px the laptop rendered at its natural size, with a small empty box beside it. The text column was squeezed, so the buttons stacked.

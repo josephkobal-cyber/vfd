@@ -8,6 +8,7 @@ Figma entries are design only. Entries marked **Webflow** changed the Webflow si
 - **Joe:** "Still broken". All of the page CSS was missing in the Designer, not only the hero rules.
 - **Likely cause (⚠ inferred):** a CSS comment containing `<picture>`, added at 18:10.
 - **Fix:** comment reworded with no angle brackets. The embed is identical to `teams-page-css.html`.
+- **Confirmed** by Joe in the Designer at 18:50 UTC.
 
 ## 20 Dec 2026 18:25 UTC: **Webflow** — hero poster sized in the Designer too
 
