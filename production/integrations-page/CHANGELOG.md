@@ -3,6 +3,22 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 20 Dec 2026 12:34 UTC: **Webflow** — MS Teams bands: fixed 720 px height like /visitor-management
+
+- **Joe:** the 12:21 fix made the bands too tall at wide screens, so the CTA needed a scroll. He wants the original height with the copy fitting, done the /visitor-management way.
+- **Reference:** the /visitor-management dark bands are `min-height: 720px` at every width (measured at 1280/1440/2240), with the copy at the bottom-left of the 1344 px container.
+- **CSS** (≥992px):
+  - `#vr-live/#vr-routing/#vr-workflow/#vr-ai > .img_section_heading` get `height: 45rem; min-height: 0; max-height: none; background-color: #000`.
+  - `.section_img` gets `object-fit: cover; object-position: right center`.
+  - Above 1440 px, `object-fit: contain` (centred; `#vr-ai` pinned right).
+  - Removed: container `min-height: max(50.07vw, 38rem)`, the flex column and stretch, and `.cta_text_wrap { height: auto }`.
+  - Kept: 36px titles, Figma text widths, padding-bottom 5rem, 12px gaps, chip style.
+- **Why contain above 1440:** all three tablet images have pure black edges, so the image sits on the black band without a seam. The AI photo's left edge is black and its right edge light, so it is pinned to the right edge. Nothing is cropped, unlike cover, which would cut the tablet top and bottom.
+- **Checked** (Chromium, Teams copy and images on the staging /video-reception structure):
+  - 1000, 1280, 1440, 1920, 2240 and 2560 px wide: every band 720 px tall, the copy 80 px above the bottom, 2-line titles, gaps 12/12.
+  - Pixel 7: unchanged.
+  - ⚠ Between 992 and ~1180 px the title overlaps the tablet's left edge, the same as /visitor-management at that width.
+
 ## 20 Dec 2026 12:21 UTC: **Webflow** — MS Teams bands: wide-screen overflow and copy alignment
 
 - **Problem (Joe, Designer screenshots):** copy still overflowed the video-calls band and sat in the middle of the band.

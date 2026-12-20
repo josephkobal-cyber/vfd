@@ -10,9 +10,9 @@
 
 ---
 
-## Current state (updated 20 Dec 2026 12:21 UTC)
+## Current state (updated 20 Dec 2026 12:34 UTC)
 
-- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Sharper -v2 images are live in the draft (Joe approved 20 Dec). Band overflow fixed 11:57. Open (Joe, 20 Dec): industry cards to Figma + links to solution pages, setup guide to Figma + KB copy, licensing cards to Figma, missing walkthrough wizard, hero icon tooltips, pricing tabs, hero preload.**
+- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Sharper -v2 images are live in the draft (Joe approved 20 Dec). Image bands fixed at 720 px tall at every width like /visitor-management (12:34), with the copy fitting inside. Open (Joe, 20 Dec): industry cards to Figma + links to solution pages, setup guide to Figma + KB copy, licensing cards to Figma, missing walkthrough wizard, hero icon tooltips, pricing tabs, hero preload.**
 
 **Site:** Webflow site `67581630da28ae25cc79b080`. Custom domains last published 15 Dec 2026 21:56 UTC. The webflow.io staging domain was published 19 Dec 2026 20:40 UTC. Joe publishes; Claude never does.
 - ⚠ Don't publish to the custom domains until the cutover is done: all `/integrations/*` URLs would 404 live.
@@ -52,6 +52,14 @@
 ---
 
 ## Log
+
+### 20 Dec 2026 12:34 UTC — Teams page: bands back to a fixed height, copy fits (third pass)
+- Joe rejected the growing band height (12:21): at wide screens the band no longer fit the viewport and the CTA needed a scroll. He asked for the /visitor-management approach.
+- /visitor-management measured on staging: dark band `min-height: 720px` at 1280, 1440 and 2240 px wide, copy bottom-left in the 1344 px container, product image kept inside the container.
+- Page CSS (embed `c42d8879-…`), ≥992px: the four bands are `height: 45rem` (720 px, Figma 721) with a black background. The 50vw min-height, flex stretch and `height: auto` overrides are removed. Up to 1440 px the image covers the band, pinned right. Above 1440 px it stays at its designed size (`object-fit: contain`): the tablet bands are centred, and the AI photo is pinned right so its black left edge blends in. Typography, text widths, 12px gaps, uppercase chip and left alignment are unchanged.
+- Checked by Chromium render at 1000/1280/1440/1920/2240/2560 and Pixel 7: every band is 720 px tall, the copy sits 80 px above the bottom, titles are 2 lines, nothing overflows, and the tablets and AI chat card are fully visible. Phones are unchanged.
+- ⚠ Between 992 and ~1180 px the title runs onto the tablet's left edge (the scrim keeps it readable). /visitor-management overlaps the same way at that width.
+- Call-routing band: its image has only the background pattern, which matches Figma `4307:5679`.
 
 ### 20 Dec 2026 12:21 UTC — Teams page: band overflow on wide screens fixed (second pass)
 - Joe's Designer (≈1700–2000 px wide) still showed copy spilling out of the bands, and the copy sat mid-band instead of at the left edge.

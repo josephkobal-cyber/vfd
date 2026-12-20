@@ -86,13 +86,12 @@ img.card_image.cc-no-ratio[height] { width: 100%; height: auto; }
 /* Bands: button hugs its text, heading wraps to 2 lines like Figma */
 #vr-live .cta_text_wrap > .btn_main_wrap, #vr-routing .cta_text_wrap > .btn_main_wrap, #vr-workflow .cta_text_wrap > .btn_main_wrap, #vr-ai .cta_text_wrap > .btn_main_wrap { align-self: flex-start; }
 #vr-live .cta_text_wrap > .u-max-width-32rem, #vr-routing .cta_text_wrap > .u-max-width-32rem, #vr-workflow .cta_text_wrap > .u-max-width-32rem, #vr-ai .cta_text_wrap > .u-max-width-32rem { max-width: 38rem; }
-/* Bands (Figma 4307:5536 / 5679 / 5817 / 6315, all 1440x721): 36px title on two lines in a 507-598px column, 16px text.
-   On desktop the band is at least as tall as the image aspect (min-height, so longer copy grows the band instead of overflowing).
-   max-height: none lifts the site's 60rem cap on .img_section_heading, which made the copy spill out above 1918px wide */
+/* Bands (Figma 4307:5536 / 5679 / 5817 / 6315, all 1440x721): fixed 45rem (720px) band at every width, like /visitor-management,
+   so the CTA is always in view. 36px title on two lines in a 507-598px column, 16px text, copy at the band bottom.
+   Wider than 1440px the image keeps its designed size and sits centred on black (the images have black edges), so the tablet is never cropped */
 @media screen and (min-width: 992px) {
-  #vr-live > .img_section_heading, #vr-routing > .img_section_heading, #vr-workflow > .img_section_heading, #vr-ai > .img_section_heading { height: auto; max-height: none; }
-  #vr-live > .img_section_heading > .u-container, #vr-routing > .img_section_heading > .u-container,
-  #vr-workflow > .img_section_heading > .u-container, #vr-ai > .img_section_heading > .u-container { height: auto; min-height: max(50.07vw, 38rem); }
+  #vr-live > .img_section_heading, #vr-routing > .img_section_heading, #vr-workflow > .img_section_heading, #vr-ai > .img_section_heading { height: 45rem; min-height: 0; max-height: none; background-color: #000; }
+  #vr-live .section_img, #vr-routing .section_img, #vr-workflow .section_img, #vr-ai .section_img { object-fit: cover; object-position: right center; }
   #vr-live > .img_section_heading > .cc_img_section, #vr-routing > .img_section_heading > .cc_img_section,
   #vr-workflow > .img_section_heading > .cc_img_section, #vr-ai > .img_section_heading > .cc_img_section { padding-bottom: 5rem; }
   #vr-live .cta_title h2, #vr-routing .cta_title h2, #vr-workflow .cta_title h2, #vr-ai .cta_title h2 { font-size: 2.25rem; line-height: 1.25; }
@@ -104,13 +103,10 @@ img.card_image.cc-no-ratio[height] { width: 100%; height: auto; }
   #vr-ai .cta_text_wrap > .u-max-width-32rem, #vr-ai .cta_text_wrap > .cta_text { max-width: 35.0625rem; }
   #vr-live .cta_text_wrap > .btn_main_wrap, #vr-routing .cta_text_wrap > .btn_main_wrap,
   #vr-workflow .cta_text_wrap > .btn_main_wrap, #vr-ai .cta_text_wrap > .btn_main_wrap { margin-top: 0.25rem; }
-  /* min-height gives no definite height for the 100%-tall text column, so stretch it with flex to keep the copy at the band bottom */
-  #vr-live > .img_section_heading > .cc_img_section, #vr-routing > .img_section_heading > .cc_img_section,
-  #vr-workflow > .img_section_heading > .cc_img_section, #vr-ai > .img_section_heading > .cc_img_section { display: flex; flex-direction: column; align-items: stretch; }
-  #vr-live .cc_img_section > .cta_wrap, #vr-routing .cc_img_section > .cta_wrap,
-  #vr-workflow .cc_img_section > .cta_wrap, #vr-ai .cc_img_section > .cta_wrap { flex: 1 0 auto; align-items: stretch; width: 100%; }
-  #vr-live .cta_wrap > .cta_text_wrap, #vr-routing .cta_wrap > .cta_text_wrap,
-  #vr-workflow .cta_wrap > .cta_text_wrap, #vr-ai .cta_wrap > .cta_text_wrap { height: auto; }
+}
+@media screen and (min-width: 1441px) {
+  #vr-live .section_img, #vr-routing .section_img, #vr-workflow .section_img, #vr-ai .section_img { object-fit: contain; object-position: center center; }
+  #vr-ai .section_img { object-position: right center; } /* photo: black left edge blends, light right edge stays at the screen edge */
 }
 /* Band copy stack: 12px between tag, title, text and button (Figma auto-layout gap 12) */
 #vr-live .cta_text_wrap, #vr-routing .cta_text_wrap, #vr-workflow .cta_text_wrap, #vr-ai .cta_text_wrap { row-gap: 0.75rem; }
