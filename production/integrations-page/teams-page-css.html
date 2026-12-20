@@ -205,10 +205,21 @@ img.card_image.cc-no-ratio[height] { width: 100%; height: auto; }
 #teams-pricing .card_text_home_industry, #teams-pricing .card_w_img_rich_text { color: var(--theme-dark--text, #ababab); }
 #vr-devices [data-vr="center-btn"] { display: flex; justify-content: center; margin-top: 3rem; }
 #teams-setup .teams_steps > li { margin: 0; }
+/* Page chips (Joe, 20 Dec): every chip on this page in capitals, like Figma (10px Bold, UPPER) */
+.tag_1 { text-transform: uppercase; }
+/* Pricing header (Figma 4307:6978): chip 65x26 (10px Bold, 6/12 padding), 12px gap to a one-line 36/45 Bold title, 12px gap to a 16px Medium
+   white-80% intro in a 672px column */
+#teams-pricing .section_heading_centered { row-gap: 0.75rem; margin-bottom: 0; }
+#teams-pricing .section_heading_centered > .tag_1 { margin: 0; padding: 0.375rem 0.75rem; border-radius: 2.08rem; font-size: 0.625rem; line-height: 1.4; font-weight: 700; letter-spacing: 0; }
+#teams-pricing .section_heading_centered > .section_title { width: 100%; max-width: 49.5rem; margin: 0; }
+#teams-pricing .section_heading_centered > .section_title h2 { margin: 0; font-size: 2.25rem; line-height: 1.25; font-weight: 700; letter-spacing: 0; color: #fff; }
+#teams-pricing .section_heading_centered > .section_text_centered { max-width: 42rem; margin: 0; font-size: 1rem; line-height: 1.5; font-weight: 500; color: rgba(255,255,255,0.8); }
+#teams-pricing .section_heading_centered > .section_text_centered p { margin: 0; font: inherit; color: inherit; }
+@media screen and (max-width: 479px) { #teams-pricing .section_heading_centered > .section_title h2 { font-size: 1.75rem; } }
 /* Pricing tabs (Figma 4307:6986, note "this should be a webflow tab switcher"): native Webflow Tabs, Annually / Monthly.
    Plans column 857px centred; 158x36 pill on the right edge, #0f0f0f with a #2a2a2a 1px border; current tab #15b878, 12px Bold #090909;
    other tab 12px Medium, white 80%. The prepaid note sits in the Annually pane only, so the Monthly grid keeps the same top offset. */
-#teams-pricing [data-vr="price-tabs"] { width: 100%; max-width: 53.5625rem; margin: 4.75rem auto 0; }
+#teams-pricing [data-vr="price-tabs"] { width: 100%; max-width: 53.5625rem; margin: 4rem auto 0; }
 #teams-pricing [data-vr="price-tabs"] .w-tab-menu { display: flex; gap: 0.125rem; width: max-content; margin-left: auto; padding: 0.125rem;
   border: 1px solid #2a2a2a; border-radius: 3.125rem; background-color: #0f0f0f; }
 #teams-pricing [data-vr="price-tabs"] .w-tab-link { box-sizing: border-box; min-width: 4.6875rem; padding: 0.375rem 0.75rem; border-radius: 3.125rem;
@@ -218,9 +229,9 @@ img.card_image.cc-no-ratio[height] { width: 100%; height: auto; }
 #teams-pricing [data-vr="price-tabs"] .w-tab-link.w--current { background-color: #15b878; color: #090909; font-weight: 700; }
 #teams-pricing [data-vr="price-tabs"] .w-tab-link:focus-visible { outline: 2px solid #15b878; outline-offset: 2px; }
 #teams-pricing [data-vr="price-tabs"] .w-tab-content { overflow: visible; }
-#teams-pricing [data-vr="price-tabs"] .teams_price_save { margin: 1.25rem 0 0; text-align: right; font-size: 0.75rem; line-height: 1.5; }
+#teams-pricing [data-vr="price-tabs"] .teams_price_save { margin: 0.5rem 0 0; text-align: right; font-size: 0.75rem; line-height: 1.5; }
 #teams-pricing [data-vr="price-tabs"] .alternative_comparison { margin-top: 1.5rem; }
-#teams-pricing [data-vr="price-tabs"] .w-tab-pane:nth-child(2) > .alternative_comparison { margin-top: 3.875rem; }
+#teams-pricing [data-vr="price-tabs"] .w-tab-pane:nth-child(2) > .alternative_comparison { margin-top: 3.125rem; }
 @media screen and (max-width: 767px) {
   #teams-pricing [data-vr="price-tabs"] { margin-top: 3rem; }
   #teams-pricing [data-vr="price-tabs"] .w-tab-menu { margin-right: auto; }

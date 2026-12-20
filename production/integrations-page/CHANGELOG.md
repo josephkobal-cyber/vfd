@@ -3,6 +3,24 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 20 Dec 2026 21:43 UTC: **Webflow** — pricing fixes from Joe's Designer check
+
+- **Stacked check icons (Monthly tab):** the Monthly lists still held 6 empty list items left over from the 20 Dec 21:18 rebuild. They had no height, so their CSS check icons piled up.
+  - Removed: `b1cd24c4-…1a03/1a04/1a05` and `077381ca-…53a7/53a8/53a9`.
+  - Both Monthly lists now hold the same 10 / 12 items as Annually.
+- **Toggle → note gap** (Joe: "we need smaller gap there"): the "*Save up to 20%…" note now sits 8 px under the pill (was 20 px). The Monthly grid offset is 3.125rem, so the cards start at the same height on both tabs.
+- **Pricing header vs Figma 4307:6978** (Joe: chip-to-heading gap):
+  - The shared heading class gave an 8rem bottom margin and its own spacing. Now it has a 12 px gap.
+  - Chip: 65×26, 10px Bold, 6/12 padding.
+  - Title: one line, 36/45 Bold, 792 px column.
+  - Intro: 16px Medium, white 80%, 672 px column.
+  - 64 px from the intro to the toggle, as in Figma (was 128).
+  - Mock at 1440: chip y64, title y102, intro y159, toggle y271. These are the same offsets as Figma (0/38/95/207).
+- **Chips in capitals** (Joe: "the chip text should be capital globally"): `.tag_1 { text-transform: uppercase; }` in this page's embed, so every chip on this page.
+  - ⚠ The rest of the site isn't changed: that would mean editing the shared `tag_1` class, which the house rules keep untouched unless Joe confirms.
+- Embed readback identical (41,655 chars). Comparison image: `review-2026-12-20/pricing-header-figma-vs-build.png`.
+- ⚠ The intro copy differs from Figma. Figma: "Allow Virtual Front Desk to call into Teams, connect Microsoft Entra ID, import your Teams users, check their settings and add them to a station button." Build: "The Microsoft Teams integration is included from the Professional plan. …". Not changed; Joe to choose.
+
 ## 20 Dec 2026 21:31 UTC: **Webflow** — pricing cards restyled to the Figma card design
 
 - **Figma 4307:7035 / 4307:7110** (inside section 4307:6976): an outer card with a plan label strip and a chip, then an inner #171717 panel.

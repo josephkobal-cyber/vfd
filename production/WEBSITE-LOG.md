@@ -10,9 +10,9 @@
 
 ---
 
-## Current state (updated 20 Dec 2026 21:31 UTC)
+## Current state (updated 20 Dec 2026 21:43 UTC)
 
-- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Sharper -v2 images are live in the draft (Joe approved 20 Dec). Image bands fixed at 720 px tall at every width like /visitor-management (12:34), with the copy fitting inside. Industry cards match Figma and link to their solution pages; licensing cards match Figma; the setup guide is a native Webflow slider shown as a vertical card stack with the KB step copy (17:15, footer script `teams-setup-slider.js`; 17:30 a CSS-only blurred still of the stack shows in the Designer). 17:45: icon badges no longer clip; AI band is full-bleed with the /ai-receptionist knowledge photo. 18:10: hero cover is a `<picture>`: clean laptop on desktop, call cover on phones (Joe confirmed 18:50). 18:55: the walkthrough wizard is built in #overview (white section, 4 step screens from Bunny, HTML tooltips with Back/Next/Done, footer script `teams-walkthrough.js`); Joe to check it in the Designer and Preview. 19:10: overview intro shows 2 paragraphs with Figma's gap and type; the video reception band has an "Explore Video reception" CTA to /video-reception. 20:56: the trust bar is one bordered row: intro text cell plus three logo cells (updated Figma 4307:5452; Joe confirmed). 21:18: pricing has native Webflow tabs Annually ($39/$87) / Monthly ($49/$109). 21:31: the 4 pricing cards match the Figma card design (label strip + -20% chip on Annually, inner #171717 panel, CSS check icons, footnote row). Joe to check the tabs and cards in the Designer and Preview. Open (Joe, 20 Dec): hero icon tooltips, hero preload.**
+- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Sharper -v2 images are live in the draft (Joe approved 20 Dec). Image bands fixed at 720 px tall at every width like /visitor-management (12:34), with the copy fitting inside. Industry cards match Figma and link to their solution pages; licensing cards match Figma; the setup guide is a native Webflow slider shown as a vertical card stack with the KB step copy (17:15, footer script `teams-setup-slider.js`; 17:30 a CSS-only blurred still of the stack shows in the Designer). 17:45: icon badges no longer clip; AI band is full-bleed with the /ai-receptionist knowledge photo. 18:10: hero cover is a `<picture>`: clean laptop on desktop, call cover on phones (Joe confirmed 18:50). 18:55: the walkthrough wizard is built in #overview (white section, 4 step screens from Bunny, HTML tooltips with Back/Next/Done, footer script `teams-walkthrough.js`); Joe to check it in the Designer and Preview. 19:10: overview intro shows 2 paragraphs with Figma's gap and type; the video reception band has an "Explore Video reception" CTA to /video-reception. 20:56: the trust bar is one bordered row: intro text cell plus three logo cells (updated Figma 4307:5452; Joe confirmed). 21:18: pricing has native Webflow tabs Annually ($39/$87) / Monthly ($49/$109). 21:31: the 4 pricing cards match the Figma card design (label strip + -20% chip on Annually, inner #171717 panel, CSS check icons, footnote row). 21:43: 6 empty Monthly list items removed (stacked icons), note 8 px under the toggle, pricing header matches Figma, all chips on the page in capitals. Joe to check the tabs and cards in the Designer and Preview; ⚠ pricing intro copy differs from Figma (Joe to choose). Open (Joe, 20 Dec): hero icon tooltips, hero preload.**
 
 **Site:** Webflow site `67581630da28ae25cc79b080`. Custom domains last published 15 Dec 2026 21:56 UTC. The webflow.io staging domain was published 19 Dec 2026 20:40 UTC. Joe publishes; Claude never does.
 - ⚠ Don't publish to the custom domains until the cutover is done: all `/integrations/*` URLs would 404 live.
@@ -52,6 +52,14 @@
 ---
 
 ## Log
+
+### 20 Dec 2026 21:43 UTC — MS Teams page: pricing glitch, toggle gap, header, capital chips
+- Removed 6 empty list items in the Monthly lists that showed as stacked check icons.
+- Note now 8 px under the toggle.
+- Pricing header matches Figma 4307:6978: 12 px gaps, one-line 36 px title, 64 px to the toggle.
+- Every chip on this page is uppercase. ⚠ Site-wide would mean changing the shared `tag_1` class; waiting for Joe to confirm.
+- Embed readback identical.
+- Open: ⚠ the pricing intro copy differs from Figma.
 
 ### 20 Dec 2026 21:31 UTC — MS Teams page: pricing cards restyled to Figma
 - All 4 cards (Annually + Monthly) got a `plan-head` row: the "For …" label, plus a "-20%" chip on the Annually cards only. New price blocks ("$" + number + unit, no asterisk) replace the old ones. Enterprise lists start with "Everything in Professional +".
