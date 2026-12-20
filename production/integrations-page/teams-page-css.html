@@ -96,7 +96,13 @@ img.card_image.cc-no-ratio[height] { width: 100%; height: auto; }
   #vr-ai .cta_text_wrap > .btn_main_wrap { margin-top: 1rem; }
   #vr-ai > .img_section_heading > .cc_img_section { padding-bottom: 5rem; }
 }
-@media screen and (max-width: 991px) { #vr-ai .section_img { object-position: 88% center; } }
+@media screen and (max-width: 991px) { #vr-ai .section_img { object-position: 88% center; } #vr-live .section_img, #vr-workflow .section_img { object-position: 90% center; } }
+/* All bands (Figma frames are 1440x721): on desktop the band height follows the image aspect, so the image shows at its real size (sharp) and the device is not cropped */
+@media screen and (min-width: 992px) {
+  #vr-live > .img_section_heading, #vr-routing > .img_section_heading, #vr-workflow > .img_section_heading { height: auto; }
+  #vr-live > .img_section_heading > .u-container, #vr-routing > .img_section_heading > .u-container, #vr-workflow > .img_section_heading > .u-container { height: max(50.07vw, 38rem); }
+  #vr-live > .img_section_heading > .cc_img_section, #vr-routing > .img_section_heading > .cc_img_section, #vr-workflow > .img_section_heading > .cc_img_section { padding-bottom: 5rem; }
+}
 /* ---------- Dark card sections (hardware, multi-location, setup, pricing) ---------- */
 #vr-devices .section_heading_centered { margin-bottom: 4rem; }
 #vr-devices .section_title { width: 100%; max-width: 48.75rem; }

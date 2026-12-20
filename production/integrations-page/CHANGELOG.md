@@ -3,6 +3,18 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 20 Dec 2026 11:46 UTC: **Webflow** — MS Teams sharper images swapped in (Joe: "Approve and swap all")
+
+- **Bunny:** 58 files `virtual-front-desk-teams-*-v2.webp` in `optimized/`. All 404 on the CDN and storage before upload, PUT 201 at 11:35 UTC, sha256 identical through the CDN (58/58).
+- **Webflow images** (src, srcset, sizes):
+  - Bands `b1b1b629-…`, `70fabdbd-…`, `d058248d-…`, `77662c1e-…`: 960/1440/2160/2880w, `sizes="(max-width: 991px) 233vw, (max-width: 1214px) 1214px, 100vw"` (the band is cover-cropped: 233vw on phones and tablets, a fixed 1214px between 992 and 1214px where the band height is 38rem).
+  - 12 cards: 590/786/1179w, src 786, `sizes="(max-width: 767px) 92vw, (max-width: 991px) 360px, 425px"` (card widths measured on staging: 363 px Pixel 7, 360 px at 820, 425 px at 1440+).
+  - Multi-location `2ad12065-…`, `d0c61928-…`: 624/936/1248w lossless, `sizes="(max-width: 991px) 92vw, 624px"`, width/height 1248×710 and 1248×652.
+- **CSS** (`teams-page-css.html`, embed `c42d8879-…`):
+  - ≥992px: `#vr-live`, `#vr-routing`, `#vr-workflow` bands get `height: auto`, container `height: max(50.07vw, 38rem)` and 5rem bottom padding, like `#vr-ai`. Bands are 721 px tall at 1440, as in Figma.
+  - ≤991px: `#vr-live` and `#vr-workflow` band images use `object-position: 90% center`, so the whole tablet shows on phones.
+- **Checked:** Chromium render of staging /video-reception (same band structure) with this CSS and the new files injected, at 1440 and Pixel 7. Bands 721 px at 1440 and the tablet fully in view on both. ⚠ The Teams page itself still 404s on staging (Draft), so re-check there once Draft is off.
+
 ## 20 Dec 2026 11:30 UTC: **Webflow** — MS Teams AI section, trust logos, sharper image set (staged)
 
 - **AI section** (Figma `4307:6315`, Joe: "Rebuild AI section"): new `#vr-ai` (`b47629e4-94ac-7dba-1253-551b483450e0`) after `#teams-multi-location`, structure and classes copied from /ai-receptionist.

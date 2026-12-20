@@ -10,9 +10,9 @@
 
 ---
 
-## Current state (updated 20 Dec 2026 11:30 UTC)
+## Current state (updated 20 Dec 2026 11:46 UTC)
 
-- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. AI section rebuilt and trust logos fixed (20 Dec). Open: sharper image set waits for Joe's OK (58 `-v2` WebPs staged locally, not uploaded), hero icon tooltips, pricing tabs, setup slider.**
+- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Sharper -v2 images are live in the draft (Joe approved 20 Dec). Open: hero icon tooltips, pricing tabs, setup slider, hero preload.**
 
 **Site:** Webflow site `67581630da28ae25cc79b080`. Custom domains last published 15 Dec 2026 21:56 UTC. The webflow.io staging domain was published 19 Dec 2026 20:40 UTC. Joe publishes; Claude never does.
 - ⚠ Don't publish to the custom domains until the cutover is done: all `/integrations/*` URLs would 404 live.
@@ -44,7 +44,6 @@
 
 **Open / pending**
 - Joe: publish to www when ready. Staging checked OK on 19 Dec 21:20 UTC. `/integrations/microsoft-teams` 404s until the new page is built; live currently still serves the old CMS version there.
-- MS Teams page: swap in the visuals (needs Joe's OK).
 - MS Teams page: tick "Decorative" on 2 background images (`d45e7d89-…`, `ebdd7c0d-…`).
 - MS Teams page: Playwright check after a staging publish, then link the overview Teams card.
 - Hero video: export with a transparent background and upload to Bunny `optimized/`.
@@ -53,6 +52,12 @@
 ---
 
 ## Log
+
+### 20 Dec 2026 11:46 UTC — Teams page: sharper images swapped in (Joe approved)
+- 58 `-v2` WebPs uploaded to Bunny `optimized/` (404-checked first, sha256 verified through the CDN, 58/58).
+- 18 images on `6b26f0018a4917192a1c0a34` now use them with srcset/sizes sized to how they display: 4 bands, 12 cards, 2 multi-location cards. No old file reference is left.
+- Page CSS: desktop bands now follow the Figma 1440×721 aspect (721 px tall at 1440), so the image shows at real size and the tablet isn't cropped. On phones the video-call and visitor-management bands use `object-position: 90%` so the whole tablet is in view.
+- Checked with a local render on staging /video-reception at 1440 and Pixel 7. Open: verify on the Teams page itself once Draft is off; hero icon tooltips.
 
 ### 20 Dec 2026 11:30 UTC — Teams page: AI section rebuilt, trust logos fixed, sharper images staged
 - AI section `#vr-ai` (`b47629e4-…0e0`) rebuilt from Figma `4307:6315` with the /ai-receptionist structure and 3 cards. Band height follows the 1440×721 image on desktop.
