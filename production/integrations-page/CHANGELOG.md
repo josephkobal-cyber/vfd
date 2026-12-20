@@ -3,6 +3,12 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 20 Dec 2026 22:54 UTC: **Webflow** — setup guide up/down buttons
+
+- The native slider arrows are restyled as Joe's Figma buttons (`4448:21809`): 30px, #232323, 1px #2a2a2a, 12px right of the cards, 8px gap. The slider column is now 787px, with padding-right 42px.
+- `teams-setup-slider.js` handles the arrow clicks and Enter/Space and stops at steps 1 and 5 (`data-at`, `aria-disabled`; the end button is at 50% opacity). It no longer depends on Webflow's dots, which Webflow builds as 3 or 5 depending on the width, and the dot row is hidden.
+- Phones: the buttons sit side by side at the bottom centre. Tested at 1440, 820 and Pixel 7: all PASS. Footer and embed readbacks identical (47,803 chars).
+
 ## 20 Dec 2026 22:35 UTC: **Webflow** — hero tooltips: no Designer boxes, dark theme
 
 - Empty tooltip spans showed as dashed placeholder boxes in the Designer. Replaced with 5 TextBlocks that hold the names (hidden by CSS), descendant selectors.

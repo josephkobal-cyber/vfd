@@ -8,7 +8,21 @@
   if (n < 2) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   root.setAttribute('data-stack', 'on');
-  function dots() { return root.querySelectorAll('.w-slider-dot'); }
+  // Up / down buttons = the native arrows. Clicks are caught on the way down so Webflow's own handler (which loops) never runs; the buttons stop at the first and last step, as in Figma.
+  var up = root.querySelector('.w-slider-arrow-left'), down = root.querySelector('.w-slider-arrow-right');
+  if (up) up.setAttribute('aria-label', 'Previous step');
+  if (down) down.setAttribute('aria-label', 'Next step');
+  function arrow(e) {
+    var t = e.target.closest && e.target.closest('.w-slider-arrow-left, .w-slider-arrow-right');
+    if (!t || !root.contains(t)) return;
+    if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault(); e.stopPropagation();
+    var step = t === up ? -1 : 1, next = cur + step;
+    if (next < 0 || next > n - 1) return;
+    go(next, true);
+  }
+  root.addEventListener('click', arrow, true);
+  root.addEventListener('keydown', arrow, true);
   function layout() {
     var h = slides.map(function (s) { return s.offsetHeight; });
     var stage = Math.max(584, Math.max.apply(null, h) + 2 * (GAP + 40));
@@ -24,21 +38,19 @@
       s.setAttribute('data-pos', d === 0 ? 'active' : d === -1 ? 'prev' : d === 1 ? 'next' : 'far');
       s.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
     });
+    root.setAttribute('data-at', cur === 0 ? 'first' : cur === n - 1 ? 'last' : 'mid');
+    if (up) up.setAttribute('aria-disabled', cur === 0 ? 'true' : 'false');
+    if (down) down.setAttribute('aria-disabled', cur === n - 1 ? 'true' : 'false');
   }
+  // The script owns the current step. Webflow's own dots are not used: with the slides stacked at the same x, Webflow builds 3 or 5 dots depending on the width.
   function go(i, fromUser) {
     cur = (i + n) % n;
     if (fromUser) stopped = true;
-    var dl = dots(); if (dl[cur] && !dl[cur].classList.contains('w-active')) dl[cur].click();
     layout();
   }
   slides.forEach(function (s, i) {
     s.addEventListener('click', function () { if (i !== cur) go(i, true); });
   });
-  var nav = root.querySelector('.w-slider-nav');
-  if (nav && window.MutationObserver) new MutationObserver(function () {
-    var dl = dots();
-    for (var i = 0; i < dl.length; i++) if (dl[i].classList.contains('w-active') && i !== cur) { cur = i; layout(); }
-  }).observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
   function tick() { if (inView && !hover && !stopped && !document.hidden) go(cur + 1); }
   if (!reduce) {
     root.addEventListener('mouseenter', function () { hover = true; });
