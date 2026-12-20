@@ -3,6 +3,12 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 20 Dec 2026 18:40 UTC: **Webflow** — page CSS restored in the Designer
+
+- **Joe:** "Still broken". All of the page CSS was missing in the Designer, not only the hero rules.
+- **Likely cause (⚠ inferred):** a CSS comment containing `<picture>`, added at 18:10.
+- **Fix:** comment reworded with no angle brackets. The embed is identical to `teams-page-css.html`.
+
 ## 20 Dec 2026 18:25 UTC: **Webflow** — hero poster sized in the Designer too
 
 - **Joe:** "something went wrong with the hero". The Designer showed the laptop at full size.

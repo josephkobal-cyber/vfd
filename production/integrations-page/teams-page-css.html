@@ -12,7 +12,7 @@
 #vr-hero .herro_img_wrap { top: calc(2.75rem - var(--section-space--main)); bottom: auto; justify-content: center; align-items: flex-start; }
 /* Teams hero: laptop poster (LCP image, every viewport) with the incoming-call loop on top (desktop only) */
 #vr-hero .hero_img_live, #vr-hero .hero_img_live.cc-hide { display: block; position: relative; left: 0; width: 30rem; max-width: 100%; flex: none; }
-/* Poster is a <picture>: desktop (video plays) gets the clean laptop so the Teams call visibly arrives; phones (no video) keep the call frame */
+/* Poster is a picture element: desktop (video plays) gets the clean laptop so the Teams call visibly arrives; phones (no video) keep the call frame */
 /* Descendant selectors, not >, so the Designer canvas (which can wrap DOM elements) sizes it too */
 #vr-hero [data-vr="hero-poster"] { position: relative; z-index: 1; display: block; width: 100%; pointer-events: none; }
 #vr-hero [data-vr="hero-poster"] img { display: block; width: 100%; max-width: 100%; height: auto; }
