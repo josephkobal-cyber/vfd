@@ -12,7 +12,9 @@
 #vr-hero .herro_img_wrap { top: calc(2.75rem - var(--section-space--main)); bottom: auto; justify-content: center; align-items: flex-start; }
 /* Teams hero: laptop poster (LCP image, every viewport) with the incoming-call loop on top (desktop only) */
 #vr-hero .hero_img_live, #vr-hero .hero_img_live.cc-hide { display: block; position: relative; left: 0; width: 30rem; max-width: 100%; flex: none; }
-#vr-hero .hero_img_live > img { position: relative; z-index: 1; display: block; width: 100%; height: auto; pointer-events: none; }
+/* Poster is a <picture>: desktop (video plays) gets the clean laptop so the Teams call visibly arrives; phones (no video) keep the call frame */
+#vr-hero .hero_img_live > picture { position: relative; z-index: 1; display: block; pointer-events: none; }
+#vr-hero .hero_img_live > picture > img { display: block; width: 100%; height: auto; }
 #vr-hero .teams_hero_video { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: contain;
   opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
 #vr-hero .teams_hero_video.is-playing { opacity: 1; }
@@ -20,7 +22,7 @@
 #vr-hero [data-vr="hero-logos"] { display: block; width: 13.6875rem; height: auto; margin-bottom: 0.25rem; }
 #vr-hero .hero_img_live::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 37%; z-index: 3; pointer-events: none;
   background: linear-gradient(to right, #090909 0%, rgba(9,9,9,0.6) 45%, rgba(9,9,9,0) 100%); }
-#vr-hero .hero_img_live > img, #vr-hero .teams_hero_video { mix-blend-mode: lighten; }
+#vr-hero .hero_img_live > picture, #vr-hero .teams_hero_video { mix-blend-mode: lighten; }
 @media screen and (min-width: 992px) {
   #vr-hero .hero_content_wrap { display: flex; flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 2rem; min-height: 0; }
   #vr-hero .industry_hero_text_wrap_wrap { flex: 0 1 40.25rem; width: auto; align-self: flex-end; }

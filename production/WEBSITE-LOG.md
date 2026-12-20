@@ -10,9 +10,9 @@
 
 ---
 
-## Current state (updated 20 Dec 2026 17:45 UTC)
+## Current state (updated 20 Dec 2026 18:10 UTC)
 
-- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Sharper -v2 images are live in the draft (Joe approved 20 Dec). Image bands fixed at 720 px tall at every width like /visitor-management (12:34), with the copy fitting inside. Industry cards match Figma and link to their solution pages; licensing cards match Figma; the setup guide is a native Webflow slider shown as a vertical card stack with the KB step copy (17:15, footer script `teams-setup-slider.js`; 17:30 a CSS-only blurred still of the stack shows in the Designer). 17:45: icon badges no longer clip; AI band is full-bleed with the /ai-receptionist knowledge photo. Open (Joe, 20 Dec): OK for the clean hero cover (staged, not uploaded) and how phones should look, walkthrough wizard, hero icon tooltips, pricing tabs, hero preload.**
+- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Sharper -v2 images are live in the draft (Joe approved 20 Dec). Image bands fixed at 720 px tall at every width like /visitor-management (12:34), with the copy fitting inside. Industry cards match Figma and link to their solution pages; licensing cards match Figma; the setup guide is a native Webflow slider shown as a vertical card stack with the KB step copy (17:15, footer script `teams-setup-slider.js`; 17:30 a CSS-only blurred still of the stack shows in the Designer). 17:45: icon badges no longer clip; AI band is full-bleed with the /ai-receptionist knowledge photo. 18:10: hero cover is a `<picture>`: clean laptop on desktop, call cover on phones. Open (Joe, 20 Dec): walkthrough wizard, hero icon tooltips, pricing tabs, hero preload.**
 
 **Site:** Webflow site `67581630da28ae25cc79b080`. Custom domains last published 15 Dec 2026 21:56 UTC. The webflow.io staging domain was published 19 Dec 2026 20:40 UTC. Joe publishes; Claude never does.
 - ⚠ Don't publish to the custom domains until the cutover is done: all `/integrations/*` URLs would 404 live.
@@ -52,6 +52,16 @@
 ---
 
 ## Log
+
+### 20 Dec 2026 18:10 UTC — Teams page: clean hero cover on desktop, call cover kept on phones
+- Joe: "Clean on desktop only".
+- Bunny: `optimized/virtual-front-desk-teams-hero-laptop-clean-v2{,-960,-640}.webp` (1228/960/640 wide, q90). 404 checked on storage and the CDN, PUT 201 at 18:03 UTC, sha256 3/3 through the CDN.
+- Webflow: the poster img `4e904d6e-…2300` now sits inside a new DOM `<picture data-vr="hero-poster">` (`cba6917e-37d6-e6d3-66a6-04eb6c1b98bf`), in `hero_img_live` `…22ff`.
+  - Its first child is a DOM `<source media="(min-width: 992px)">` (`1a5fc976-ace7-1447-2092-d9ef92ee91a4`) with the clean srcset, sizes 38.375rem.
+  - The img is unchanged (call cover, eager, fetchpriority high), so phones and tablets (≤991, where the video is hidden) keep the cover with the call.
+- Page CSS: the poster rules moved from `.hero_img_live > img` to `> picture`; `mix-blend-mode: lighten` is now on the picture. Embed read back, identical to the file.
+- Checked locally (Chromium): 1440 loads only the clean file; 820 and Pixel 7 load only the call cover. One image per viewport, same 1228×1136 box, so CLS is unchanged.
+- ⚠ Designer snapshot tool still fails (`status:false`). ⚠ Not yet checked on staging that Webflow writes the DOM `<source>` tag cleanly (it's a void element).
 
 ### 20 Dec 2026 17:45 UTC — Teams page: icon badges no longer clip, AI band full-bleed, clean hero cover staged
 - **Cropped icons** (Joe: "the icons in this section are cropped", then "icons are still cropped"):

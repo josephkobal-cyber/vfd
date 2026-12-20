@@ -3,6 +3,16 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 20 Dec 2026 18:10 UTC: **Webflow** — hero cover: clean laptop on desktop, call frame on phones
+
+- **Joe:** "Clean on desktop only". The video plays only at ≥992 px, so phones keep the frame that shows the Teams call.
+- **Bunny:** `virtual-front-desk-teams-hero-laptop-clean-v2{,-960,-640}.webp`. 404 checked first, PUT 201 at 18:03 UTC, sha256 verified through the CDN.
+- **Webflow:** new DOM `<picture data-vr="hero-poster">` (`cba6917e-…98bf`) in `hero_img_live`, with:
+  - a DOM `<source media="(min-width: 992px)" sizes="38.375rem">` (`1a5fc976-…91a4`) carrying the clean srcset;
+  - the existing img (`4e904d6e-…2300`) moved inside, unchanged.
+- **CSS:** the poster rules target `> picture` instead of `> img`. The embed is identical to `teams-page-css.html`.
+- **Check:** Chromium loads one file per viewport (1440 → clean; 820 and Pixel 7 → call cover). Comparison: `review-2026-12-20/hero-cover-desktop-vs-phone.png`.
+
 ## 20 Dec 2026 17:45 UTC: **Webflow** — icon badges, AI band full-bleed, clean hero cover staged
 
 - **Icon badges** (Joe: "the icons in this section are cropped" / "icons are still cropped"):
