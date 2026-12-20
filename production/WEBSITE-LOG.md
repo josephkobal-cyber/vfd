@@ -10,9 +10,9 @@
 
 ---
 
-## Current state (updated 20 Dec 2026 15:54 UTC)
+## Current state (updated 20 Dec 2026 17:15 UTC)
 
-- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Sharper -v2 images are live in the draft (Joe approved 20 Dec). Image bands fixed at 720 px tall at every width like /visitor-management (12:34), with the copy fitting inside. Industry cards match Figma and link to their solution pages; licensing cards match Figma. Open (Joe, 20 Dec): setup guide to Figma + KB copy, missing walkthrough wizard, hero icon tooltips, pricing tabs, hero preload.**
+- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Sharper -v2 images are live in the draft (Joe approved 20 Dec). Image bands fixed at 720 px tall at every width like /visitor-management (12:34), with the copy fitting inside. Industry cards match Figma and link to their solution pages; licensing cards match Figma; the setup guide is a native Webflow slider shown as a vertical card stack with the KB step copy (17:15, footer script `teams-setup-slider.js`). Open (Joe, 20 Dec): missing walkthrough wizard, hero icon tooltips, pricing tabs, hero preload.**
 
 **Site:** Webflow site `67581630da28ae25cc79b080`. Custom domains last published 15 Dec 2026 21:56 UTC. The webflow.io staging domain was published 19 Dec 2026 20:40 UTC. Joe publishes; Claude never does.
 - ⚠ Don't publish to the custom domains until the cutover is done: all `/integrations/*` URLs would 404 live.
@@ -52,6 +52,21 @@
 ---
 
 ## Log
+
+### 20 Dec 2026 17:15 UTC — Teams page: setup guide rebuilt to Figma as a native Webflow slider
+- Joe: the setup guide did not match Figma `4307:6860`; his annotation on `4307:6867` asks for "native webflow slider + custom code to make the cards switch"; step copy from the KB article.
+- Webflow `#teams-setup` (`e489530c-…defbd17`):
+  - new wrapper `[data-vr="setup-grid"]` (`a7587198-…`) holding the existing heading block (moved in, copy unchanged) and a native Slider `[data-vr="setup-slider"]` (`33c9ff68-…839`) with 5 slides;
+  - each slide holds a card: green "0N" pill, h3 "Step N. …", bullet list with the KB copy (Enterprise Voice and the Step 4 setting names in bold);
+  - the old `ol.teams_steps` (`…defbd0c`) and the "Read the full setup guide" button (`…defbd15`) are hidden, not deleted (neither is in Figma ⚠).
+- Page CSS (embed `c42d8879-…`): copy column left (chip, 36/45 heading on 3 lines, 16/24 text); card stack right in a 584 px stage. Card #171717, 1 px border, radius 20, padding 20; 8 px green bullet dots. The previous and next cards sit 24 px above and below, blurred and faded. Black background, 100 px padding.
+- Page footer code: new script (`production/integrations-page/teams-setup-slider.js`) after the accordion script.
+  - It stacks the slides vertically and centres the active card.
+  - Clicking a blurred card opens that step; Webflow's dots stay in sync.
+  - Autoplay every 6 s while in view, paused on hover or focus. It stops after the first click and is off with reduced motion.
+- Checked locally (Playwright, slider markup on staging /video-reception): matches Figma at 1440 (section 784, chip y264, heading y302, card y255 vs 256). 820 and Pixel 7 stack the copy above the cards; card switching and dot sync work.
+- ⚠ Not verifiable until Draft is off: the published slider markup and the Webflow runtime on the real page. The 32 px container inset vs Figma 80 is a site-wide difference.
+- Open: walkthrough wizard, hero icon tooltips, pricing tabs, hero preload.
 
 ### 20 Dec 2026 15:54 UTC — Teams page: licensing cards matched to Figma
 - Joe: the licensing section did not match Figma `4307:6925` (centered 3-column cards without icons).

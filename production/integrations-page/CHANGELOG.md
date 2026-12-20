@@ -3,6 +3,46 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 20 Dec 2026 17:15 UTC: **Webflow** — MS Teams setup guide to Figma (native slider + custom code)
+
+- **Joe:** "this section also looks not like in Figma, and also please read my Figma annotation to this section, how it should work / and the copy for the steps please grab from the Knowledge base article". Annotation on `4307:6867`: "use native webflow slider + custom code to make the cards switch".
+- **Structure:**
+  - Wrapper `[data-vr="setup-grid"]` (`a7587198-7c91-4c73-66f0-ae4555e2679e`) holds:
+    - the existing heading block, moved in unchanged;
+    - a native Slider `[data-vr="setup-slider"]` (`33c9ff68-e2c6-0a93-99ec-995e21463839`).
+  - The MCP has no "add slide" action. The extra slides came from 3 temporary sliders, whose slides were moved in; the temporary sliders were then removed.
+  - Slides `…383b`, `…383c`, `6fb761bf-…7e0`, `1263a469-…75b`, `3c15e5d5-…367`. Each has a card `[data-vr="setup-card"]`:
+    - pill `[data-vr="setup-num"]`;
+    - h3 `[data-vr="setup-title"]`;
+    - native List `[data-vr="setup-list"]`.
+  - Hidden, not deleted:
+    - old `ol.teams_steps` `e489530c-…defbd0c`;
+    - button `…defbd15` (not in Figma ⚠).
+- **Copy:** steps 1–5 from help.virtualfrontdesk.com/en/article/ms-teams-integration-for-video-calls-call-queue-auto-attendant, word for word. Bold text:
+  - "Enterprise Voice" (as in Figma);
+  - the four Step 4 setting names.
+- **CSS** (Figma `4307:6860`, read through the Plugin API):
+  - Copy column: 420 px; chip 10 px bold uppercase on #15B878; H2 36/45 bold, letter-spacing 0, 3 lines; text 16/24 at 80% white.
+  - Stage: 745 × 584; cards #171717, 1 px rgba(213,215,217,.1), radius 20, padding 20, gap 12.
+  - Card header: pill 31×23 (10 px bold, padding 4/10); title 18 px SemiBold.
+  - List: padding 20/66/8/20; bullets 16/24 with an 8 px #15B878 dot, 12 px gap.
+  - Neighbour cards: 24 px apart, blur(2px), opacity .55, with a top and bottom fade mask.
+  - Section: black, padding 100/100.
+  - At 991 px and below, the copy stacks above the cards.
+  - Webflow's inline slide transform, visibility and opacity are overridden with `!important`.
+- **Script** (page footer code, after the accordion script; source `teams-setup-slider.js`):
+  - positions slides from their measured heights and sets the stage to max(584, tallest card + 128);
+  - clicking a neighbour opens it, and clicks the matching Webflow dot so the native state stays in sync;
+  - a MutationObserver follows dot changes from keyboard or swipe;
+  - autoplay every 6 s only while 50% in view, paused on hover or focus, stopped after a click, off with reduced motion.
+- **Checks** (Playwright with the slider markup mounted on staging /video-reception):
+  - 1440: section 784 (Figma 784), chip y264 (264), H2 y302 3 lines (302), active card y255 (256).
+  - Clicking switches the cards and the dots follow (dot 1 active after the click).
+  - 820 and Pixel 7: stacked, no overflow; the ACS ID wraps.
+  - Comparison images were sent to Joe.
+- ⚠ The cards sit 32 px wider than Figma on each side, because of the site's 48 px container inset (same as the other sections).
+- ⚠ Webflow slider behaviour on the published page (inline styles, aria-hidden) is verified only on staging with injected markup; re-check once Draft is off.
+
 ## 20 Dec 2026 15:54 UTC: **Webflow** — MS Teams licensing cards to Figma
 
 - **Joe:** "also not matching the Figma" (the licensing section was centered, without icons).
