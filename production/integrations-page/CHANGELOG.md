@@ -3,6 +3,11 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 20 Dec 2026 22:35 UTC: **Webflow** — hero tooltips: no Designer boxes, dark theme
+
+- Empty tooltip spans showed as dashed placeholder boxes in the Designer. Replaced with 5 TextBlocks that hold the names (hidden by CSS), descendant selectors.
+- Tooltip restyled dark (Joe): #171717, white text, 1px #2a2a2a border and arrow. Embed readback identical (45,175 chars). ⚠ Joe to confirm in the Designer.
+
 ## 20 Dec 2026 22:26 UTC: **Webflow** — OG images on all integration pages checked (no change)
 
 - Joe asked for the Bunny OG images on every integration page. All 13 pages (overview + 12) already have their own `https://cdn.virtualfrontdesk.com/open%20graph%20images/…` image in page settings; all 12 integration files return 200 image/png, and staging outputs them as og:image. Live www shows them after Joe's next custom-domain publish.
