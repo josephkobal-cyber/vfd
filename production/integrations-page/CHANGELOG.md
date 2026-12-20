@@ -3,6 +3,15 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 20 Dec 2026 21:51 UTC: **Webflow** — Annually tab always shows as active
+
+- Joe: "the annually tab is not active if out of scroll, fix it". In the Designer, neither tab link carried Webflow's `w--current` class, so the toggle pill showed no active tab.
+- Page CSS fallback (embed `c42d8879-159b-4fa5-b6dd-116859b8b38d`), right after the `.w-tab-link.w--current` rule:
+  - If no link in the menu has `w--current`, the first link (Annually) gets the green active style.
+  - The active style also follows the pane that has `w--tab-active` (pane 1 → Annually, pane 2 → Monthly).
+- Local mock: default, current class removed, nothing set, and Monthly clicked all PASS. Embed readback identical (42,215 chars).
+- ⚠ The Tabs element's default tab isn't readable through the API. If the canvas still opens with no pane visible, set it to Tab 1 in the Designer's Tabs settings.
+
 ## 20 Dec 2026 21:43 UTC: **Webflow** — pricing fixes from Joe's Designer check
 
 - **Stacked check icons (Monthly tab):** the Monthly lists still held 6 empty list items left over from the 20 Dec 21:18 rebuild. They had no height, so their CSS check icons piled up.

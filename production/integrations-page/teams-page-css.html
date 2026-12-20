@@ -227,6 +227,11 @@ img.card_image.cc-no-ratio[height] { width: 100%; height: auto; }
   transition: background-color 0.2s ease, color 0.2s ease; }
 #teams-pricing [data-vr="price-tabs"] .w-tab-link:hover { color: #fff; }
 #teams-pricing [data-vr="price-tabs"] .w-tab-link.w--current { background-color: #15b878; color: #090909; font-weight: 700; }
+/* Annually always shows as the active tab when no link carries w--current yet (Designer canvas, before Webflow's tabs script runs),
+   and the highlight follows the visible pane */
+#teams-pricing [data-vr="price-tabs"] .w-tab-menu:not(:has(.w--current)) .w-tab-link:first-child,
+#teams-pricing [data-vr="price-tabs"]:has(.w-tab-pane:nth-child(1).w--tab-active) .w-tab-link:nth-child(1),
+#teams-pricing [data-vr="price-tabs"]:has(.w-tab-pane:nth-child(2).w--tab-active) .w-tab-link:nth-child(2) { background-color: #15b878; color: #090909; font-weight: 700; }
 #teams-pricing [data-vr="price-tabs"] .w-tab-link:focus-visible { outline: 2px solid #15b878; outline-offset: 2px; }
 #teams-pricing [data-vr="price-tabs"] .w-tab-content { overflow: visible; }
 #teams-pricing [data-vr="price-tabs"] .teams_price_save { margin: 0.5rem 0 0; text-align: right; font-size: 0.75rem; line-height: 1.5; }
