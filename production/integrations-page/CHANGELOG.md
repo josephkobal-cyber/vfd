@@ -3,6 +3,15 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 20 Dec 2026 19:10 UTC: **Webflow** — overview intro paragraphs, video band CTA
+
+- **Intro** (`866613ce-…24e1c`, 2 paragraphs):
+  - Page CSS now matches Figma `4307:5497`: max-width 34.125rem, 18px/1.5, weight 400, #3d3f41, and 1.6875rem (one empty line) between the paragraphs.
+  - The global classes are unchanged. The embed readback is identical.
+- **CTA:** new `btn_main_wrap` `f71c6acc-5378-2aa2-b8a1-94706ad4fcc5` in the Microsoft Teams video reception band. It reads "Explore Video reception" and links to `/video-reception`.
+  - Cloned the structure of the "Explore Visitor Management" button.
+  - ⚠ There's no button in Figma band `4307:5536`; Joe asked for it.
+
 ## 20 Dec 2026 18:55 UTC: **Webflow** — walkthrough wizard in #overview
 
 - **Bunny (18:34 UTC):** 16 WebPs `virtual-front-desk-teams-walkthrough-step-{1..4}-{960,1440,1920,2564}.webp`, exported at 2× from Figma frame `4428:1515` (tooltips hidden). 404-checked, PUT 201 ×16, sha256 16/16.

@@ -10,9 +10,9 @@
 
 ---
 
-## Current state (updated 20 Dec 2026 18:55 UTC)
+## Current state (updated 20 Dec 2026 19:10 UTC)
 
-- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Sharper -v2 images are live in the draft (Joe approved 20 Dec). Image bands fixed at 720 px tall at every width like /visitor-management (12:34), with the copy fitting inside. Industry cards match Figma and link to their solution pages; licensing cards match Figma; the setup guide is a native Webflow slider shown as a vertical card stack with the KB step copy (17:15, footer script `teams-setup-slider.js`; 17:30 a CSS-only blurred still of the stack shows in the Designer). 17:45: icon badges no longer clip; AI band is full-bleed with the /ai-receptionist knowledge photo. 18:10: hero cover is a `<picture>`: clean laptop on desktop, call cover on phones (Joe confirmed 18:50). 18:55: the walkthrough wizard is built in #overview (white section, 4 step screens from Bunny, HTML tooltips with Back/Next/Done, footer script `teams-walkthrough.js`); Joe to check it in the Designer and Preview. Open (Joe, 20 Dec): hero icon tooltips, pricing tabs, hero preload.**
+- **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is still Draft → 404 on staging until Draft is off. Sharper -v2 images are live in the draft (Joe approved 20 Dec). Image bands fixed at 720 px tall at every width like /visitor-management (12:34), with the copy fitting inside. Industry cards match Figma and link to their solution pages; licensing cards match Figma; the setup guide is a native Webflow slider shown as a vertical card stack with the KB step copy (17:15, footer script `teams-setup-slider.js`; 17:30 a CSS-only blurred still of the stack shows in the Designer). 17:45: icon badges no longer clip; AI band is full-bleed with the /ai-receptionist knowledge photo. 18:10: hero cover is a `<picture>`: clean laptop on desktop, call cover on phones (Joe confirmed 18:50). 18:55: the walkthrough wizard is built in #overview (white section, 4 step screens from Bunny, HTML tooltips with Back/Next/Done, footer script `teams-walkthrough.js`); Joe to check it in the Designer and Preview. 19:10: overview intro shows 2 paragraphs with Figma's gap and type; the video reception band has an "Explore Video reception" CTA to /video-reception. Open (Joe, 20 Dec): hero icon tooltips, pricing tabs, hero preload.**
 
 **Site:** Webflow site `67581630da28ae25cc79b080`. Custom domains last published 15 Dec 2026 21:56 UTC. The webflow.io staging domain was published 19 Dec 2026 20:40 UTC. Joe publishes; Claude never does.
 - ⚠ Don't publish to the custom domains until the cutover is done: all `/integrations/*` URLs would 404 live.
@@ -52,6 +52,18 @@
 ---
 
 ## Log
+
+### 20 Dec 2026 19:10 UTC — Teams page: overview intro split like Figma, video band CTA
+- **Intro text** (Joe: "two separate text elements like in Figma"):
+  - Webflow already had 2 Paragraph elements, but they showed no gap.
+  - Figma `4307:5497` has one empty line between them, 18px Manrope Regular at 150%, #3d3f41, in a 546px column.
+  - Matched with page-scoped CSS on `#overview .section_head_wrap > .section_text` (paragraph gap 1.6875rem). Embed readback is identical.
+  - Local mock: 546 px wide, 400 weight, 27 px gap.
+- **CTA "Explore Video reception"** (Joe): added to the Microsoft Teams video reception band (`cta_text_wrap` `c7101e89-…6001`).
+  - New `btn_main_wrap` `f71c6acc-5378-2aa2-b8a1-94706ad4fcc5` links to `/video-reception`.
+  - Same structure and classes as the "Explore Visitor Management" button: secondary, sr-only link text, aria-hidden label.
+  - ⚠ The Figma band `4307:5536` has no button.
+- ⚠ Not yet seen in the Designer.
 
 ### 20 Dec 2026 18:55 UTC — Teams page: walkthrough wizard built in #overview
 - Joe: "Build walkthrough wizard". Figma section `4307:5492`, component `4344:1783`.

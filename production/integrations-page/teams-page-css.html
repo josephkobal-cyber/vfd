@@ -265,6 +265,10 @@ img.card_image.cc-no-ratio[height] { width: 100%; height: auto; }
    teams-walkthrough.js sets data-wz="on" and moves .is-active. Without the script (Designer), step 1 shows. ---------- */
 /* Joe, 20 Dec: the section is white on this page so the grey wizard panel stands out (the shared section_light_contrast class stays grey elsewhere) */
 #overview.section_light_contrast { background-color: #fff; }
+/* Intro text (Figma 4307:5497): two paragraphs with one empty line between, 18px Regular, 150%, #3d3f41, 546px column */
+#overview .section_head_wrap > .section_text { max-width: 34.125rem; font-size: 1.125rem; line-height: 1.5; font-weight: 400; color: #3d3f41; }
+#overview .section_head_wrap > .section_text p { margin: 0; font: inherit; color: inherit; }
+#overview .section_head_wrap > .section_text p + p { margin-top: 1.6875rem; }
 #overview [data-vr="wz"] { position: relative; margin-top: 6.25rem; }
 #overview [data-vr="wz-stage"] { position: relative; aspect-ratio: 1282 / 671; border-radius: 1.125rem; overflow: hidden; background-color: #edeff1; }
 #overview [data-vr="wz-img"] { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 0; transition: opacity .3s ease; }
