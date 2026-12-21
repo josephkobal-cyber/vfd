@@ -10,7 +10,9 @@
 
 ---
 
-## Current state (updated 21 Dec 2026 19:25 UTC)
+## Current state (updated 21 Dec 2026 19:46 UTC)
+
+- **Setup Finder redesign (Figma only, 19:46 UTC):** all 25 screens of the current prototype are on page "↳ Setup finder (UX)" (`4454:21839`), in order and labelled, ready for Joe's UX/UI redesign for Jeff.
 
 - **Pricing card type (19:25 UTC, not published), MS Teams page and /pricing:** plan titles 30 px, subtitles 16 px, feature list items 14 px (Joe). ⚠ Joe to check in the Designer.
 
@@ -72,6 +74,15 @@
 ---
 
 ## Log
+
+### 21 Dec 2026 19:46 UTC — Setup Finder V5 prototype: every screen in Figma (no site change)
+
+- Clicked through Joe's prototype (claude.ai/artifact/LdLuXxS2LPX1s6HUmxJatp) at 1440×900, choosing the first option at each question, and put 25 labelled screenshots on Figma page "↳ Setup finder (UX)" (`4454:21839`), board `4491:2`. This is the starting point for Joe's UX/UI redesign for Jeff.
+  - Part 1: steps 01–09 (welcome, 6 questions, interstitial, loading).
+  - Part 2: steps 10–19, the 10 demo scenes.
+  - Part 3: steps 20–25: the full-length results page (1440×2326) plus copy link, station stepper, Learn more popup, email validation error, and "No thanks, just browsing".
+- Not a screen in the prototype: "Ask any question now" opens setup.virtualfrontdesk.com. "Email me my demo" with valid details redirects to the demo booking link.
+- Open: other answer branches (e.g. the Teams question path) and phone width weren't captured. Joe to say if he needs them.
 
 ### 21 Dec 2026 19:25 UTC — Pricing cards: 30 / 16 / 14 px type on the Teams page and /pricing
 
