@@ -2,6 +2,10 @@
 
 Webflow page `675dbe2fdf9032dc756b426d`. Newest first. Nothing here is published; Joe publishes.
 
+## 21 Dec 2026 21:19 UTC: **Webflow** — Enterprise is the featured (popular) plan
+
+- `data-plan="featured"` moved from both Professional cards to both Enterprise cards; the "Popular" chip moved to the Enterprise head (Annually). CSS comment updated, rules unchanged. Matches the MS Teams page. Not published.
+
 ## 21 Dec 2026 19:25 UTC: **Webflow**: plan card type matches the Teams page (Joe)
 
 - Embed `76696481-…` (`pricing-cards-css.html`): plan title 36 → 30 px at every width (32 px phone override removed), subtitle 18 → 16 px, feature list items 16 → 14 px. Readback identical. AI add-on card unchanged (own styles).

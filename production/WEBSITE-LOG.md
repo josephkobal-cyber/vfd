@@ -10,7 +10,7 @@
 
 ---
 
-## Current state (updated 21 Dec 2026 21:00 UTC)
+## Current state (updated 21 Dec 2026 21:19 UTC)
 
 - **Teams Displays card image (20:16 UTC, not published), MS Teams page and homepage:** both now show the ThinkSmart "Welcome to Acme Inc." image from Figma (`4489:37415`), Bunny `optimized/ms-teams-display-v2.webp`. /video-reception too; the card copy on the homepage and /video-reception now matches the Teams page (20:20 UTC). Joe publishes.
 
@@ -18,7 +18,7 @@
 
 - **Pricing card type (19:25 UTC, not published), MS Teams page and /pricing:** plan titles 30 px, subtitles 16 px, feature list items 14 px (Joe). ⚠ Joe to check in the Designer.
 
-- **MS Teams page pricing (19:02 UTC, not published):** Enterprise is now the green highlighted card on both tabs (Jeff: most popular plan); Professional is dark. The Enterprise chip reads "Popular" and Professional's "-20%" chip is gone (edited in the Designer, not by Claude). ⚠ Figma and /pricing still highlight Professional.
+- **MS Teams page pricing (19:02 UTC, not published):** Enterprise is now the green highlighted card on both tabs (Jeff: most popular plan); Professional is dark. The Enterprise chip reads "Popular" and Professional's "-20%" chip is gone (edited in the Designer, not by Claude). /pricing matches since 21:19 UTC (Enterprise green + "Popular" chip). ⚠ Figma still highlights Professional.
 
 - **Pricing research for Jeff (18:10 UTC, no site change):** Claude Doc "VFD pricing page: competitor gaps and AI readiness" (https://claude.ai/artifact/WN8GQoQwgjv9TmSCjJnBTS). Compares /pricing with Envoy, Greetly, The Receptionist, Sine, Teamgo and ALICE, and tests 9 buying questions in AI search. Main fixes: publish the 12-FAQ update; resolve the "Annually" tab vs the KB's "no annual discount"; one name for the AI add-on; get Software Advice / Capterra CA listings updated. Joe to share the doc with Jeff.
 
@@ -76,6 +76,13 @@
 ---
 
 ## Log
+
+### 21 Dec 2026 21:19 UTC — /pricing: Enterprise is the popular (green) plan
+
+- Joe: "on /pricing page make the popular the enterprise plan".
+- `data-plan="featured"` moved from the Professional cards (`a7387ef0-…d995` Annually, `40c22d7a-…9d37` Monthly) to the Enterprise cards (`a7387ef0-…d9cb`, `40c22d7a-…9d6d`). The "Popular" chip `a7387ef0-…d99b` moved to the Enterprise plan head `a7387ef0-…d9cc` (Annually; Monthly had no chip before, and still has none).
+- CSS embed `76696481-…`: comment only (rules key off the attribute). Readback identical to `production/pricing-page/pricing-cards-css.html` (8,036 chars).
+- Checked by applying the same change to staging /pricing in Playwright (1440 both tabs, Pixel 7): Enterprise green, black "Popular" chip, Professional dark. Not published.
 
 ### 21 Dec 2026 21:00 UTC — Teams Displays card copy matches the MS Teams page (homepage, /video-reception)
 
