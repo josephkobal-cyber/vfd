@@ -2,6 +2,10 @@
 
 Webflow page `675dbe2fdf9032dc756b426d`. Newest first. Nothing here is published; Joe publishes.
 
+## 21 Dec 2026 21:53 UTC: **Webflow** — Enterprise label "For multiple locations"
+
+- Was "For multi-location organizations", which hit the "Popular" chip. Changed on both tabs of /pricing and the MS Teams page; fits on one line down to 360 px. Not published.
+
 ## 21 Dec 2026 21:19 UTC: **Webflow** — Enterprise is the featured (popular) plan
 
 - `data-plan="featured"` moved from both Professional cards to both Enterprise cards; the "Popular" chip moved to the Enterprise head (Annually). CSS comment updated, rules unchanged. Matches the MS Teams page. Not published.

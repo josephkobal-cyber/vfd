@@ -10,7 +10,7 @@
 
 ---
 
-## Current state (updated 21 Dec 2026 21:19 UTC)
+## Current state (updated 21 Dec 2026 21:53 UTC)
 
 - **Teams Displays card image (20:16 UTC, not published), MS Teams page and homepage:** both now show the ThinkSmart "Welcome to Acme Inc." image from Figma (`4489:37415`), Bunny `optimized/ms-teams-display-v2.webp`. /video-reception too; the card copy on the homepage and /video-reception now matches the Teams page (20:20 UTC). Joe publishes.
 
@@ -76,6 +76,13 @@
 ---
 
 ## Log
+
+### 21 Dec 2026 21:53 UTC — Enterprise label shortened: "For multiple locations" (/pricing + MS Teams page)
+
+- Joe: "need shorter For..." (the label collided with the "Popular" chip).
+- "For multi-location organizations" → "For multiple locations" on all 4 Enterprise cards: /pricing `a7ffe594-…17d8` (Annually), `b5eea18f-…aa6b` (Monthly); Teams page `22000d94-…5773`, `9e944219-…d54a`. Read back: new text on all 4, old text gone.
+- Fit check (Playwright, /pricing with the change applied): one line at 1440/1280/1100/1024/992/991/768/412/360; smallest gap to the chip 34 px at 992. Not published.
+- Open: the Figma pricing cards still use the old label.
 
 ### 21 Dec 2026 21:19 UTC — /pricing: Enterprise is the popular (green) plan
 
