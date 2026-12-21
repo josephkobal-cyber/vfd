@@ -2,6 +2,14 @@
 
 Webflow page `675dbe2fdf9032dc756b426d`. Newest first. Nothing here is published; Joe publishes.
 
+## 21 Dec 2026 13:20 UTC: **Webflow**: client stories slider: title, arrows, 5-dot window, live counter
+
+- H2 "Stories from the front desk" over the grey subtitle (`client_reviews_titles` wrapper).
+- Arrows: 32 px square buttons bottom right (`.left-arrow-2.cc_stories` / `.right-arrow-2.cc_stories`). Chevrons centred with `u-margin-trim-off` (the global margin-trim rule had cancelled the icon's `margin:auto`).
+- Dots: 5 visible (`.slider-dots.cc_stories` 3.75rem, overflow hidden). The strip slides with the active dot; at the last card the active dot is the right-most one.
+- Counter: the script writes the card count into "16 stories to read".
+- Embed `414ec69f-…` now holds the equalizer plus `client-slider-loop.js` (dot-sync script removed). Same on the homepage footer; homepage card cloning removed. Read back after writing.
+
 ## 21 Dec 2026 12:16 UTC: **Webflow**: client stories slider loops endlessly
 
 - Problem: after the last card the row showed 2 cards and then blank space before it jumped back to the first card.

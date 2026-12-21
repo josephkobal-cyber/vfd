@@ -10,9 +10,13 @@
 
 ---
 
-## Current state (updated 21 Dec 2026 12:16 UTC)
+## Current state (updated 21 Dec 2026 13:20 UTC)
 
-- **Client stories slider loops endlessly (12:16 UTC, not published):** on /pricing, after the last card ("SpacePlus") came 2 cards and then blank space. A ring script now follows the last card with the first cards again, forwards and backwards. It is on /pricing (section embed `414ec69f-…`) and the homepage (page footer code). Source: `production/pricing-page/client-slider-loop.js`. Joe to publish and check.
+- **Integrations links shown again (13:20 UTC, not published):** header mega-menu row, mobile Product dropdown item and footer link are visible again (Joe: "we are ready to launch those pages"). They link to the overview page `6b19ccb2…` (/integrations). ⚠ www /integrations still returns 404 until Joe publishes to the custom domains.
+
+- **Client stories slider redesign (13:20 UTC, not published), /pricing and homepage:** H2 title "Stories from the front desk" over the grey subtitle; 2 square arrow buttons bottom right (chevrons centred in the Designer too, via `u-margin-trim-off`); a 5-dot window bottom left that slides with the active dot (Joe's spec); "16 stories to read" counts the cards automatically. Endless loop from 12:16 kept. The homepage no longer clones the cards. Source: `production/pricing-page/client-slider-loop.js`. Joe to check in the Designer and publish.
+
+- **Queued (Joe, 21 Dec):** AI agent add-on card on /pricing to Figma `3221:9326`; expand the /pricing FAQ (Envoy-style questions, sourced answers only).
 
 - **/pricing tabs (11:45 UTC, not published):** the toggle and the "*Save up to 20%" note now match the MS Teams page, and Annually shows as active when Webflow hasn't marked a tab current (Joe confirmed in the Designer, 21 Dec). Joe published staging at 07:49 UTC with the cards and FAQ; the tab change needs another publish.
 
@@ -58,6 +62,22 @@
 ---
 
 ## Log
+
+### 21 Dec 2026 13:20 UTC — Integrations links shown in header and footer
+- Joe: "please unhide in the navbar and in the footer the Integrations link, as we are ready to launch those pages".
+- Navbar component `be3ac062-41ae-7f6d-def6-50c7d50cd600`: mega-link `771d9207-…` prop Show row → on; mobile item `250d3444-…` Visibility → visible.
+- Footer component `1f050495-5a7d-c09a-95b2-350eb40510cd`: link `13ad801c-…` Visibility → visible.
+- All point to page `6b19ccb2b49873dccd47445c` (staging /integrations, 200). ⚠ www /integrations is 404 until the next custom-domain publish. Not published.
+
+### 21 Dec 2026 13:20 UTC — Client stories slider: title, arrows, 5-dot window, live counter (/pricing and homepage)
+- Joe's mock: title over the slider, arrows to click through, at most ~6 dots that scroll, counter that follows the card count.
+- **Title:** H2 "Stories from the front desk" in a new `client_reviews_titles` wrapper with the existing grey h3 under it (/pricing `193ad754-…`, homepage `0aa56053-…`). Alternatives offered: "Trusted at the front desk", "Real lobbies, real results".
+- **Layout (combo class `cc_stories`):** holder padding-bottom 4.5rem; native Webflow arrows shown as 32 px square buttons bottom right; dots bottom left (`.slider-dots.cc_stories` 3.75rem wide, overflow hidden, 5 px gap); counter 5.25rem from the left.
+- **Arrows:** Joe saw the chevrons at the top of the boxes. Cause: the site-wide margin-trim rule sets margin-top 0 on a first child, cancelling Webflow's `margin:auto` centring of the icon. Fix: `u-margin-trim-off` added to the arrows (combo on both chains), so they're centred in the Designer and live.
+- **Dots:** first version showed 6 dots with shrunk edge dots; Joe didn't like it. Now 5 dots in the site's normal dot style: the active dot moves right to the 4th place, then the strip slides along; at the last card it takes the 5th place (4 inactive + 1 active). Tested 16 clicks at 1440 and Pixel 7.
+- **Counter:** the script sets the bold number to the number of cards.
+- **Homepage:** removed the head script that cloned the 16 cards 3× and the `nth-child(n+17)` dot hiding, and the old dot-sync script in the footer (the 12:16 entry's notes about clones and dot sync are outdated). /pricing: the dot-sync script is removed from embed `414ec69f-…`.
+- ⚠ The dot window scrolls only with the script, so the Designer shows the first 5 dots. Not published.
 
 ### 21 Dec 2026 12:16 UTC — Client stories slider: endless loop on /pricing and the homepage
 - Joe: after the last slide the "trusted by businesses" slider didn't loop back; it showed blank space.

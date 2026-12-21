@@ -3,6 +3,13 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+
+## 21 Dec 2026 13:20 UTC: **Webflow** — "Integrations" links shown again in the header and footer (not published by me)
+
+- **Joe:** "please unhide in the navbar and in the footer the Integrations link, as we are ready to launch those pages".
+- Reverses the 15 Dec 19:45 entry: mega-link `771d9207-…` Show row → on; mobile item `250d3444-…` and footer link `13ad801c-…` Visibility → visible. Read back: all visible, all link to `/integrations` (`6b19ccb2…`).
+- ⚠ www `/integrations` returns 404 until Joe publishes to the custom domains.
+
 ## 21 Dec 2026 07:50 UTC: **Webflow** — pricing check icon centred
 
 - Joe: the check mark was not centred in its circle. It sat 1 px right and 0.2–0.4 px high. The `li::after` rule is now `left:.25rem; margin-top:0; transform: translateY(-70%) rotate(-45deg)`, which measures centred at DPR 2, 3 and 8. Written to CSS embed `c42d8879-…` (47,320 chars). The same fix is on /pricing; see `production/pricing-page/CHANGELOG.md`.
