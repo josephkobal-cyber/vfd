@@ -10,7 +10,7 @@
 
 ---
 
-## Current state (updated 21 Dec 2026 19:46 UTC)
+## Current state (updated 21 Dec 2026 20:05 UTC)
 
 - **Setup Finder redesign (Figma only, 19:46 UTC):** all 25 screens of the current prototype are on page "↳ Setup finder (UX)" (`4454:21839`), in order and labelled, ready for Joe's UX/UI redesign for Jeff.
 
@@ -74,6 +74,13 @@
 ---
 
 ## Log
+
+### 21 Dec 2026 20:05 UTC — Neat welcome screen rebuilt in an Android tablet (Figma only)
+
+- Joe's Neat Frame screenshot was rebuilt as editable layers at 1080×1920: the time, date, settings icon, title, side handle and the Dial Reception button. The frame is on page "↳ Setup finder (UX)", right of the board: `4493:2` (tablet), screen `4493:6`.
+  - Joe asked for the title "Welcome to Acme Inc.".
+- Wallpaper: cropped from Joe's image with the baked-in UI removed (inpainted), then upscaled from 743 px to 1080 px wide, so it is a little soft. Roboto, as on Android.
+- The tablet is a generic Android tablet (no brand): uniform bezel, front camera, power and volume buttons.
 
 ### 21 Dec 2026 19:46 UTC — Setup Finder V5 prototype: every screen in Figma (no site change)
 
