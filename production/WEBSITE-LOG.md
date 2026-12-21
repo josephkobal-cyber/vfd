@@ -10,7 +10,9 @@
 
 ---
 
-## Current state (updated 20 Dec 2026 23:05 UTC)
+## Current state (updated 21 Dec 2026 07:50 UTC)
+
+- **/pricing (`675dbe2fdf9032dc756b426d`), 21 Dec 07:50 UTC, not published:** the plan cards use the Teams card design (label strip, Professional green, inner #171717 panel, CSS check icons). The Annually footnote now sits in each card's footer; the old footnote bar is removed. The FAQ uses the shared accordion FAQ from the Teams page, with the same 4 questions. CSS lives in `production/pricing-page/`. The check icon is centred on /pricing and on the Teams page. ⚠ Joe to OK the new Essential label "For simple visitor sign-in". Joe to check in the Designer and publish.
 
 - **MS Teams page `/integrations/microsoft-teams` (`6b26f0018a4917192a1c0a34`) is no longer Draft and loads on staging (200, checked 20 Dec 22:26 UTC). Sharper -v2 images are live in the draft (Joe approved 20 Dec). Image bands fixed at 720 px tall at every width like /visitor-management (12:34), with the copy fitting inside. Industry cards match Figma and link to their solution pages; licensing cards match Figma; the setup guide is a native Webflow slider shown as a vertical card stack with the KB step copy (17:15, footer script `teams-setup-slider.js`; 17:30 a CSS-only blurred still of the stack shows in the Designer). 17:45: icon badges no longer clip; AI band is full-bleed with the /ai-receptionist knowledge photo. 18:10: hero cover is a `<picture>`: clean laptop on desktop, call cover on phones (Joe confirmed 18:50). 18:55: the walkthrough wizard is built in #overview (white section, 4 step screens from Bunny, HTML tooltips with Back/Next/Done, footer script `teams-walkthrough.js`); Joe to check it in the Designer and Preview. 19:10: overview intro shows 2 paragraphs with Figma's gap and type; the video reception band has an "Explore Video reception" CTA to /video-reception. 20:56: the trust bar is one bordered row: intro text cell plus three logo cells (updated Figma 4307:5452; Joe confirmed). 21:18: pricing has native Webflow tabs Annually ($39/$87) / Monthly ($49/$109). 21:31: the 4 pricing cards match the Figma card design (label strip + -20% chip on Annually, inner #171717 panel, CSS check icons, footnote row). 21:43: 6 empty Monthly list items removed (stacked icons), note 8 px under the toggle, pricing header matches Figma, all chips on the page in capitals. 21:51: the Annually tab shows as active even when no tab link carries Webflow's current class (CSS fallback; Joe confirmed in the Designer). Joe to check the tabs and cards in the Designer and Preview; ⚠ pricing intro copy differs from Figma (Joe to choose). 22:25: hero icon row has hover tooltips naming each of the 5 integrations (22:35: dark theme, text hotspots so the Designer shows no empty boxes; Joe to check); every Start Free Trial / Get Started / "Start a free trial" link points to https://app.virtualfrontdesk.com/register (new tab), same as the navbar Sign up. 22:26: OG images checked: the overview and all 12 integration pages use their own Bunny `open graph images/` file, and staging outputs them; the live site still has the old CMS pages (no og:image) until Joe publishes. 22:54: the setup guide has up/down buttons (Figma 4448:21809) that move one step per click and loop around (23:05, Joe); the script no longer uses Webflow's slider dots; Joe to check. Open (Joe, 20 Dec): hero preload.**
 
@@ -52,6 +54,20 @@
 ---
 
 ## Log
+
+### 21 Dec 2026 07:50 UTC — /pricing: Teams card design, footnote in card footer, shared FAQ, centred check icon
+- Joe asked to restyle the /pricing plan cards like the MS Teams page, move the footnote into the card footer, switch the FAQ to the shared FAQ component, and centre the check mark in its circle on every pricing card.
+- **Cards (page `675dbe2fdf9032dc756b426d`):** all 6 cards (Annually and Monthly tabs) were re-classed to the Teams structure. The existing elements were reused, so the Btn/Main instances, links and list content are unchanged.
+  - The animated border wraps and the plan icons are removed.
+  - Professional has `data-plan="featured"` (green).
+  - New labels in the strip: Essential "For simple visitor sign-in" (⚠ new copy), Professional "For growing businesses", Enterprise "For multi-location organizations".
+  - The Annually footnote "*Effective monthly price with $1,000+ prepaid credit (25% bonus)" now sits in each card's footer. The old footnote bar `274f1b3e-…` is removed. Monthly has no footnote, as before.
+  - Typo fixed: "Whats included?" → "What's included?" (Annually).
+  - The section's DOM id is `pricing-plans`. The CSS is in the new embed `76696481-…` (file `production/pricing-page/pricing-cards-css.html`; readback identical).
+- **FAQ:** the new section `a3840050-…` (`#pricing-faq`) copies the Teams FAQ structure (badge, h5 title, +/− icon, ARIA button/region), with the same 4 questions and answers word for word. The style embed `02a04fdf-…` holds the Teams accordion CSS plus list spacing (file `pricing-faq-css.html`). The page footer code holds the Teams "Accordion Code" script (readback identical). The old FAQ section (4 Card/FAQ instances) is removed; the component itself is untouched.
+- **Check icon:** the tick sat 1 px right of and 0.2–0.4 px above the circle centre. It is now `left:.25rem; translateY(-70%) rotate(-45deg)`, which measures as centred at DPR 2/3/8. The fix is applied on /pricing and in the Teams CSS embed `c42d8879-…` (47,320 chars). The site-wide comparison cards use a centred SVG asset and were not changed.
+- Mock test on staging /pricing (CSS and DOM injected) at 1440 and Pixel 7: cards 437 px wide, Professional green, the accordion opens and closes one item at a time.
+- Open: Joe checks in the Designer and publishes. ⚠ The Teams embed readback was not compared in full; check it against the file on staging after the publish. Option: add FAQPage JSON-LD to /pricing. The old list-image embed `6e47a345-…` on /pricing no longer matches anything and could be removed.
 
 ### 20 Dec 2026 23:05 UTC — MS Teams page: setup guide buttons loop
 - Joe chose "Loop around": up on step 1 goes to step 5, and down on step 5 goes to step 1, the same as the stack and the autoplay. Both buttons stay at full opacity at all times, including in the Designer.

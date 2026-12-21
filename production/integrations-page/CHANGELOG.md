@@ -3,6 +3,10 @@
 Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integrations" (`3458:46117`).
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
+## 21 Dec 2026 07:50 UTC: **Webflow** — pricing check icon centred
+
+- Joe: the check mark was not centred in its circle. It sat 1 px right and 0.2–0.4 px high. The `li::after` rule is now `left:.25rem; margin-top:0; transform: translateY(-70%) rotate(-45deg)`, which measures centred at DPR 2, 3 and 8. Written to CSS embed `c42d8879-…` (47,320 chars). The same fix is on /pricing; see `production/pricing-page/CHANGELOG.md`.
+
 ## 20 Dec 2026 23:05 UTC: **Webflow** — setup guide buttons loop
 
 - Joe: the buttons loop like the stack (step 1 up → step 5, step 5 down → step 1). The end stops and the dimmed state are removed from the script and the CSS. Tested at 1440, 820 and Pixel 7: all PASS. Readbacks identical (CSS 47,314 chars).

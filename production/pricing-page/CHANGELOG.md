@@ -1,0 +1,13 @@
+# /pricing page — change log
+
+Webflow page `675dbe2fdf9032dc756b426d`. Newest first. Nothing here is published; Joe publishes.
+
+## 21 Dec 2026 07:50 UTC: **Webflow** — Teams card design, footnote in the card footer, shared FAQ, centred check icon
+
+- Plan cards (Annually and Monthly, 6 cards) use the MS Teams page card design. The existing elements were re-classed, so the buttons, links and plan lists are unchanged. Animated borders and plan icons are removed. Professional is the featured (green) card.
+- Label strip copy: Essential "For simple visitor sign-in" (⚠ new, needs Joe's OK), Professional "For growing businesses", Enterprise "For multi-location organizations".
+- The Annually footnote moved from the bar under the grid into each card's footer.
+- Typo: "Whats included?" → "What's included?".
+- CSS: `pricing-cards-css.html` in embed `76696481-08cd-fe99-15ea-b10b6ede09d0`, scoped to `#pricing-plans`.
+- FAQ: the shared accordion FAQ (as on /integrations/microsoft-teams) in section `#pricing-faq` (`a3840050-e42c-f225-8322-4e61274d9fe7`), with the same 4 questions and answers word for word. Style: `pricing-faq-css.html` in embed `02a04fdf-4a98-5031-a2a6-6586e0f1e834`. Script: page footer "Accordion Code", copied from the Teams page. The old Card/FAQ section is removed.
+- Check icon centred in its circle (also fixed on the Teams page).
