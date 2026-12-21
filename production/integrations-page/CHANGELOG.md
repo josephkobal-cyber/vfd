@@ -4,6 +4,10 @@ Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integra
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
 
+## 21 Dec 2026 21:00 UTC: **Webflow** — Teams Displays card copy synced to the MS Teams page
+
+- Homepage and /video-reception: the paragraph and the list title now use the MS Teams page wording ("Since September 3, 2025, Microsoft Teams Displays no longer receive software updates. Time to upgrade to a better solution." / "Microsoft Teams Displays limitations:"). Not published.
+
 ## 21 Dec 2026 20:20 UTC: **Webflow** — /video-reception Teams Displays image
 
 - Page `6ae05237…c900`, img `427703c2-…d442` now uses Bunny `optimized/ms-teams-display-v2.webp` with the new alt (no width/height, which distort it at 1440). Not published.

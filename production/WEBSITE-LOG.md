@@ -10,9 +10,9 @@
 
 ---
 
-## Current state (updated 21 Dec 2026 20:20 UTC)
+## Current state (updated 21 Dec 2026 21:00 UTC)
 
-- **Teams Displays card image (20:16 UTC, not published), MS Teams page and homepage:** both now show the ThinkSmart "Welcome to Acme Inc." image from Figma (`4489:37415`), Bunny `optimized/ms-teams-display-v2.webp`. /video-reception too (20:20 UTC). Joe publishes.
+- **Teams Displays card image (20:16 UTC, not published), MS Teams page and homepage:** both now show the ThinkSmart "Welcome to Acme Inc." image from Figma (`4489:37415`), Bunny `optimized/ms-teams-display-v2.webp`. /video-reception too; the card copy on the homepage and /video-reception now matches the Teams page (20:20 UTC). Joe publishes.
 
 - **Setup Finder redesign (Figma only, 19:46 UTC):** all 25 screens of the current prototype are on page "↳ Setup finder (UX)" (`4454:21839`), in order and labelled, ready for Joe's UX/UI redesign for Jeff.
 
@@ -76,6 +76,14 @@
 ---
 
 ## Log
+
+### 21 Dec 2026 21:00 UTC — Teams Displays card copy matches the MS Teams page (homepage, /video-reception)
+
+- Joe: "rewrite the copy everywhere to match the copy on MS teams page".
+- Paragraph: "Microsoft stopped supporting Microsoft Teams Displays on September 3, 2025. No more software updates, so it's time to move to a new platform." → "Since September 3, 2025, Microsoft Teams Displays no longer receive software updates. Time to upgrade to a better solution."
+- List title: "Microsoft Teams displays limitations:" → "Microsoft Teams Displays limitations:".
+- Elements: homepage paragraph `f8b0cef9-…1cd9`, title `c7403701-…9301`; /video-reception paragraph `427703c2-…d448`, title `427703c2-…d44b`. Read back from the Designer: new text present, old text gone. The 5 limitation items were already identical.
+- All 79 staging sitemap URLs checked: only these 3 pages have this card. Not published.
 
 ### 21 Dec 2026 20:20 UTC — /video-reception: same new Teams Displays image
 
