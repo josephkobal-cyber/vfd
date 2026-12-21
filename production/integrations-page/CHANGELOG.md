@@ -4,6 +4,11 @@ Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integra
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
 
+## 21 Dec 2026 19:25 UTC: **Webflow** — pricing cards: smaller type (Joe)
+
+- Page CSS embed `c42d8879-…`: plan title 36 → 30 px (phones too; the 32 px phone override is removed), subtitle 18 → 16 px, feature list items 16 → 14 px. Line heights unchanged (1.25 / 1.5 / 1.8). Embed readback identical (47,357 chars).
+- Same change on /pricing (see that changelog). ⚠ Designer snapshot failed (no response from the canvas); not checked visually yet.
+
 ## 21 Dec 2026 19:02 UTC: **Webflow** — pricing: Enterprise is the green, highlighted plan (Jeff)
 
 - Jeff: "Please highlight with green the Enterprise plan at 109 as being the most popular plan instead of professional."

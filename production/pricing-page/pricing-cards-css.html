@@ -1,7 +1,8 @@
 <style>
 /* /pricing plan cards, same design as the Teams page cards (20 Dec 2026). Scope: section #pricing-plans.
    Outer card with a plan label strip and chip, inner #171717 panel. Professional is the featured (green) card.
-   Tabs and the save note match the Teams page too (21 Dec); the AI add-on card keeps its own styles. Check icons are CSS shapes. */
+   Tabs and the save note match the Teams page too (21 Dec); the AI add-on card keeps its own styles. Check icons are CSS shapes.
+   Joe 21 Dec: plan title 30px, subtitle 16px at every width; feature list items 14px (same as the Teams page). */
 #pricing-plans .alternative_comparison { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: stretch;
   width: 100%; max-width: none; margin: 1.5rem 0 0; }
 #pricing-plans .card_w_img { display: flex; flex-direction: column; gap: 0.625rem; width: auto; min-width: 0; box-sizing: border-box;
@@ -17,8 +18,8 @@
 #pricing-plans .card_w_img_text_wrap { display: flex; flex-direction: column; flex: 1 1 auto; align-items: stretch; box-sizing: border-box; overflow: hidden;
   padding: 1.5rem 1.5rem 0.75rem; border: 1px solid #2a2a2a; border-radius: 1.25rem; background-color: #171717; }
 #pricing-plans .card_w_img_text_wrap:not(:has(.teams_price_note)) { padding-bottom: 0; }
-#pricing-plans .card_img_link_text { margin: 0; font-size: 2.25rem; line-height: 1.25; font-weight: 700; color: #fff; }
-#pricing-plans .card_text_home_industry { margin: 0.75rem 0 0; font-size: 1.125rem; line-height: 1.5; font-weight: 500; color: #ababab; }
+#pricing-plans .card_img_link_text { margin: 0; font-size: 1.875rem; line-height: 1.25; font-weight: 700; color: #fff; }
+#pricing-plans .card_text_home_industry { margin: 0.75rem 0 0; font-size: 1rem; line-height: 1.5; font-weight: 500; color: #ababab; }
 #pricing-plans [data-vr="plan-price"] { display: flex; align-items: baseline; margin: 2.1875rem 0 0; color: #fff;
   font-size: 3.5rem; line-height: 2.8125rem; font-weight: 800; letter-spacing: -0.01em; }
 #pricing-plans [data-vr="plan-price"] [data-vr="cur"] { margin: 0; font-size: 1.625rem; font-weight: 800; color: inherit; }
@@ -33,7 +34,7 @@
 #pricing-plans .card_w_img_rich_text { margin: 0.75rem 0 1.5rem; color: #fff; }
 #pricing-plans .card_w_img_rich_text ul { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
 #pricing-plans .card_w_img li { position: relative; margin: 0; padding: 0 0 0 1.4375rem;
-  list-style: none; background: none; font-size: 1rem; line-height: 1.8; font-weight: 500; color: #fff; }
+  list-style: none; background: none; font-size: 0.875rem; line-height: 1.8; font-weight: 500; color: #fff; }
 #pricing-plans .card_w_img li::before { content: ""; position: absolute; left: 0; top: 50%;
   width: 0.9375rem; height: 0.9375rem; margin-top: -0.46875rem; border-radius: 50%; background-color: #323232; }
 #pricing-plans .card_w_img li::after { content: ""; position: absolute; left: 0.25rem; top: 50%;
@@ -71,7 +72,6 @@
   #pricing-plans .alternative_comparison { grid-template-columns: minmax(0, 1fr); max-width: 30rem; margin-left: auto; margin-right: auto; }
 }
 @media screen and (max-width: 767px) {
-  #pricing-plans .card_img_link_text { font-size: 2rem; }
   #pricing-plans .card_w_img_text_wrap { padding-left: 1.25rem; padding-right: 1.25rem; }
   #pricing-plans .teams_price_note { margin-left: -1.25rem; margin-right: -1.25rem; padding-left: 1.25rem; padding-right: 1.25rem; }
 }

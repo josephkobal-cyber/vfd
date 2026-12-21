@@ -2,6 +2,11 @@
 
 Webflow page `675dbe2fdf9032dc756b426d`. Newest first. Nothing here is published; Joe publishes.
 
+## 21 Dec 2026 19:25 UTC: **Webflow**: plan card type matches the Teams page (Joe)
+
+- Embed `76696481-…` (`pricing-cards-css.html`): plan title 36 → 30 px at every width (32 px phone override removed), subtitle 18 → 16 px, feature list items 16 → 14 px. Readback identical. AI add-on card unchanged (own styles).
+- ⚠ Not checked visually in the Designer yet.
+
 ## 21 Dec 2026 18:10 UTC: **Research**: competitor gaps and AI readiness (no site change)
 
 - Claude Doc for Jeff: https://claude.ai/artifact/WN8GQoQwgjv9TmSCjJnBTS. 15 questions competitors answer that /pricing doesn't, a 6-vendor snapshot, 9 AI-search tests, 8 causes and 8 ranked fixes.

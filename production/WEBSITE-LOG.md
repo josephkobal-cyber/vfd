@@ -10,7 +10,9 @@
 
 ---
 
-## Current state (updated 21 Dec 2026 19:02 UTC)
+## Current state (updated 21 Dec 2026 19:25 UTC)
+
+- **Pricing card type (19:25 UTC, not published), MS Teams page and /pricing:** plan titles 30 px, subtitles 16 px, feature list items 14 px (Joe). ⚠ Joe to check in the Designer.
 
 - **MS Teams page pricing (19:02 UTC, not published):** Enterprise is now the green highlighted card on both tabs (Jeff: most popular plan); Professional is dark. The Enterprise chip reads "Popular" and Professional's "-20%" chip is gone (edited in the Designer, not by Claude). ⚠ Figma and /pricing still highlight Professional.
 
@@ -70,6 +72,11 @@
 ---
 
 ## Log
+
+### 21 Dec 2026 19:25 UTC — Pricing cards: 30 / 16 / 14 px type on the Teams page and /pricing
+
+- Joe: titles 30 px, subtitles 16 px, feature items 14 px. Embeds `c42d8879-…` (Teams) and `76696481-…` (/pricing) updated; readbacks identical. Phone title override (32 px) removed so phones get 30 px too.
+- Open: visual check in the Designer (snapshot tool did not respond). Joe publishes.
 
 ### 21 Dec 2026 19:02 UTC — MS Teams page: Enterprise highlighted green (Jeff)
 

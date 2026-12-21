@@ -271,7 +271,8 @@ img.card_image.cc-no-ratio[height] { width: 100%; height: auto; }
 }
 @media (prefers-reduced-motion: reduce) { #teams-pricing [data-vr="price-tabs"] .w-tab-link { transition: none; } }
 /* Pricing cards (Figma 4307:7035 / 4307:7110, 20 Dec): outer card with a plan label strip and chip, inner #171717 panel.
-   Enterprise outer #15b878 (Jeff 21 Dec: most popular plan), Professional outer #0f0f0f, both 1px #2a2a2a, radius 23px, padding 12 4 4 4. Check icons are CSS shapes. */
+   Enterprise outer #15b878 (Jeff 21 Dec: most popular plan), Professional outer #0f0f0f, both 1px #2a2a2a, radius 23px, padding 12 4 4 4. Check icons are CSS shapes.
+   Joe 21 Dec: plan title 30px, subtitle 16px at every width; feature list items 14px. */
 #teams-pricing [data-vr="price-tabs"] .alternative_comparison { max-width: 53.75rem; margin-left: auto; margin-right: auto;
   grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
 #teams-pricing [data-vr="price-tabs"] .card_w_img { display: flex; flex-direction: column; gap: 0.625rem; width: auto; box-sizing: border-box;
@@ -288,8 +289,8 @@ img.card_image.cc-no-ratio[height] { width: 100%; height: auto; }
 #teams-pricing [data-vr="price-tabs"] .card_w_img_text_wrap { flex: 1 1 auto; align-items: stretch; box-sizing: border-box; overflow: hidden;
   padding: 1.5rem 1.5rem 0.75rem; border: 1px solid #2a2a2a; border-radius: 1.25rem; background-color: #171717; }
 #teams-pricing [data-vr="price-tabs"] .card_w_img_text_wrap:not(:has(.teams_price_note)) { padding-bottom: 0; }
-#teams-pricing [data-vr="price-tabs"] .card_img_link_text { margin: 0; font-size: 2.25rem; line-height: 1.25; font-weight: 700; color: #fff; }
-#teams-pricing [data-vr="price-tabs"] .card_text_home_industry { margin: 0.75rem 0 0; font-size: 1.125rem; line-height: 1.5; font-weight: 500; color: #ababab; }
+#teams-pricing [data-vr="price-tabs"] .card_img_link_text { margin: 0; font-size: 1.875rem; line-height: 1.25; font-weight: 700; color: #fff; }
+#teams-pricing [data-vr="price-tabs"] .card_text_home_industry { margin: 0.75rem 0 0; font-size: 1rem; line-height: 1.5; font-weight: 500; color: #ababab; }
 #teams-pricing [data-vr="price-tabs"] [data-vr="plan-price"] { display: flex; align-items: baseline; margin: 2.1875rem 0 0; color: #fff;
   font-size: 3.5rem; line-height: 2.8125rem; font-weight: 800; letter-spacing: -0.01em; }
 #teams-pricing [data-vr="price-tabs"] [data-vr="plan-price"] [data-vr="cur"] { font-size: 1.625rem; font-weight: 800; }
@@ -304,7 +305,7 @@ img.card_image.cc-no-ratio[height] { width: 100%; height: auto; }
 #teams-pricing [data-vr="price-tabs"] .card_w_img_rich_text { margin-top: 0.75rem; color: #fff; }
 #teams-pricing [data-vr="price-tabs"] .card_w_img_rich_text ul { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
 #teams-pricing [data-vr="price-tabs"] .alternative_comparison .card_w_img li { position: relative; margin: 0; padding: 0 0 0 1.4375rem;
-  list-style: none; background: none; font-size: 1rem; line-height: 1.8; font-weight: 500; color: #fff; }
+  list-style: none; background: none; font-size: 0.875rem; line-height: 1.8; font-weight: 500; color: #fff; }
 #teams-pricing [data-vr="price-tabs"] .alternative_comparison .card_w_img li::before { content: ""; position: absolute; left: 0; top: 50%;
   width: 0.9375rem; height: 0.9375rem; margin-top: -0.46875rem; border-radius: 50%; background-color: #323232; }
 #teams-pricing [data-vr="price-tabs"] .alternative_comparison .card_w_img li::after { content: ""; position: absolute; left: 0.25rem; top: 50%;
@@ -314,7 +315,6 @@ img.card_image.cc-no-ratio[height] { width: 100%; height: auto; }
 #teams-pricing [data-vr="price-tabs"] .card_w_img_rich_text { margin-bottom: 1.5rem; }
 @media screen and (max-width: 767px) {
   #teams-pricing [data-vr="price-tabs"] .alternative_comparison { grid-template-columns: minmax(0, 1fr); }
-  #teams-pricing [data-vr="price-tabs"] .card_img_link_text { font-size: 2rem; }
   #teams-pricing [data-vr="price-tabs"] .card_w_img_text_wrap { padding-left: 1.25rem; padding-right: 1.25rem; }
   #teams-pricing [data-vr="price-tabs"] .teams_price_note { margin-left: -1.25rem; margin-right: -1.25rem; padding-left: 1.25rem; padding-right: 1.25rem; }
 }
