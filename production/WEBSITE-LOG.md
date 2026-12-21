@@ -67,6 +67,9 @@
 
 ## Log
 
+### 21 Dec 2026 16:10 UTC — Figma: comparison modal check icons smaller
+- Joe: "lets make the check circles smaller a bit". Component Compare / Check `4474:30` scaled 22 → 18 px; the 37 check cells in both modals (`4475:220`, `4475:348`) re-centred (padding-top 23). Figma only.
+
 ### 21 Dec 2026 16:00 UTC — Figma: plans comparison table modal
 - Joe: "next lets design a price plans comparison table modal / reference: webflow / Rule: for now just lets design the modal in Figma not build it in Webflow". Mid-task: "when user click on info icon it should expand like this, show an example".
 - Figma page "↳ Pricing Update" (`3221:9326`):

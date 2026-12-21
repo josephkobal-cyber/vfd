@@ -2,6 +2,10 @@
 
 Webflow page `675dbe2fdf9032dc756b426d`. Newest first. Nothing here is published; Joe publishes.
 
+## 21 Dec 2026 16:10 UTC: **Figma**: comparison modal check icons 22 → 18 px
+
+- Component `4474:30` rescaled; check cells re-centred in both modals.
+
 ## 21 Dec 2026 16:00 UTC: **Figma**: plans comparison table modal (design only)
 
 - Modal `4475:220` in frame `4465:25448` (Webflow-style comparison table, 7 collapsible groups, info icon per row, one row shown with its explanation open). All-open content spec `4474:147`. Components in `4474:29`.
