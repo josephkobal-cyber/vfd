@@ -4,6 +4,11 @@ Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integra
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
 
+## 21 Dec 2026 20:16 UTC: **Webflow + Bunny** — Teams Displays card image (Teams page + homepage)
+
+- New file on Bunny `optimized/ms-teams-display-v2.webp` (1242×644, WebP q92, 46.9 KB), exported at 2× from Figma `4307:6580`: ThinkSmart View with the "Welcome to Acme Inc." screen. 404-checked, PUT 201, sha256 verified through the CDN; nothing overwritten.
+- Teams page img `427703c2-…d442` and homepage img `f8b0cef9-…1cd5` now use it, with a new alt. Width/height 1242×644 only on the Teams page; on the homepage they distorted the image at 1440 (no height auto there), so they were removed. Not published.
+
 ## 21 Dec 2026 19:25 UTC: **Webflow** — pricing cards: smaller type (Joe)
 
 - Page CSS embed `c42d8879-…`: plan title 36 → 30 px (phones too; the 32 px phone override is removed), subtitle 18 → 16 px, feature list items 16 → 14 px. Line heights unchanged (1.25 / 1.5 / 1.8). Embed readback identical (47,357 chars).

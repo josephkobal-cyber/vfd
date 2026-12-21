@@ -10,6 +10,11 @@ Exact = recorded by the system (Bunny file timestamp, Webflow record, PageSpeed 
 Nothing on Bunny was overwritten or deleted: all new files are in the new `optimized/` folder.
 Backups of every replaced code block are in this folder.
 
+## 21 Dec 2026 20:16 UTC: **Webflow + Bunny** — Teams Displays card image (Teams page + homepage)
+
+- New file on Bunny `optimized/ms-teams-display-v2.webp` (1242×644, WebP q92, 46.9 KB), exported at 2× from Figma `4307:6580`: ThinkSmart View with the "Welcome to Acme Inc." screen. 404-checked, PUT 201, sha256 verified through the CDN; nothing overwritten.
+- Teams page img `427703c2-…d442` and homepage img `f8b0cef9-…1cd5` now use it, with a new alt. Width/height 1242×644 only on the Teams page; on the homepage they distorted the image at 1440 (no height auto there), so they were removed. Not published.
+
 ## Timeline — Tuesday 1 December 2026
 
 | Time CET (UTC) | Who | Event | Status |

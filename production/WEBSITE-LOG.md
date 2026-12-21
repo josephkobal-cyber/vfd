@@ -10,7 +10,9 @@
 
 ---
 
-## Current state (updated 21 Dec 2026 20:05 UTC)
+## Current state (updated 21 Dec 2026 20:16 UTC)
+
+- **Teams Displays card image (20:16 UTC, not published), MS Teams page and homepage:** both now show the ThinkSmart "Welcome to Acme Inc." image from Figma (`4489:37415`), Bunny `optimized/ms-teams-display-v2.webp`. /video-reception still uses the old `ms-teams-display.webp`. Joe publishes.
 
 - **Setup Finder redesign (Figma only, 19:46 UTC):** all 25 screens of the current prototype are on page "↳ Setup finder (UX)" (`4454:21839`), in order and labelled, ready for Joe's UX/UI redesign for Jeff.
 
@@ -74,6 +76,17 @@
 ---
 
 ## Log
+
+### 21 Dec 2026 20:16 UTC — Teams Displays card: new Acme ThinkSmart image (Teams page + homepage)
+
+- Joe: "update this image on ms teams and the homepage pages with the one that is now in Figma on the MS teams tab".
+- Source: Figma panel `4307:6580` (image `4489:37415`, MS Teams page frame `4307:5372`), exported at 2× (1242×644, same size and grey panel as the old file). WebP q92, 46.9 KB.
+- Bunny: `optimized/ms-teams-display-v2.webp`. 404-checked first, PUT 201, sha256 identical through the CDN. The old `ms-teams-display.webp` is untouched.
+- Webflow (not published):
+  - MS Teams page `6b26f001…`, img `427703c2-…d442`: new src, alt, width/height 1242×644 (the page CSS sizes it with height auto), decoding async.
+  - Homepage `67581630…b084`, img `f8b0cef9-…1cd5`: new src, alt, decoding async. No width/height there: at 1440 the homepage CSS doesn't set height auto, so a height attribute squashed the image. Removed after the check.
+- Checked at 1440 and Pixel 7 on staging with the new src swapped in: correct ratio on both pages.
+- Open: /video-reception still uses the old image (Joe to decide). The homepage card copy ends with a comma ("…move to a new platform,"); it predates this change.
 
 ### 21 Dec 2026 20:05 UTC — Neat welcome screen rebuilt in an Android tablet (Figma only)
 
