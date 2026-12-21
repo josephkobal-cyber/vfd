@@ -2,6 +2,11 @@
 
 Webflow page `675dbe2fdf9032dc756b426d`. Newest first. Nothing here is published; Joe publishes.
 
+## 21 Dec 2026 16:00 UTC: **Figma**: plans comparison table modal (design only)
+
+- Modal `4475:220` in frame `4465:25448` (Webflow-style comparison table, 7 collapsible groups, info icon per row, one row shown with its explanation open). All-open content spec `4474:147`. Components in `4474:29`.
+- No Webflow change (Joe's rule for this task). See WEBSITE-LOG 16:00 for the ⚠ items.
+
 ## 21 Dec 2026 15:50 UTC: **Webflow**: FAQ expanded to 12 questions
 
 - 8 new accordion items (ids `faq-btn-5..12` / `faq-panel-5..12`, same classes as the old 4): what counts as a station and do locations cost extra; AI Agent billing; payment methods; hardware and where to buy it; which devices can be a station; emergency message; badge printing; visitor payments at the station.

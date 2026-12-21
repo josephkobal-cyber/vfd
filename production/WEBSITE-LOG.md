@@ -10,7 +10,9 @@
 
 ---
 
-## Current state (updated 21 Dec 2026 15:50 UTC)
+## Current state (updated 21 Dec 2026 16:00 UTC)
+
+- **Plans comparison modal (Figma only, 16:00 UTC):** designed in Joe's frame "PRICING 2.1 / PLANS COMPARISON TABLE MODAL" (`4465:25448`), inside his `modal-overlay`. Webflow-style table: Essential / Professional / Enterprise columns, 7 collapsible groups, info icon on every row; "Price per station / month" shows the info-open state. Full content spec below it (`4474:147`). Joe's rule: design only, no Webflow build yet. ⚠ Joe to review the rows and groups.
 
 - **Integrations links shown again (13:20 UTC, not published):** header mega-menu row, mobile Product dropdown item and footer link are visible again (Joe: "we are ready to launch those pages"). They link to the overview page `6b19ccb2…` (/integrations). ⚠ www /integrations still returns 404 until Joe publishes to the custom domains.
 
@@ -64,6 +66,22 @@
 ---
 
 ## Log
+
+### 21 Dec 2026 16:00 UTC — Figma: plans comparison table modal
+- Joe: "next lets design a price plans comparison table modal / reference: webflow / Rule: for now just lets design the modal in Figma not build it in Webflow". Mid-task: "when user click on info icon it should expand like this, show an example".
+- Figma page "↳ Pricing Update" (`3221:9326`):
+  - Modal `4475:220` (1280×944, clipped like a scrolling modal) inside Joe's `modal-overlay` `4465:27904` (auto-layout, so the modal, close button `4474:143` and scrollbar `4474:146` are absolute).
+  - Sticky header row: Features | Essential | Professional (green tint and top bar) | Enterprise, with each card's "For …" label.
+  - Groups: Pricing & usage (open), Visitor sign-in, Video reception, Integrations, Employees, AI Agent add-on, Billing (collapsed, green +).
+  - Info icon on every row. Example open row: "Price per station / month" → "You pay for each active station, including stations that are offline. All prices are in USD." (help center: Subscriptions, free trial and prepaid credit).
+  - Spec frame `4474:147` (x 3292, y 1224): same modal with all groups open, for content review.
+  - Local components in `4474:29`: Compare / Check, Compare / Not included, Compare / Category header (Open/Closed, Title property), Compare / Info icon (Default/Open).
+- Content comes from the live /pricing cards and the help center (prices, users, groups, AI Agent prices, prepaid bonus).
+- ⚠ Open for Joe:
+  - Essential "Groups" shows "—": the help center gives no group count for Essential.
+  - "Video calls" appears twice (pricing row and Video reception feature row).
+  - Only one row has explanation copy; the other info texts still need to be written from the help center.
+- Screenshots: `production/pricing-page/comparison-modal-figma.png`, `comparison-modal-all-open-figma.png`.
 
 ### 21 Dec 2026 15:50 UTC — /pricing: FAQ expanded to 12 questions
 - Joe: "also I think we need expand on the pricing faq, see the expanded accordion items from Envoy as example".
