@@ -12,7 +12,7 @@
 
 ## Current state (updated 21 Dec 2026 11:45 UTC)
 
-- **/pricing tabs (11:45 UTC, not published):** the toggle and the "*Save up to 20%" note now match the MS Teams page, and Annually shows as active when Webflow hasn't marked a tab current. Joe published staging at 07:49 UTC with the cards and FAQ; the tab change needs another publish.
+- **/pricing tabs (11:45 UTC, not published):** the toggle and the "*Save up to 20%" note now match the MS Teams page, and Annually shows as active when Webflow hasn't marked a tab current (Joe confirmed in the Designer, 21 Dec). Joe published staging at 07:49 UTC with the cards and FAQ; the tab change needs another publish.
 
 - **/pricing (`675dbe2fdf9032dc756b426d`), 21 Dec 07:50 UTC, not published:** the plan cards use the Teams card design (label strip, Professional green, inner #171717 panel, CSS check icons). The Annually footnote now sits in each card's footer; the old footnote bar is removed. The FAQ uses the shared accordion FAQ from the Teams page, with the same 4 questions. CSS lives in `production/pricing-page/`. The check icon is centred on /pricing and on the Teams page. ⚠ Joe to OK the new Essential label "For simple visitor sign-in". Joe to check in the Designer and publish.
 
