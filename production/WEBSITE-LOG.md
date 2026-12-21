@@ -10,7 +10,7 @@
 
 ---
 
-## Current state (updated 21 Dec 2026 15:20 UTC)
+## Current state (updated 21 Dec 2026 15:50 UTC)
 
 - **Integrations links shown again (13:20 UTC, not published):** header mega-menu row, mobile Product dropdown item and footer link are visible again (Joe: "we are ready to launch those pages"). They link to the overview page `6b19ccb2…` (/integrations). ⚠ www /integrations still returns 404 until Joe publishes to the custom domains.
 
@@ -18,7 +18,7 @@
 
 - **/pricing AI agent add-on card (15:20 UTC, not published):** both cards (Annually and Monthly tabs) now match Figma `4455:22158`: an "Add on to any plan" header line over a #171717 panel; "AI Agent" title, the same description, and a "How AI agent works" button to /ai-receptionist (the Monthly card used to go to /free-demo-trial). The 2-cell price box is on the right and stacks under the text at ≤991 px. Old icons are hidden, not deleted. ⚠ Joe to check in the Designer.
 
-- **Queued (Joe, 21 Dec):** expand the /pricing FAQ (Envoy-style questions, sourced answers only).
+- **/pricing FAQ expanded (15:50 UTC, not published):** 12 questions instead of 4 (Envoy-style topics: stations vs locations, AI Agent billing, payment methods, hardware and where to buy, supported devices, emergency message, badges, visitor payments). Answers come from the help center; the 4 old answers now use the current KB prices. FAQPage JSON-LD (12 Qs) written with the SoftwareApplication node in one `@graph`. ⚠ Joe to read the ⚠ notes in the Log entry, check in the Designer and publish.
 
 - **/pricing tabs (11:45 UTC, not published):** the toggle and the "*Save up to 20%" note now match the MS Teams page, and Annually shows as active when Webflow hasn't marked a tab current (Joe confirmed in the Designer, 21 Dec). Joe published staging at 07:49 UTC with the cards and FAQ; the tab change needs another publish.
 
@@ -64,6 +64,22 @@
 ---
 
 ## Log
+
+### 21 Dec 2026 15:50 UTC — /pricing: FAQ expanded to 12 questions
+- Joe: "also I think we need expand on the pricing faq, see the expanded accordion items from Envoy as example".
+- FAQ section `a3840050-e42c-f225-8322-4e61274d9fe7`, list `03258b94-3526-0db0-a25e-97e6bef396b8`. 8 new `.accordion` items, same classes and icons as the old ones, ids `faq-btn-5..12` / `faq-panel-5..12`. The page's accordion script binds to every `.accordion-item`, so no script change.
+- Order: free trial · cancel · per station · **station vs location** · prepaid credit · **AI Agent billing** · **payment methods** · **hardware / where to buy** · **supported devices** · **emergency message** · **badge printing** · **visitor payments**.
+- Old answers updated to the KB "FAQ Subscription and Plans": Enterprise example ($327 for 3 stations), $7 per additional group, Essential = check-in only (no video calls), prepaid credit also covers the AI Agent and never expires.
+- JSON-LD on the page: one object, `@graph` = SoftwareApplication (offers 29/49/109, unchanged) + FAQPage (12 Qs, same text as the page). Source: `production/pricing-page/pricing-jsonld.json`. Read back OK.
+- Sources: help center articles on devices, free trial and prepaid credit, subscription and plans, emergency message, creating stations, printing badges, Stripe Terminal, Neat Frame/Board; the live /pricing page for AI Agent prices.
+- Checked: Designer snapshot (all items styled like the old ones), `production/pricing-page/pricing-faq-designer.png`. ⚠ The collapsed/open behaviour can only be checked on staging after Joe publishes.
+- ⚠ Notes:
+  - "Billing is based on stations, not locations" is inferred from "we charge per active station"; the KB names no location fee.
+  - Emergency message: the KB doesn't say which plans have it, so no plan is named.
+  - Payment methods: the KB only names credit card and Microsoft Marketplace billing; invoices/bank transfer are not claimed.
+  - Envoy's "bookable resources" is skipped: VFD has no such feature.
+  - The KB says "AI assistant"; the page keeps "AI Agent" like the rest of the site.
+- Not published.
 
 ### 21 Dec 2026 15:20 UTC — /pricing: AI agent add-on card matches Figma
 - Joe: "also adjust the AI agent add-on to this design" (Figma `3221:9326`, card `4455:22158`).

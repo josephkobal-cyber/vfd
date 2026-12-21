@@ -1,0 +1,191 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "Virtual Front Desk",
+   "url": "https://www.virtualfrontdesk.com/pricing",
+   "applicationCategory": "BusinessApplication",
+   "applicationSubCategory": "Visitor Management Software",
+   "operatingSystem": "Web, iOS, Android, Windows",
+   "description": "Video reception and visitor management software - visitors check in and video-call your own staff from a lobby tablet, kiosk or Neat Frame.",
+   "image": "https://cdn.virtualfrontdesk.com/virtual-front-desk-all-in-one-virtual-reception-platform.jpg",
+   "brand": {
+    "@type": "Brand",
+    "name": "Virtual Front Desk"
+   },
+   "provider": {
+    "@type": "Organization",
+    "name": "Virtual Front Desk",
+    "url": "https://www.virtualfrontdesk.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://cdn.virtualfrontdesk.com/neat-frame-bot-virtual-front-desk.png"
+    }
+   },
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Essential",
+     "price": "29",
+     "priceCurrency": "USD",
+     "availability": "https://schema.org/InStock",
+     "url": "https://www.virtualfrontdesk.com/pricing",
+     "description": "Per station per month",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "29",
+      "priceCurrency": "USD",
+      "unitText": "station per month",
+      "referenceQuantity": {
+       "@type": "QuantitativeValue",
+       "value": "1",
+       "unitCode": "MON"
+      }
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Professional (Pay-As-You-Go)",
+     "price": "49",
+     "priceCurrency": "USD",
+     "availability": "https://schema.org/InStock",
+     "url": "https://www.virtualfrontdesk.com/pricing",
+     "description": "Per station per month plus usage",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "49",
+      "priceCurrency": "USD",
+      "unitText": "station per month",
+      "referenceQuantity": {
+       "@type": "QuantitativeValue",
+       "value": "1",
+       "unitCode": "MON"
+      }
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Enterprise",
+     "price": "109",
+     "priceCurrency": "USD",
+     "availability": "https://schema.org/InStock",
+     "url": "https://www.virtualfrontdesk.com/pricing",
+     "description": "Per station per month",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "109",
+      "priceCurrency": "USD",
+      "unitText": "station per month",
+      "referenceQuantity": {
+       "@type": "QuantitativeValue",
+       "value": "1",
+       "unitCode": "MON"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How can I start my free trial?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Every new account automatically starts with a 30-day free trial for the Enterprise plan. The trial begins after you add your credit card details in the billing section. If you don’t make any changes, your subscription will automatically start at the end of the trial period. If you downgrade to the Professional or Essential plan during the trial, your subscription will begin immediately."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I cancel my subscription at any time?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, Virtual Front Desk operates on a monthly subscription basis. You can cancel anytime through the billing section. While your account will remain open, no further charges will occur after cancellation."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do you charge per station or account?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We charge per active station. Enterprise Plan: $109 per month per active station, with unlimited video calls, users and groups. For example, three stations would cost $327 per month. Professional Plan (Pay-As-You-Go): $49 per active station per month, plus $0.07 per video call, $7 per additional user (beyond the first five) and $7 per additional group per month (your default group is included). Essential Plan: a flat monthly fee of $29 per active station, regardless of usage. Essential covers visitor check-in only and does not include video calls."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What counts as a station, and do locations cost extra?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A station is the tablet, kiosk or screen your visitors use, such as an iPad or a Neat Frame in your lobby. A location is a building or address with one or more stations. You pay for each active station, including stations that are offline. Billing is based on stations, not locations, and you can manage many locations from one account. If you duplicated stations or set up test stations during your trial, delete the ones you don’t use so they aren’t billed."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the annual plan or prepaid credit option?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The annual plan functions as a non-refundable prepaid credit, offering significant savings: add $500 or more to your account and receive a 20% bonus; add $1,000 or more and receive a 25% bonus. This credit can be applied to any plan, including the AI Agent add-on, and it never expires. Once the credit is used up, regular monthly charges resume. You can add more credit at any time in the billing section."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is the AI Agent add-on billed?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The AI Agent is an optional add-on for any plan, including Enterprise. It is billed on top of your plan: $9.99 per month for each station that uses the AI Agent. $0.10 per minute of conversation. Prepaid credit also pays for AI Agent charges. You can follow your AI Agent stations and minutes under Billing & invoices, in Current usage & pricing."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which payment methods do you accept?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You pay by credit card. The account owner or an admin adds the card under Settings > Billing & invoices, where all past invoices are listed too. You are not charged during the 30-day free trial. If your organization subscribes through the Microsoft Marketplace, Microsoft bills you instead. Your payment method, charges and invoices are then managed in the Microsoft admin center."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What hardware do I need, and where do I buy it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No special hardware is needed. Virtual Front Desk is web-based, so it runs on devices you choose and buy from your usual supplier. We don’t sell devices, but we’re happy to recommend the best ones for your lobby. Neat Frame or Neat Board: buy from Neat (neat.no). We are an authorized reseller of the floor stand for the Neat Frame; contact our sales team for pricing. Badge printer (Enterprise): we recommend the Brother QL-820NWBc label printer. Card reader for visitor payments (Enterprise): a Stripe Terminal S700, ordered from Stripe."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which devices can I use as a station?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Any recent device that runs the latest Chrome or Safari smoothly can be a station: Neat Frame (recommended) or Neat Board: kiosk mode is built in, and you can restart the device remotely in Neat Pulse. iPad, locked to the station with Guided Access. Android tablets, in Chrome full screen or as a pinned app. Windows computers, in kiosk mode. The Neat Bar and Neat Pad are not supported. Lower-end devices may work, but with reduced video quality and slower performance."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I send an emergency message to visitors in the building?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. In an emergency, such as a fire alarm, an evacuation, a lockdown or severe weather, you can send a text message (SMS) to every visitor who is still in your building. Owners, admins and managers send it from Sign-in logs in a few clicks and choose which locations receive it. The message reaches visitors who signed in today, have not signed out yet, and entered a mobile number on a sign-in form with Emergency message turned on."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I print visitor badges?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, on the Enterprise plan. A station can print a visitor badge at the end of sign-in, and you can send documents to a printer during a live video call. Badge printer: we recommend the Brother QL-820NWBc with a 2.4-inch DK-2205 roll. Printers connect to a Windows computer that runs the Virtual Front Desk Printer app from the Microsoft Store. Every station in a location can use that location’s printers."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can visitors pay at the station?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, on the Enterprise plan. During a live video call, you send an invoice to the station screen and a payment request to a Stripe Terminal S700 card reader next to the station. The visitor pays by credit or debit card and receives the invoice and receipt by email. Card payments are processed end to end by Stripe. Virtual Front Desk does not store, process or transmit cardholder data."
+     }
+    }
+   ]
+  }
+ ]
+}

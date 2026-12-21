@@ -2,6 +2,14 @@
 
 Webflow page `675dbe2fdf9032dc756b426d`. Newest first. Nothing here is published; Joe publishes.
 
+## 21 Dec 2026 15:50 UTC: **Webflow**: FAQ expanded to 12 questions
+
+- 8 new accordion items (ids `faq-btn-5..12` / `faq-panel-5..12`, same classes as the old 4): what counts as a station and do locations cost extra; AI Agent billing; payment methods; hardware and where to buy it; which devices can be a station; emergency message; badge printing; visitor payments at the station.
+- The 4 old answers now match the KB "FAQ Subscription and Plans" (Enterprise example, $7 per extra group, Essential = check-in only, prepaid credit covers the AI Agent and never expires).
+- Page JSON-LD: one `@graph` object with SoftwareApplication (unchanged) + FAQPage (12 Qs). File: `pricing-jsonld.json`.
+- ⚠ Station-vs-location billing is inferred; emergency-message plans aren't stated in the KB; only credit card and Microsoft Marketplace are named as payment methods. "Bookable resources" (Envoy) skipped: no such VFD feature.
+- Designer snapshot: `pricing-faq-designer.png`.
+
 ## 21 Dec 2026 15:20 UTC: **Webflow**: AI agent add-on card matches Figma 4455:22158
 
 - Both add-on cards (Annually and Monthly tabs): an "Add on to any plan" header and a #171717 inner panel holding the text column and the 2-cell price box (512 px, full panel height).
