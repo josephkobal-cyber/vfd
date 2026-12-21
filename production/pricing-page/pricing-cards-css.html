@@ -1,7 +1,7 @@
 <style>
 /* /pricing plan cards, same design as the Teams page cards (20 Dec 2026). Scope: section #pricing-plans.
    Outer card with a plan label strip and chip, inner #171717 panel. Professional is the featured (green) card.
-   Tabs, the save note and the AI add-on card keep their own styles. Check icons are CSS shapes. */
+   Tabs and the save note match the Teams page too (21 Dec); the AI add-on card keeps its own styles. Check icons are CSS shapes. */
 #pricing-plans .alternative_comparison { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: stretch;
   width: 100%; max-width: none; margin: 1.5rem 0 0; }
 #pricing-plans .card_w_img { display: flex; flex-direction: column; gap: 0.625rem; width: auto; min-width: 0; box-sizing: border-box;
@@ -40,6 +40,33 @@
   width: 0.375rem; height: 0.1875rem; margin-top: 0; border-left: 1.5px solid #fff; border-bottom: 1.5px solid #fff; transform: translateY(-70%) rotate(-45deg); }
 #pricing-plans .teams_price_note { margin: auto -1.5rem 0; padding: 0.75rem 1.25rem 0; border-top: 1px solid #2a2a2a;
   opacity: 1; color: rgba(255,255,255,0.5); font-size: 0.75rem; line-height: 1.8; font-weight: 500; letter-spacing: -0.005em; text-wrap: balance; }
+/* Tabs (Joe, 21 Dec): same switcher as the MS Teams page. 158x36 pill on the right, #0f0f0f with a 1px #2a2a2a border; current tab #15b878,
+   12px Bold #090909; other tab 12px Medium, white 80%. The prepaid note sits 8px under it, right-aligned, 24px above the cards.
+   The note is in the Annually pane only, so the Monthly grid gets the same top offset (8 + 18 + 24 = 50px). */
+#pricing-plans [data-vr="price-tabs"] .w-tab-menu { display: flex; gap: 0.125rem; width: max-content; margin: 0 0 0 auto; padding: 0.125rem;
+  border: 1px solid #2a2a2a; border-radius: 3.125rem; background-color: #0f0f0f; }
+#pricing-plans [data-vr="price-tabs"] .w-tab-link { box-sizing: border-box; min-width: 4.6875rem; padding: 0.375rem 0.75rem; border-radius: 3.125rem;
+  background-color: transparent; color: rgba(255,255,255,0.8); font-size: 0.75rem; line-height: 1.5; font-weight: 500; text-align: center;
+  transition: background-color 0.2s ease, color 0.2s ease; }
+#pricing-plans [data-vr="price-tabs"] .w-tab-link:hover { color: #fff; }
+#pricing-plans [data-vr="price-tabs"] .w-tab-link.w--current { background-color: #15b878; color: #090909; font-weight: 700; }
+/* Annually shows as the active tab when no link carries w--current (Designer canvas, before Webflow's tabs script runs),
+   and the highlight follows the visible pane */
+#pricing-plans [data-vr="price-tabs"] .w-tab-menu:not(:has(.w--current)) .w-tab-link:first-child,
+#pricing-plans [data-vr="price-tabs"]:has(.w-tab-pane:nth-child(1).w--tab-active) .w-tab-link:nth-child(1),
+#pricing-plans [data-vr="price-tabs"]:has(.w-tab-pane:nth-child(2).w--tab-active) .w-tab-link:nth-child(2) { background-color: #15b878; color: #090909; font-weight: 700; }
+#pricing-plans [data-vr="price-tabs"]:has(.w-tab-pane:nth-child(1).w--tab-active) .w-tab-link:nth-child(2),
+#pricing-plans [data-vr="price-tabs"]:has(.w-tab-pane:nth-child(2).w--tab-active) .w-tab-link:nth-child(1) { background-color: transparent; color: rgba(255,255,255,0.8); font-weight: 500; }
+#pricing-plans [data-vr="price-tabs"] .w-tab-link:focus-visible { outline: 2px solid #15b878; outline-offset: 2px; }
+#pricing-plans [data-vr="price-tabs"] .w-tab-content { overflow: visible; }
+#pricing-plans [data-vr="price-tabs"] .pricing_discount_text.u-text-style-main { position: static; top: auto; right: auto; margin: 0.5rem 0 0;
+  text-align: right; font-size: 0.75rem; line-height: 1.5; font-weight: 700; color: #ababab; }
+#pricing-plans [data-vr="price-tabs"] .w-tab-pane:nth-child(2) > .alternative_comparison { margin-top: 3.125rem; }
+@media screen and (max-width: 767px) {
+  #pricing-plans [data-vr="price-tabs"] .w-tab-menu { margin-right: auto; }
+  #pricing-plans [data-vr="price-tabs"] .pricing_discount_text.u-text-style-main { text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { #pricing-plans [data-vr="price-tabs"] .w-tab-link { transition: none; } }
 @media screen and (max-width: 991px) {
   #pricing-plans .alternative_comparison { grid-template-columns: minmax(0, 1fr); max-width: 30rem; margin-left: auto; margin-right: auto; }
 }

@@ -10,7 +10,9 @@
 
 ---
 
-## Current state (updated 21 Dec 2026 07:50 UTC)
+## Current state (updated 21 Dec 2026 11:45 UTC)
+
+- **/pricing tabs (11:45 UTC, not published):** the toggle and the "*Save up to 20%" note now match the MS Teams page, and Annually shows as active when Webflow hasn't marked a tab current. Joe published staging at 07:49 UTC with the cards and FAQ; the tab change needs another publish.
 
 - **/pricing (`675dbe2fdf9032dc756b426d`), 21 Dec 07:50 UTC, not published:** the plan cards use the Teams card design (label strip, Professional green, inner #171717 panel, CSS check icons). The Annually footnote now sits in each card's footer; the old footnote bar is removed. The FAQ uses the shared accordion FAQ from the Teams page, with the same 4 questions. CSS lives in `production/pricing-page/`. The check icon is centred on /pricing and on the Teams page. ⚠ Joe to OK the new Essential label "For simple visitor sign-in". Joe to check in the Designer and publish.
 
@@ -54,6 +56,13 @@
 ---
 
 ## Log
+
+### 21 Dec 2026 11:45 UTC — /pricing: tab switcher matches the MS Teams page
+- Joe: the /pricing toggle was bigger than on the Teams page, and Annually sometimes showed as not active.
+- Tabs wrapper `b7e4f831-…713f` now has `data-vr="price-tabs"`. The cards CSS embed `76696481-…` copies the Teams tab rules: a 158×36 pill, 75×30 tabs, 12 px text, the current tab #15b878. The "*Save up to 20%" note is no longer absolutely positioned: it sits 8 px under the toggle, right-aligned, 12 px Bold #ababab. The cards start 24 px below it, and the Monthly cards get the same offset.
+- Active tab: the same CSS fallback as on Teams. Annually is green when no tab link carries Webflow's current class (Designer, before the tabs script runs), and the highlight follows the visible pane. On staging, Webflow did set the current class at load and after scrolling, so the problem showed only where that class is missing.
+- Test on published staging /pricing with the new CSS injected, at 1440 and Pixel 7: measurements identical to the Teams page; Annually stays green with no current class and no active pane. Readback identical (7,929 chars).
+- Also checked: the Teams page CSS on staging is byte-identical to `teams-page-css.html` (the 07:50 check-icon fix is live on staging). That resolves the ⚠ below.
 
 ### 21 Dec 2026 07:50 UTC — /pricing: Teams card design, footnote in card footer, shared FAQ, centred check icon
 - Joe asked to restyle the /pricing plan cards like the MS Teams page, move the footnote into the card footer, switch the FAQ to the shared FAQ component, and centre the check mark in its circle on every pricing card.

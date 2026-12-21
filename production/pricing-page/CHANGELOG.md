@@ -2,6 +2,12 @@
 
 Webflow page `675dbe2fdf9032dc756b426d`. Newest first. Nothing here is published; Joe publishes.
 
+## 21 Dec 2026 11:45 UTC: **Webflow** — tab switcher matches the MS Teams page
+
+- The tabs wrapper gets `data-vr="price-tabs"`, and the cards CSS gets the Teams tab rules: a 158×36 pill, 12 px tabs, the current tab #15b878. The prepaid note sits 8 px under the toggle (12 px Bold #ababab, right-aligned; centred on phones); the Monthly cards get the same top offset.
+- An active-tab fallback: Annually is green when no link carries `w--current`, and the highlight follows the visible pane.
+- Measured on staging with the new CSS injected: identical to the Teams page at 1440 and Pixel 7.
+
 ## 21 Dec 2026 07:50 UTC: **Webflow** — Teams card design, footnote in the card footer, shared FAQ, centred check icon
 
 - Plan cards (Annually and Monthly, 6 cards) use the MS Teams page card design. The existing elements were re-classed, so the buttons, links and plan lists are unchanged. Animated borders and plan icons are removed. Professional is the featured (green) card.
