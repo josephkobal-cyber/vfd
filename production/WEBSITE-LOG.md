@@ -10,13 +10,15 @@
 
 ---
 
-## Current state (updated 21 Dec 2026 13:20 UTC)
+## Current state (updated 21 Dec 2026 15:20 UTC)
 
 - **Integrations links shown again (13:20 UTC, not published):** header mega-menu row, mobile Product dropdown item and footer link are visible again (Joe: "we are ready to launch those pages"). They link to the overview page `6b19ccb2…` (/integrations). ⚠ www /integrations still returns 404 until Joe publishes to the custom domains.
 
 - **Client stories slider redesign (13:20 UTC, not published), /pricing and homepage:** H2 title "Stories from the front desk" over the grey subtitle; 2 square arrow buttons bottom right (chevrons centred in the Designer too, via `u-margin-trim-off`); a 5-dot window bottom left that slides with the active dot (Joe's spec); "16 stories to read" counts the cards automatically. Endless loop from 12:16 kept. The homepage no longer clones the cards. Source: `production/pricing-page/client-slider-loop.js`. Joe to check in the Designer and publish.
 
-- **Queued (Joe, 21 Dec):** AI agent add-on card on /pricing to Figma `3221:9326`; expand the /pricing FAQ (Envoy-style questions, sourced answers only).
+- **/pricing AI agent add-on card (15:20 UTC, not published):** both cards (Annually and Monthly tabs) now match Figma `4455:22158`: an "Add on to any plan" header line over a #171717 panel; "AI Agent" title, the same description, and a "How AI agent works" button to /ai-receptionist (the Monthly card used to go to /free-demo-trial). The 2-cell price box is on the right and stacks under the text at ≤991 px. Old icons are hidden, not deleted. ⚠ Joe to check in the Designer.
+
+- **Queued (Joe, 21 Dec):** expand the /pricing FAQ (Envoy-style questions, sourced answers only).
 
 - **/pricing tabs (11:45 UTC, not published):** the toggle and the "*Save up to 20%" note now match the MS Teams page, and Annually shows as active when Webflow hasn't marked a tab current (Joe confirmed in the Designer, 21 Dec). Joe published staging at 07:49 UTC with the cards and FAQ; the tab change needs another publish.
 
@@ -62,6 +64,20 @@
 ---
 
 ## Log
+
+### 21 Dec 2026 15:20 UTC — /pricing: AI agent add-on card matches Figma
+- Joe: "also adjust the AI agent add-on to this design" (Figma `3221:9326`, card `4455:22158`).
+- Both add-on cards: Annually `69f2ad7b-8560-5185-0227-fed7aef30fc6` and Monthly `4d66b655-2940-ee91-737f-c2534c5ada9a`.
+  - New header text "Add on to any plan" (`.add_on_head`) and a panel (`.add_on_panel`, #171717, radius 20, padding 24). The text column and the price box were moved into the panel.
+  - `cc_addon` combos on add_on_wrap, inner_wrap, pricing_title, price_sub_title, btn_main_wrap, price_wrap, ai_price_one/two, ai_price_txt, ai_pricing_txt. No global style changed.
+  - Title "AI Agent" in both cards. Button "How AI agent works" (screen-reader labels too) → /ai-receptionist in both cards; the Monthly card used to link /free-demo-trial.
+  - Icons hidden (visibility off): SVG `c9618243-…`, image `1d6ee0a9-…`.
+- Checked: Designer snapshot and staging emulation at 1440, 820 and Pixel 7, with no horizontal overflow. At 1440 the price box is 512×180 and the button is 49 px, the same as Figma. Side by side: `production/pricing-page/ai-agent-card-figma-vs-webflow.png`.
+- ⚠ Differences from Figma:
+  - "+ $0.10/min" is SemiBold like "$9.99/mo"; Figma has it Bold.
+  - The "-20%" chip in the Figma layers is hidden there, so it is not built.
+  - Tablet and phone layouts are mine (Figma is desktop only).
+- Not published.
 
 ### 21 Dec 2026 13:20 UTC — Integrations links shown in header and footer
 - Joe: "please unhide in the navbar and in the footer the Integrations link, as we are ready to launch those pages".

@@ -2,6 +2,15 @@
 
 Webflow page `675dbe2fdf9032dc756b426d`. Newest first. Nothing here is published; Joe publishes.
 
+## 21 Dec 2026 15:20 UTC: **Webflow**: AI agent add-on card matches Figma 4455:22158
+
+- Both add-on cards (Annually and Monthly tabs): an "Add on to any plan" header and a #171717 inner panel holding the text column and the 2-cell price box (512 px, full panel height).
+- The title is "AI Agent" in both. The button reads "How AI agent works" and links to /ai-receptionist in both (the Monthly card linked to /free-demo-trial).
+- New classes `add_on_head`, `add_on_panel`, plus `cc_addon` combos on the existing classes. No global style changes. Old icons hidden.
+- At ≤991 px the price box drops under the text, full width. Phone: title 32 px, prices 22 px.
+- ⚠ Figma has "+ $0.10/min" Bold; the build uses SemiBold for both prices. The hidden "-20%" chip in the Figma layers is not built.
+- Side by side: `ai-agent-card-figma-vs-webflow.png`.
+
 ## 21 Dec 2026 13:20 UTC: **Webflow**: client stories slider: title, arrows, 5-dot window, live counter
 
 - H2 "Stories from the front desk" over the grey subtitle (`client_reviews_titles` wrapper).
