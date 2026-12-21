@@ -10,7 +10,9 @@
 
 ---
 
-## Current state (updated 21 Dec 2026 16:00 UTC)
+## Current state (updated 21 Dec 2026 18:10 UTC)
+
+- **Pricing research for Jeff (18:10 UTC, no site change):** Claude Doc "VFD pricing page: competitor gaps and AI readiness" (https://claude.ai/artifact/WN8GQoQwgjv9TmSCjJnBTS). Compares /pricing with Envoy, Greetly, The Receptionist, Sine, Teamgo and ALICE, and tests 9 buying questions in AI search. Main fixes: publish the 12-FAQ update; resolve the "Annually" tab vs the KB's "no annual discount"; one name for the AI add-on; get Software Advice / Capterra CA listings updated. Joe to share the doc with Jeff.
 
 - **Plans comparison modal (Figma only, 16:00 UTC):** designed in Joe's frame "PRICING 2.1 / PLANS COMPARISON TABLE MODAL" (`4465:25448`), inside his `modal-overlay`. Webflow-style table: Essential / Professional / Enterprise columns, 7 collapsible groups, info icon on every row; "Price per station / month" shows the info-open state. Full content spec below it (`4474:147`). Joe's rule: design only, no Webflow build yet. ⚠ Joe to review the rows and groups.
 
@@ -66,6 +68,13 @@
 ---
 
 ## Log
+
+### 21 Dec 2026 18:10 UTC — Research: pricing page vs competitors, and AI answers
+
+- Doc for Jeff: https://claude.ai/artifact/WN8GQoQwgjv9TmSCjJnBTS (private until Joe shares it).
+- Read the live /pricing (published 15 Dec 21:56 UTC) and the pricing pages of Envoy, Greetly, The Receptionist, Sine, Teamgo, ALICE (21 Dec). SwipedOn skipped (redirects to a blocked host).
+- 9 AI-search buying questions: list prices found, but stale $22 / $38 / $39 / $99 / $82 figures from the old page and review sites, an "Enterprise $29" misread, and no AI add-on price.
+- 8 ranked fixes in the doc. Open: Jeff to decide the Annually wording and the add-on name; facts for discounts, volume, data location and support levels ⚠.
 
 ### 21 Dec 2026 16:10 UTC — Figma: comparison modal check icons smaller
 - Joe: "lets make the check circles smaller a bit". Component Compare / Check `4474:30` scaled 22 → 18 px; the 37 check cells in both modals (`4475:220`, `4475:348`) re-centred (padding-top 23). Figma only.

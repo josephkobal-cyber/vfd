@@ -2,6 +2,10 @@
 
 Webflow page `675dbe2fdf9032dc756b426d`. Newest first. Nothing here is published; Joe publishes.
 
+## 21 Dec 2026 18:10 UTC: **Research**: competitor gaps and AI readiness (no site change)
+
+- Claude Doc for Jeff: https://claude.ai/artifact/WN8GQoQwgjv9TmSCjJnBTS. 15 questions competitors answer that /pricing doesn't, a 6-vendor snapshot, 9 AI-search tests, 8 causes and 8 ranked fixes.
+
 ## 21 Dec 2026 16:10 UTC: **Figma**: comparison modal check icons 22 → 18 px
 
 - Component `4474:30` rescaled; check cells re-centred in both modals.
