@@ -10,7 +10,9 @@
 
 ---
 
-## Current state (updated 21 Dec 2026 18:10 UTC)
+## Current state (updated 21 Dec 2026 19:02 UTC)
+
+- **MS Teams page pricing (19:02 UTC, not published):** Enterprise is now the green highlighted card on both tabs (Jeff: most popular plan); Professional is dark. The Enterprise chip reads "Popular" and Professional's "-20%" chip is gone (edited in the Designer, not by Claude). ⚠ Figma and /pricing still highlight Professional.
 
 - **Pricing research for Jeff (18:10 UTC, no site change):** Claude Doc "VFD pricing page: competitor gaps and AI readiness" (https://claude.ai/artifact/WN8GQoQwgjv9TmSCjJnBTS). Compares /pricing with Envoy, Greetly, The Receptionist, Sine, Teamgo and ALICE, and tests 9 buying questions in AI search. Main fixes: publish the 12-FAQ update; resolve the "Annually" tab vs the KB's "no annual discount"; one name for the AI add-on; get Software Advice / Capterra CA listings updated. Joe to share the doc with Jeff.
 
@@ -68,6 +70,12 @@
 ---
 
 ## Log
+
+### 21 Dec 2026 19:02 UTC — MS Teams page: Enterprise highlighted green (Jeff)
+
+- Page CSS embed `c42d8879-…` on `6b26f0018a4917192a1c0a34`: green outer card, label and chip colours moved from Professional (`:first-child`) to Enterprise (`:last-child`). Readback identical.
+- Chips were changed in the Designer in parallel ("Popular" on Enterprise, Professional "-20%" removed); not touched.
+- Open: Figma cards and /pricing still highlight Professional; Joe to say whether to change them. Joe publishes.
 
 ### 21 Dec 2026 18:10 UTC — Research: pricing page vs competitors, and AI answers
 

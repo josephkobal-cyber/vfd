@@ -4,6 +4,14 @@ Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integra
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
 
+## 21 Dec 2026 19:02 UTC: **Webflow** — pricing: Enterprise is the green, highlighted plan (Jeff)
+
+- Jeff: "Please highlight with green the Enterprise plan at 109 as being the most popular plan instead of professional."
+- Page CSS embed `c42d8879-…`: the 3 highlight rules (green outer card, dark label text, dark chip) now target `.card_w_img:last-child` (Enterprise) instead of `:first-child` (Professional), on both tabs. Professional is now the #0f0f0f card. Embed readback identical (47,350 chars).
+- In the Designer at the same time (not by Claude): the Professional "-20%" chip was removed and the Enterprise chip now reads "Popular". Left as is.
+- Designer snapshot (Annually): `review-2026-12-20/pricing-enterprise-green-designer.png`. The Monthly pane can't be snapshotted while hidden; same rule, same two-card grid.
+- ⚠ Figma 4307:7035 / 4307:7110 still shows Professional green. ⚠ /pricing and the comparison modal still highlight Professional.
+
 ## 21 Dec 2026 13:20 UTC: **Webflow** — "Integrations" links shown again in the header and footer (not published by me)
 
 - **Joe:** "please unhide in the navbar and in the footer the Integrations link, as we are ready to launch those pages".

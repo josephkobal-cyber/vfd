@@ -271,20 +271,20 @@ img.card_image.cc-no-ratio[height] { width: 100%; height: auto; }
 }
 @media (prefers-reduced-motion: reduce) { #teams-pricing [data-vr="price-tabs"] .w-tab-link { transition: none; } }
 /* Pricing cards (Figma 4307:7035 / 4307:7110, 20 Dec): outer card with a plan label strip and chip, inner #171717 panel.
-   Professional outer #15b878, Enterprise outer #0f0f0f, both 1px #2a2a2a, radius 23px, padding 12 4 4 4. Check icons are CSS shapes. */
+   Enterprise outer #15b878 (Jeff 21 Dec: most popular plan), Professional outer #0f0f0f, both 1px #2a2a2a, radius 23px, padding 12 4 4 4. Check icons are CSS shapes. */
 #teams-pricing [data-vr="price-tabs"] .alternative_comparison { max-width: 53.75rem; margin-left: auto; margin-right: auto;
   grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
 #teams-pricing [data-vr="price-tabs"] .card_w_img { display: flex; flex-direction: column; gap: 0.625rem; width: auto; box-sizing: border-box;
   padding: 0.75rem 0.25rem 0.25rem; border: 1px solid #2a2a2a; border-radius: 1.4375rem; background-color: #0f0f0f; }
-#teams-pricing [data-vr="price-tabs"] .card_w_img:first-child { background-color: #15b878; }
+#teams-pricing [data-vr="price-tabs"] .card_w_img:last-child { background-color: #15b878; }
 #teams-pricing [data-vr="price-tabs"] [data-vr="plan-head"] { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
   min-height: 1.5rem; padding: 0 1.25rem; }
 #teams-pricing [data-vr="price-tabs"] [data-vr="plan-head"] .card_w_img_badge { margin: 0; font-size: 0.875rem; line-height: 1.5; font-weight: 500;
   color: rgba(255,255,255,0.8); }
-#teams-pricing [data-vr="price-tabs"] .card_w_img:first-child [data-vr="plan-head"] .card_w_img_badge { font-weight: 600; color: rgba(0,0,0,0.8); }
+#teams-pricing [data-vr="price-tabs"] .card_w_img:last-child [data-vr="plan-head"] .card_w_img_badge { font-weight: 600; color: rgba(0,0,0,0.8); }
 #teams-pricing [data-vr="price-tabs"] [data-vr="plan-chip"] { flex: none; padding: 0.25rem 0.75rem 0.3125rem; border-radius: 2rem;
   background-color: #15b878; color: #090909; font-size: 0.75rem; line-height: 1.25; font-weight: 800; }
-#teams-pricing [data-vr="price-tabs"] .card_w_img:first-child [data-vr="plan-chip"] { background-color: #0f0f0f; color: #fff; }
+#teams-pricing [data-vr="price-tabs"] .card_w_img:last-child [data-vr="plan-chip"] { background-color: #0f0f0f; color: #fff; }
 #teams-pricing [data-vr="price-tabs"] .card_w_img_text_wrap { flex: 1 1 auto; align-items: stretch; box-sizing: border-box; overflow: hidden;
   padding: 1.5rem 1.5rem 0.75rem; border: 1px solid #2a2a2a; border-radius: 1.25rem; background-color: #171717; }
 #teams-pricing [data-vr="price-tabs"] .card_w_img_text_wrap:not(:has(.teams_price_note)) { padding-bottom: 0; }
