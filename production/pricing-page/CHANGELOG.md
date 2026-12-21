@@ -2,6 +2,12 @@
 
 Webflow page `675dbe2fdf9032dc756b426d`. Newest first. Nothing here is published; Joe publishes.
 
+## 21 Dec 2026 12:16 UTC: **Webflow**: client stories slider loops endlessly
+
+- Problem: after the last card the row showed 2 cards and then blank space before it jumped back to the first card.
+- Fix: `client-slider-loop.js` is appended to the section embed `414ec69f-cb44-d53a-0d05-7ef1c31267c5`; the existing equalizer and dot-sync scripts are unchanged. The same script is in the homepage footer code.
+- Tested at 1440 and Pixel 7, forwards and backwards. See WEBSITE-LOG.
+
 ## 21 Dec 2026 11:45 UTC: **Webflow** — tab switcher matches the MS Teams page
 
 - The tabs wrapper gets `data-vr="price-tabs"`, and the cards CSS gets the Teams tab rules: a 158×36 pill, 12 px tabs, the current tab #15b878. The prepaid note sits 8 px under the toggle (12 px Bold #ababab, right-aligned; centred on phones); the Monthly cards get the same top offset.

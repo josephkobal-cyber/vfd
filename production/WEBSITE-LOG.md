@@ -10,7 +10,9 @@
 
 ---
 
-## Current state (updated 21 Dec 2026 11:45 UTC)
+## Current state (updated 21 Dec 2026 12:16 UTC)
+
+- **Client stories slider loops endlessly (12:16 UTC, not published):** on /pricing, after the last card ("SpacePlus") came 2 cards and then blank space. A ring script now follows the last card with the first cards again, forwards and backwards. It is on /pricing (section embed `414ec69f-…`) and the homepage (page footer code). Source: `production/pricing-page/client-slider-loop.js`. Joe to publish and check.
 
 - **/pricing tabs (11:45 UTC, not published):** the toggle and the "*Save up to 20%" note now match the MS Teams page, and Annually shows as active when Webflow hasn't marked a tab current (Joe confirmed in the Designer, 21 Dec). Joe published staging at 07:49 UTC with the cards and FAQ; the tab change needs another publish.
 
@@ -56,6 +58,22 @@
 ---
 
 ## Log
+
+### 21 Dec 2026 12:16 UTC — Client stories slider: endless loop on /pricing and the homepage
+- Joe: after the last slide the "trusted by businesses" slider didn't loop back; it showed blank space.
+- Cause: the native slider's mask is one card wide, and the other cards show through overflow. At slides 14, 15 and 16 of 16 no cards follow, so the row shows 3, 2, then 1 card before it jumps back. The homepage hides this by repeating the 16 cards 4 times (64 slides), so it only runs out after about 3 minutes.
+- Fix: a script (`production/pricing-page/client-slider-loop.js`, 2.7 KB, no library) leaves Webflow in charge of autoplay, swipe, arrows and dots. It switches off Webflow's per-slide transform and places each card on a ring with the CSS `translate` property, so a card that leaves on one side joins the other end. Cards slide normally; one that crosses the seam starts beside its new place, so nothing sweeps across the row.
+- Installed:
+  - /pricing: appended to the section script embed `414ec69f-cb44-d53a-0d05-7ef1c31267c5`. The two existing scripts (card-height equalizer, dot sync) are unchanged.
+  - Homepage `67581630da28ae25cc79b084`: page footer code, after the dot-sync script.
+  - Both read back identical.
+- Tests on published staging with the script injected:
+  - 1440: autoplay through 20 steps keeps a full row; at least 4 cards fully in view, and the last card is followed by cards 1, 2, 3.
+  - Pixel 7: 18 steps, always 2 cards or more in view.
+  - Frame sampling across the 15→16→1 wrap and one step back from 1 to 16: every visible card moves one card width smoothly.
+  - Homepage (64 slides) works the same.
+- Screenshots: `production/pricing-page/slider-loop-before-after.png`, `slider-loop-after-pixel7.png`.
+- Open: Joe to publish and check on staging. ⚠ It needs the CSS `translate` property (Safari 14.1+, Chrome 104+). Older browsers keep the old behaviour.
 
 ### 21 Dec 2026 11:45 UTC — /pricing: tab switcher matches the MS Teams page
 - Joe: the /pricing toggle was bigger than on the Teams page, and Annually sometimes showed as not active.
