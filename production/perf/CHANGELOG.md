@@ -10,6 +10,10 @@ Exact = recorded by the system (Bunny file timestamp, Webflow record, PageSpeed 
 Nothing on Bunny was overwritten or deleted: all new files are in the new `optimized/` folder.
 Backups of every replaced code block are in this folder.
 
+## 21 Dec 2026 20:20 UTC: **Webflow** — /video-reception Teams Displays image
+
+- Page `6ae05237…c900`, img `427703c2-…d442` now uses Bunny `optimized/ms-teams-display-v2.webp` with the new alt (no width/height, which distort it at 1440). Not published.
+
 ## 21 Dec 2026 20:16 UTC: **Webflow + Bunny** — Teams Displays card image (Teams page + homepage)
 
 - New file on Bunny `optimized/ms-teams-display-v2.webp` (1242×644, WebP q92, 46.9 KB), exported at 2× from Figma `4307:6580`: ThinkSmart View with the "Welcome to Acme Inc." screen. 404-checked, PUT 201, sha256 verified through the CDN; nothing overwritten.

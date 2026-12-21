@@ -10,9 +10,9 @@
 
 ---
 
-## Current state (updated 21 Dec 2026 20:16 UTC)
+## Current state (updated 21 Dec 2026 20:20 UTC)
 
-- **Teams Displays card image (20:16 UTC, not published), MS Teams page and homepage:** both now show the ThinkSmart "Welcome to Acme Inc." image from Figma (`4489:37415`), Bunny `optimized/ms-teams-display-v2.webp`. /video-reception still uses the old `ms-teams-display.webp`. Joe publishes.
+- **Teams Displays card image (20:16 UTC, not published), MS Teams page and homepage:** both now show the ThinkSmart "Welcome to Acme Inc." image from Figma (`4489:37415`), Bunny `optimized/ms-teams-display-v2.webp`. /video-reception too (20:20 UTC). Joe publishes.
 
 - **Setup Finder redesign (Figma only, 19:46 UTC):** all 25 screens of the current prototype are on page "↳ Setup finder (UX)" (`4454:21839`), in order and labelled, ready for Joe's UX/UI redesign for Jeff.
 
@@ -76,6 +76,12 @@
 ---
 
 ## Log
+
+### 21 Dec 2026 20:20 UTC — /video-reception: same new Teams Displays image
+
+- Joe: "Update video reception". Page `6ae052371d91b879288ec900`, img `427703c2-…d442`: src `optimized/ms-teams-display-v2.webp`, new alt, decoding async. No width/height: as on the homepage, they squash the image at 1440 (tested: 652×644 with them, 652×338 without).
+- Checked on staging at 1440 and Pixel 7 with the new src patched in: correct ratio. Not published.
+- Same trailing comma in this card's copy ("…move to a new platform,").
 
 ### 21 Dec 2026 20:16 UTC — Teams Displays card: new Acme ThinkSmart image (Teams page + homepage)
 
