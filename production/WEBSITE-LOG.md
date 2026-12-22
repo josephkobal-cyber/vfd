@@ -10,7 +10,7 @@
 
 ---
 
-## Current state (updated 21 Dec 2026 21:53 UTC)
+## Current state (updated 22 Dec 2026 19:24 UTC)
 
 - **Teams Displays card image (20:16 UTC, not published), MS Teams page and homepage:** both now show the ThinkSmart "Welcome to Acme Inc." image from Figma (`4489:37415`), Bunny `optimized/ms-teams-display-v2.webp`. /video-reception too; the card copy on the homepage and /video-reception now matches the Teams page (20:20 UTC). Joe publishes.
 
@@ -76,6 +76,13 @@
 ---
 
 ## Log
+
+### 22 Dec 2026 19:24 UTC — Check only: noindex on 7 /solutions pages
+
+- Joe asked whether /solutions/professional-offices has noindex. Yes: production and staging both serve `meta name="robots" content="noindex"` (no X-Robots-Tag header; robots.txt allows everything; canonical points to itself).
+- The same tag is on manufacturing, hospitality, public-spaces, coworking, government and outdoor-stations. healthcare, retail and building-security-compliance have none. The 7 noindexed pages are also missing from sitemap.xml (79 URLs; only those 3 solutions pages are listed).
+- The tag sits in Webflow's own head output (right after the viewport meta, before the site CSS and custom code), so it most likely comes from the page settings' sitemap/indexing toggle, not custom code. ⚠ Not confirmed in the Designer.
+- Nothing changed. Open: Joe to decide whether these pages should be indexed (the Teams page industry cards link to all 7).
 
 ### 21 Dec 2026 21:53 UTC — Enterprise label shortened: "For multiple locations" (/pricing + MS Teams page)
 
