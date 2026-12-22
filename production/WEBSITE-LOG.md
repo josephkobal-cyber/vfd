@@ -95,6 +95,46 @@
 
 ## Log
 
+### 22 Dec 2026 22:46 UTC — Figma: station themes landing page wireframe (/branded-check-in-kiosk)
+- Frame "LP wireframe · /branded-check-in-kiosk" `4548:1417` on page `4454:21818` (x=0, y=13000). Greyscale wireframe with real copy. Each section has notes on the right: Purpose, SEO/AI, Links, Build, Idea, ⚠.
+- Joe's briefing answers:
+  - Audience: prospects first, plus a short "already a customer" block.
+  - URL: /branded-check-in-kiosk.
+  - Buttons: Start free trial (main) and See all themes (secondary); Book a demo only in the final CTA.
+  - Evergreen page, no launch date.
+  - Scope: themes, branding, the visitor options screen, languages, widgets and devices.
+  - Proof: logos, real customer stations and a quote (Joe to provide).
+  - Industry hints stay soft ("Popular with…", any theme works anywhere).
+- Sections:
+  - S0 SEO setup (title, meta, keywords, schema)
+  - S1 Hero
+  - S2 AI quick-answer box
+  - S3 Before/after slider
+  - S4 Interactive theme gallery (#themes) with "type your company name"
+  - S5 Annotated "make it yours" screen
+  - S6 Video backgrounds
+  - S7 Journey storyboard (Welcome → Closed screen)
+  - S8 Visitor options
+  - S9 Languages
+  - S10 Devices
+  - S11 Multi-location
+  - S12 How it works + existing customers
+  - S13 Proof
+  - S14 Plans
+  - S15 FAQ (12 Qs, FAQPage)
+  - S16 Final CTA + explore more
+  - S17 Inbound internal link map
+- Facts come from the help center: "Station themes" (Professional & Enterprise; per station; Owners/Admins/Managers; new stations start on Glass), "Customization, logo and backgrounds", "Video as background" (MP4/WebM/OGG up to 100 MB) and "Office hours and the closed screen".
+- ⚠ Open:
+  - Plan gating (help center says Pro & Enterprise; Joe "not decided").
+  - Language count.
+  - Android/Windows theme support.
+  - Search volumes.
+  - Customer photos and the quote.
+  - Demo link.
+- No Webflow change.
+
+
 ### 22 Dec 2026 21:26 UTC — Figma: station Languages screen set
 - New component set "Station screen / Languages" `4541:3022` on page `4454:21818`, at x=6000, y=3000. It has 7 themes × iPad Landscape, iPad Portrait and Neat Frame, matched to Joe's 6 portrait screenshots.
 - 23 languages; Russian removed at Joe's request. English is the selected item, with the accent fill and a check.
