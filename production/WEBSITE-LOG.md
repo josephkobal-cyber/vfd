@@ -81,7 +81,7 @@
 
 - Joe asked whether /solutions/professional-offices has noindex. Yes: production and staging both serve `meta name="robots" content="noindex"` (no X-Robots-Tag header; robots.txt allows everything; canonical points to itself).
 - The same tag is on manufacturing, hospitality, public-spaces, coworking, government and outdoor-stations. healthcare, retail and building-security-compliance have none. The 7 noindexed pages are also missing from sitemap.xml (79 URLs; only those 3 solutions pages are listed).
-- The tag sits in Webflow's own head output (right after the viewport meta, before the site CSS and custom code), so it most likely comes from the page settings' sitemap/indexing toggle, not custom code. ⚠ Not confirmed in the Designer.
+- The tag sits in Webflow's own head output (right after the viewport meta, before the site CSS and custom code), and Joe's screenshot (22 Dec) confirms the cause: Page settings > SEO > "Sitemap indexing" is Off on professional-offices. The MCP page API has no field for this toggle (only title, slug, draft, folder, SEO title/description, OG, schema), so it has to be switched in the Designer.
 - Nothing changed. Open: Joe to decide whether these pages should be indexed (the Teams page industry cards link to all 7).
 
 ### 21 Dec 2026 21:53 UTC — Enterprise label shortened: "For multiple locations" (/pricing + MS Teams page)
