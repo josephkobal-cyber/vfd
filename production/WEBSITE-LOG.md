@@ -27,6 +27,7 @@
   - "Station screen / Languages" `4541:3022` (added 22 Dec 2026 21:26 UTC, at x=6000): the "Available languages" picker. It lists 23 languages without Russian, with English selected. Portrait uses 2 columns and landscape uses 4; the list area clips like the station's scrolling list. Properties: Title, names, logo, Back button, Background media.
   - The Calling, In call and Rating sets and the board moved right twice, 3000px each time, to make room.
   - Demo board `4532:150`.
+  - Landing page wireframe `4548:1417` (/branded-check-in-kiosk). Themes are on every plan from Essential (Jeff, 22 Dec). **At launch (Joe said to wait):** add "Station themes" to the Essential card on /pricing, and update the help center article "Station themes", which still says Professional and Enterprise.
   - ⚠ Not in Joe's screenshots, so inferred: the Custom theme look (VFD green), all Neat Frame layouts (the portrait layout scaled), the Clock/Weather widget styling, the Choices option labels and the Choices portrait layouts.
 
 
