@@ -10,7 +10,7 @@
 
 ---
 
-## Current state (updated 22 Dec 2026 19:24 UTC)
+## Current state (updated 22 Dec 2026 19:28 UTC)
 
 - **Teams Displays card image (20:16 UTC, not published), MS Teams page and homepage:** both now show the ThinkSmart "Welcome to Acme Inc." image from Figma (`4489:37415`), Bunny `optimized/ms-teams-display-v2.webp`. /video-reception too; the card copy on the homepage and /video-reception now matches the Teams page (20:20 UTC). Joe publishes.
 
@@ -76,6 +76,11 @@
 ---
 
 ## Log
+
+### 22 Dec 2026 19:28 UTC — Verified: all 10 /solutions pages indexable
+
+- Joe switched Sitemap indexing on for the 7 noindexed /solutions pages and published (Last Published 22 Dec 2026 19:28:08 UTC).
+- Live check: professional-offices, manufacturing, hospitality, public-spaces, coworking, government, outdoor-stations, healthcare, retail and building-security-compliance all return 200, with no robots meta and no X-Robots-Tag, and are all in sitemap.xml (79 → 86 URLs). Closed.
 
 ### 22 Dec 2026 19:24 UTC — Check only: noindex on 7 /solutions pages
 
