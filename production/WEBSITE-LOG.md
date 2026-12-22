@@ -23,8 +23,10 @@
     - "Device / iPad Pro 11 · Space Gray" `4529:170` (Portrait/Landscape)
     - "Device / Neat Frame" `4529:205`
     - The Screen layer is an exposed nested instance: change Theme and copy from the device, swap it for other screens.
+  - "Station screen / Choices" `4537:2626` (added 22 Dec 2026 21:18 UTC): the "How can we help you today?" screen after Touch to begin. Up to 6 options with editable labels; options 2–6 can be switched on or off (4 are on by default). Lobby, Clinic and Corporate use list rows; Custom, Urban, Studio and Glass use tiles.
+  - The Calling, In call and Rating sets and the board moved 3000px right to make room.
   - Demo board `4532:150`.
-  - ⚠ Not in Joe's screenshots, so inferred: the Custom theme look (VFD green), all Neat Frame layouts (the portrait layout scaled), the Clock/Weather widget styling, the Choices screen (not built yet).
+  - ⚠ Not in Joe's screenshots, so inferred: the Custom theme look (VFD green), all Neat Frame layouts (the portrait layout scaled), the Clock/Weather widget styling, the Choices option labels and the Choices portrait layouts.
 
 
 - **Teams Displays card image (20:16 UTC, not published), MS Teams page and homepage:** both now show the ThinkSmart "Welcome to Acme Inc." image from Figma (`4489:37415`), Bunny `optimized/ms-teams-display-v2.webp`. /video-reception too; the card copy on the homepage and /video-reception now matches the Teams page (20:20 UTC). Joe publishes.
@@ -91,6 +93,30 @@
 ---
 
 ## Log
+
+### 22 Dec 2026 21:18 UTC — Figma: station Choices screen set
+- New component set "Station screen / Choices" `4537:2626` on page `4454:21818`, at x=3000, y=3000. It has 7 themes × iPad Landscape, iPad Portrait and Neat Frame.
+- Matched to Joe's 6 landscape screenshots of the Choices screen:
+  - Lobby: serif list rows.
+  - Clinic: pill rows with a round green go button.
+  - Corporate: the navy sidebar with clock and date, and flat rows.
+  - Urban: a sky-blue tile.
+  - Studio: a pink tile with a hard shadow.
+  - Glass: frosted tiles.
+- Custom uses green tiles. ⚠ That look is inferred.
+- Options are more varied than the demo's single "Call Joe":
+  1. Talk to reception
+  2. I have an appointment
+  3. Delivery or pickup
+  4. Job interview
+  5. Contractor sign-in (off by default)
+  6. Check out (off by default)
+- The first tile gets the accent colour.
+- Properties: Location name, Station name, Question, Option 1–6 label, Show option 2–6, Location and station name, Logo, Back button, Background media.
+- Fixed the invisible "English" label on Corporate portrait and Neat.
+- The Calling, In call and Rating sets and the demo board moved 3000px right.
+- ⚠ The portrait and Neat Choices layouts are inferred (options stacked under the question).
+
 
 ### 22 Dec 2026 21:01 UTC — Figma: station themes screen configurator
 - Page `4454:21818` in file qK3KyrNBtBinTTvl8DsFYP. Joe asked for a component-based configurator so he can build station designs per theme quickly.
