@@ -24,7 +24,8 @@
     - "Device / Neat Frame" `4529:205`
     - The Screen layer is an exposed nested instance: change Theme and copy from the device, swap it for other screens.
   - "Station screen / Choices" `4537:2626` (added 22 Dec 2026 21:18 UTC): the "How can we help you today?" screen after Touch to begin. Up to 6 options with editable labels; options 2–6 can be switched on or off (4 are on by default). Lobby, Clinic and Corporate use list rows; Custom, Urban, Studio and Glass use tiles.
-  - The Calling, In call and Rating sets and the board moved 3000px right to make room.
+  - "Station screen / Languages" `4541:3022` (added 22 Dec 2026 21:26 UTC, at x=6000): the "Available languages" picker. It lists 23 languages without Russian, with English selected. Portrait uses 2 columns and landscape uses 4; the list area clips like the station's scrolling list. Properties: Title, names, logo, Back button, Background media.
+  - The Calling, In call and Rating sets and the board moved right twice, 3000px each time, to make room.
   - Demo board `4532:150`.
   - ⚠ Not in Joe's screenshots, so inferred: the Custom theme look (VFD green), all Neat Frame layouts (the portrait layout scaled), the Clock/Weather widget styling, the Choices option labels and the Choices portrait layouts.
 
@@ -93,6 +94,21 @@
 ---
 
 ## Log
+
+### 22 Dec 2026 21:26 UTC — Figma: station Languages screen set
+- New component set "Station screen / Languages" `4541:3022` on page `4454:21818`, at x=6000, y=3000. It has 7 themes × iPad Landscape, iPad Portrait and Neat Frame, matched to Joe's 6 portrait screenshots.
+- 23 languages; Russian removed at Joe's request. English is the selected item, with the accent fill and a check.
+- Item styles by theme:
+  - Lobby: cream rows with Poppins labels.
+  - Urban: dark rows.
+  - Clinic: pill outlines.
+  - Corporate: white boxes.
+  - Studio: thick black outlines, pink selected item.
+  - Glass: frosted pills, white selected item.
+- Script fonts: Arabic, Japanese, Korean and Chinese use Noto Sans fonts. Ukrainian and Vietnamese use Inter wherever the theme font lacks those glyphs.
+- The Calling, In call and Rating sets and the demo board moved another 3000px right.
+- ⚠ The landscape layout (4 columns) and the Custom/Neat layouts are inferred.
+
 
 ### 22 Dec 2026 21:18 UTC — Figma: station Choices screen set
 - New component set "Station screen / Choices" `4537:2626` on page `4454:21818`, at x=3000, y=3000. It has 7 themes × iPad Landscape, iPad Portrait and Neat Frame.
