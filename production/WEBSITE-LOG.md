@@ -96,6 +96,20 @@
 
 ## Log
 
+### 22 Dec 2026 23:00 UTC — Station themes LP wireframe: dedicated video background section
+- Joe asked for a section dedicated to background video, which he sees as unique to VFD. The old S6 band in wireframe `4548:1417` is replaced by a full section, "S6 · Video backgrounds (dedicated)":
+  - Near-black, film-like layout.
+  - H2: "Turn your entrance screen into a moving welcome".
+  - A big landscape iPad and a portrait Neat Frame, each playing a loop.
+  - A clickable built-in library strip, with "Your video +".
+  - Six idea cards (H3): brand film, building/view, seasonal campaigns, showroom, ambient loop, after hours on the closed screen.
+  - 3 spec cards from the help center: library or own MP4/WebM/OGG up to 100 MB; colour overlay; match orientation and resolution.
+  - "Works with every theme" (a video replaces the theme gradient).
+  - Buttons: Start free trial, See video settings.
+- Build notes: H.264 720p, under 2 MB per clip, poster image, IntersectionObserver, portrait clip desktop-only.
+- ⚠ Uniqueness: a quick look at the Envoy, Greetly, Sine and Teamgo product pages found no video background mention (SwipedOn and The Receptionist did not load). The copy stays soft: "Most check-in screens sit still".
+
+
 ### 22 Dec 2026 22:54 UTC — Station themes LP wireframe: themes on every plan (from Essential)
 - Jeff confirmed to Joe that station themes are available from the Essential plan.
 - Wireframe `4548:1417` updated:
