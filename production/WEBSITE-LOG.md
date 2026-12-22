@@ -10,7 +10,22 @@
 
 ---
 
-## Current state (updated 22 Dec 2026 19:28 UTC)
+## Current state (updated 22 Dec 2026 21:01 UTC)
+
+- **Station themes screen configurator (Figma only, 21:01 UTC):** on page "↳ NEW Station design themes" (`4454:21818`). This is for the new station themes launch; the landing page structure comes next.
+  - Variable collection "Station theme" has 7 modes: Custom, Lobby, Urban, Clinic, Corporate, Studio, Glass.
+  - Screen sets (each 7 themes × iPad Landscape, iPad Portrait, Neat Frame):
+    - Home `4526:48`
+    - Calling `4527:858`
+    - In call `4527:1366`
+    - Rating `4527:2219`
+  - Devices:
+    - "Device / iPad Pro 11 · Space Gray" `4529:170` (Portrait/Landscape)
+    - "Device / Neat Frame" `4529:205`
+    - The Screen layer is an exposed nested instance: change Theme and copy from the device, swap it for other screens.
+  - Demo board `4532:150`.
+  - ⚠ Not in Joe's screenshots, so inferred: the Custom theme look (VFD green), all Neat Frame layouts (the portrait layout scaled), the Clock/Weather widget styling, the Choices screen (not built yet).
+
 
 - **Teams Displays card image (20:16 UTC, not published), MS Teams page and homepage:** both now show the ThinkSmart "Welcome to Acme Inc." image from Figma (`4489:37415`), Bunny `optimized/ms-teams-display-v2.webp`. /video-reception too; the card copy on the homepage and /video-reception now matches the Teams page (20:20 UTC). Joe publishes.
 
@@ -76,6 +91,36 @@
 ---
 
 ## Log
+
+### 22 Dec 2026 21:01 UTC — Figma: station themes screen configurator
+- Page `4454:21818` in file qK3KyrNBtBinTTvl8DsFYP. Joe asked for a component-based configurator so he can build station designs per theme quickly.
+- Variables: collection "Station theme" `VariableCollectionId:4523:2`, 7 modes, colour vars + radius/button. Each screen variant sets its theme mode explicitly.
+- Fonts ("similar fonts", per Joe):
+  - Outfit: Custom, Urban, Glass
+  - Instrument Serif: Lobby
+  - Plus Jakarta Sans: Clinic
+  - IBM Plex Sans: Corporate
+  - Archivo Black / Archivo: Studio
+- Screen sets, matched to Joe's 36 landscape and portrait screenshots of the app's theme preview:
+  - "Station screen / Home" `4526:48`
+    - Text props: location, station, welcome title, subtitle, button.
+    - Toggles: names, logo, Widgets (Clock/Weather), Background media (an empty layer + scrim for Joe's own image or video).
+  - "Station screen / Calling" `4527:858`
+    - Text props: contact, messages, initials.
+  - "Station screen / In call" `4527:1366`
+    - Toggles: muted notice, self view, remote video.
+  - "Station screen / Rating" `4527:2219`
+    - Text props: question, skip.
+- Devices:
+  - "Device / iPad Pro 11 · Space Gray" `4529:170`: library iPad Pro 11 (Space Gray), scaled to an 834×1194 screen, with Portrait and Landscape (rotated).
+  - "Device / Neat Frame" `4529:205`: the existing neat-frame mockup, scaled so its screen fits the 540×960 Neat screens.
+  - Screen layer exposed.
+- Demo board `4532:150`: 7 themes × iPad landscape (Home), iPad portrait (Calling), Neat (Rating).
+- Temp iPad nodes removed.
+- Open:
+  - The Choices screen ("How can we help you today?") was not built; asking Joe.
+  - ⚠ Neat layouts and the Custom theme are inferred.
+
 
 ### 22 Dec 2026 19:28 UTC — Verified: all 10 /solutions pages indexable
 
