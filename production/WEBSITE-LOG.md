@@ -95,6 +95,19 @@
 
 ## Log
 
+### 22 Dec 2026 22:54 UTC — Station themes LP wireframe: themes on every plan (from Essential)
+- Jeff confirmed to Joe that station themes are available from the Essential plan.
+- Wireframe `4548:1417` updated:
+  - S1 plan line now reads "Included on every plan, from Essential · 30-day free trial, no contracts".
+  - S14 has 3 plan cards with monthly prices from /pricing on 22 Dec: Essential US$29, Professional US$49, Enterprise US$109 (Most popular).
+  - FAQ Q9 is rewritten, and a new Q13 covers removing the VFD logo (Enterprise only, per /pricing).
+  - The Glass "new stations" line and the existing-customers block no longer mention plans; the Essential case is marked ⚠.
+  - ✓ glyphs (missing in Manrope) are now bullets.
+- ⚠ Out of date before launch:
+  - /pricing lists "Customization / Branding" under Professional only.
+  - The help center article "Station themes" says "Professional and Enterprise".
+
+
 ### 22 Dec 2026 22:46 UTC — Figma: station themes landing page wireframe (/branded-check-in-kiosk)
 - Frame "LP wireframe · /branded-check-in-kiosk" `4548:1417` on page `4454:21818` (x=0, y=13000). Greyscale wireframe with real copy. Each section has notes on the right: Purpose, SEO/AI, Links, Build, Idea, ⚠.
 - Joe's briefing answers:
