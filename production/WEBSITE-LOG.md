@@ -10,8 +10,9 @@
 
 ---
 
-## Current state (updated 22 Dec 2026 21:01 UTC)
+## Current state (updated 23 Dec 2026)
 
+- **Homepage H1 (23 Dec 2026, waiting for Joe to publish):** the hero title is now a Heading H1 `12e7f563-96fe-e783-f066-985a169270f0` with the same classes, replacing the bold-paragraph Rich Text. Jeff flagged it. The other 39 live pages each have one H1.
 - **Station themes screen configurator (Figma only, 21:01 UTC):** on page "↳ NEW Station design themes" (`4454:21818`). This is for the new station themes launch; the landing page structure comes next.
   - Variable collection "Station theme" has 7 modes: Custom, Lobby, Urban, Clinic, Corporate, Studio, Glass.
   - Screen sets (each 7 themes × iPad Landscape, iPad Portrait, Neat Frame):
@@ -20,7 +21,7 @@
     - In call `4527:1366`
     - Rating `4527:2219`
   - Devices:
-    - "Device / iPad Pro 11 · Space Gray" `4529:170` (Portrait/Landscape)
+    - "Device / iPad Pro 11 · Space Gray" `4529:170` (Orientation × Screen dropdown, 12 variants)
     - "Device / Neat Frame" set `4578:3244` (Screen dropdown; Home variant = `4529:205`)
     - The Screen layer is an exposed nested instance: change Theme and copy from the device, swap it for other screens.
   - "Station screen / Choices" `4537:2626` (added 22 Dec 2026 21:18 UTC): the "How can we help you today?" screen after Touch to begin. Up to 6 options with editable labels; options 2–6 can be switched on or off (4 are on by default). Lobby, Clinic and Corporate use list rows; Custom, Urban, Studio and Glass use tiles.
@@ -95,6 +96,14 @@
 ---
 
 ## Log
+
+### 23 Dec 2026 23:53 UTC — Homepage: hero title is now a real H1 (flagged by Jeff)
+- Problem: the live homepage had no H1. The hero title "AI Reception & Visitor Management Software with Live Video Built In" was a Rich Text block (`5a1665c8-…`) holding a bold paragraph.
+- Fix (Webflow, home page `67581630da28ae25cc79b084`): added a Heading H1 `12e7f563-96fe-e783-f066-985a169270f0` with the same classes (`hero_title u-text-style-h1 cc_hero_home`) and the same text in the same place, then removed the old Rich Text. No style changes.
+- The look should be the same: the classes already set weight 700, and the old paragraph had no margins (measured on the live page at 412 and 1440 px).
+- Checked the other 39 live pages: each has exactly one H1.
+- Open: **Joe to publish.** After that, check the live homepage has 1 H1 and the hero looks unchanged at Pixel 7 and 1440 px.
+
 
 ### 23 Dec 2026 21:02 UTC — Figma: Screen dropdown on the device components
 - Joe's idea: keep each screen as its own component and let the device choose the screen.
