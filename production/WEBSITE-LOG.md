@@ -96,6 +96,21 @@
 
 ## Log
 
+### 23 Dec 2026 19:55 UTC — Figma: free trial plan card idea (pitch for Jeff)
+- Cloned Joe's "Basic / Free 30 days" card (`4482:29347`, frame "PRICING 2.1" on page `4482:28497`). The clone, "IDEA · Free trial card (pitch for Jeff)" `4568:349`, sits to the right of PRICING 2.1. Joe's card is untouched.
+- Copy:
+  - Header: "Try before you choose a plan"
+  - Name: "Free trial"
+  - Subtitle: "Run every Enterprise feature on your own screen for 30 days"
+  - Button: "Start free trial"
+  - Features: Every Enterprise feature included · Unlimited calls, users and groups · All themes and video backgrounds · Pick your plan when the trial ends
+  - Footer: "No charge during the trial. Add a payment method before you create your first station. Cancel any time."
+  - The "-20%" badge is hidden.
+- A yellow note beside the card lists the sources: the help article "Subscriptions, free trial, and pre paid credit" and /pricing.
+- ⚠ Check what happens when the trial ends before using "Pick your plan when the trial ends".
+- Figma only, no Webflow change.
+
+
 ### 22 Dec 2026 23:00 UTC — Station themes LP wireframe: dedicated video background section
 - Joe asked for a section dedicated to background video, which he sees as unique to VFD. The old S6 band in wireframe `4548:1417` is replaced by a full section, "S6 · Video backgrounds (dedicated)":
   - Near-black, film-like layout.
