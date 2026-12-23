@@ -21,7 +21,7 @@
     - Rating `4527:2219`
   - Devices:
     - "Device / iPad Pro 11 · Space Gray" `4529:170` (Portrait/Landscape)
-    - "Device / Neat Frame" `4529:205`
+    - "Device / Neat Frame" set `4578:3244` (Screen dropdown; Home variant = `4529:205`)
     - The Screen layer is an exposed nested instance: change Theme and copy from the device, swap it for other screens.
   - "Station screen / Choices" `4537:2626` (added 22 Dec 2026 21:18 UTC): the "How can we help you today?" screen after Touch to begin. Up to 6 options with editable labels; options 2–6 can be switched on or off (4 are on by default). Lobby, Clinic and Corporate use list rows; Custom, Urban, Studio and Glass use tiles.
   - "Station screen / Languages" `4541:3022` (added 22 Dec 2026 21:26 UTC, at x=6000): the "Available languages" picker. It lists 23 languages without Russian, with English selected. Portrait uses 2 columns and landscape uses 4; the list area clips like the station's scrolling list. Properties: Title, names, logo, Back button, Background media.
@@ -95,6 +95,16 @@
 ---
 
 ## Log
+
+### 23 Dec 2026 21:02 UTC — Figma: Screen dropdown on the device components
+- Joe's idea: keep each screen as its own component and let the device choose the screen.
+- "Device / iPad Pro 11 · Space Gray" `4529:170` now has Orientation × Screen. Its 12 variants are Home, Choices, Languages, Calling, In call and Rating, each in Portrait and Landscape.
+- "Device / Neat Frame" is now a component set `4578:3244` with Screen (6 variants). The original component `4529:205` is the Screen=Home variant, so existing instances stay linked.
+- Every variant nests the matching screen set (Theme=Custom, same format) as the exposed "Screen" instance. Picking a device instance shows Orientation and Screen, plus that screen's own fields: Theme and its copy and toggles.
+- Tested: Theme=Lobby on Calling, then Screen→Rating, keeps Lobby. The 21 device instances on the demo board are still linked.
+- Both device sets moved above the screen sets: iPad at (0, −3200), Neat to its right.
+- Old ids still valid: iPad variants `4529:48` (Portrait/Home) and `4529:109` (Landscape/Home).
+
 
 ### 23 Dec 2026 20:15 UTC — Figma: free trial card footer shortened
 - Joe moved the idea copy into his own Basic card in PRICING 2.1 (`4482:29347`). The clone `4568:349` no longer exists.
