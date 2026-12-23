@@ -96,6 +96,11 @@
 
 ## Log
 
+### 23 Dec 2026 20:15 UTC — Figma: free trial card footer shortened
+- Joe moved the idea copy into his own Basic card in PRICING 2.1 (`4482:29347`). The clone `4568:349` no longer exists.
+- At Joe's request, the footer (`4482:29391`) is shortened from 2 lines to 1: "No charge for 30 days. Cancel any time."
+
+
 ### 23 Dec 2026 19:55 UTC — Figma: free trial plan card idea (pitch for Jeff)
 - Cloned Joe's "Basic / Free 30 days" card (`4482:29347`, frame "PRICING 2.1" on page `4482:28497`). The clone, "IDEA · Free trial card (pitch for Jeff)" `4568:349`, sits to the right of PRICING 2.1. Joe's card is untouched.
 - Copy:
