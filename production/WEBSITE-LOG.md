@@ -99,6 +99,9 @@
 
 ## Log
 
+### 25 Dec 2026 20:23 UTC — MS Teams page: all card copy wraps normally (fills the card width in Safari)
+- CSS embed `c42d8879-…`: `.card_w_img .card_text_home_industry, [data-vr="industry-card"] .card_text_home_industry` get `text-wrap: wrap` (42 paragraphs). ⚠ Safari not checked here. Not published.
+
 ### 25 Dec 2026 20:19 UTC — MS Teams page: pricing chip, title and Annually/Monthly switch left-aligned on phones
 - CSS embed `c42d8879-…` ≤767 px: `#teams-pricing .section_heading_centered` is left-aligned, `.w-tab-menu` has `margin-left: 0`, and the h2 has `text-wrap: wrap` instead of balance. Not published.
 

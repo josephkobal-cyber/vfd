@@ -4,6 +4,14 @@ Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integra
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
 
+## 25 Dec 2026 20:23 UTC: MS Teams page, every card's copy fills the card width (Joe: "Fix all Teams cards")
+
+- **Webflow**, CSS embed `c42d8879-…`: the industry/licensing-only rule from 20:13 UTC is replaced by `.card_w_img .card_text_home_industry, [data-vr="industry-card"] .card_text_home_industry { text-wrap: wrap; }`.
+  - This covers all 42 card paragraphs on the page: the feature cards under the four bands, devices, the Teams Displays comparison, multi-location, industries, licensing and both pricing panes. Checked in Chromium: no card paragraph keeps `pretty`.
+  - Left as they are on purpose: setup-step titles and the pricing note (`balance`), plus one-line labels.
+  - The embed is on this page only, so no other page changes. ⚠ Safari not checked here.
+- Upload read back: identical to `teams-page-css.html`. Not published.
+
 ## 25 Dec 2026 20:19 UTC: MS Teams page, pricing header left-aligned on phones; title wraps normally (Joe)
 
 - **Webflow**, CSS embed `c42d8879-…`, ≤767 px (`#teams-pricing`):

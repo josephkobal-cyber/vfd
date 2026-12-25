@@ -179,8 +179,9 @@ img.card_image.cc-no-ratio[height] { width: 100%; height: auto; }
 #teams-industries .card_w_img_text_wrap { display: flex; flex-direction: column; gap: 0.625rem; padding: 0; }
 #teams-industries .card_img_link_text { margin: 0; font-size: 1rem; line-height: 1.375; font-weight: 700; color: #000; }
 #teams-industries .card_text_home_industry { margin: 0; font-size: 0.875rem; line-height: 1.5; font-weight: 500; color: #676767; }
-/* Joe, 25 Dec: card copy fills the card width. The global p and .u-text-style-main rules set text-wrap: pretty, which Safari evens out into short lines */
-#teams-industries .card_text_home_industry, #teams-licensing .card_text_home_industry { text-wrap: wrap; }
+/* Joe, 25 Dec: card copy fills the card width on every card of this page. The global p and .u-text-style-main rules set text-wrap: pretty,
+   which Safari evens out into short lines */
+.card_w_img .card_text_home_industry, [data-vr="industry-card"] .card_text_home_industry { text-wrap: wrap; }
 @media (prefers-reduced-motion: reduce) { #teams-industries [data-vr="industry-card"] { transition: none; } #teams-industries [data-vr="industry-card"]:hover { transform: none; } }
 @media screen and (max-width: 991px) {
   #teams-industries .featires_frid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
