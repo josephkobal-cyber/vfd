@@ -4,6 +4,15 @@ Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integra
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
 
+## 25 Dec 2026 19:52 UTC: MS Teams page, tablet centred in the video-call and visitor-management bands on phones (Joe)
+
+- Problem: on phones `#vr-live` and `#vr-workflow` used `object-position: 90% center`, so the tablet sat about 34 px right of centre on a Pixel 7.
+- CSS embed `c42d8879-…` (`teams-page-css.html`):
+  - ≤767 px: `object-position: calc(50% - 15.75rem) center`. The image is 30rem tall there (about 958 px wide) and the tablet centre is at 76.25% of its width, so the tablet is centred at every phone width.
+  - 768–991 px: 90% → 100% (as far right as the image allows without a gap).
+- Upload read back: identical to `teams-page-css.html` (47,931 chars). Checked at Pixel 7 and 360 px: equal margins left and right. Screen: `screens/teams-bands-tablet-centred-2026-12-25.png`. Not published.
+- Proposed, waiting for Joe's OK: on phones, crop the call-routing band (`#vr-routing`) image to its dash pattern (top 17rem). Before/after: `screens/teams-routing-band-mobile-before-after-2026-12-25.png`.
+
 ## 25 Dec 2026 19:41 UTC: MS Teams page, walkthrough tooltip on mobile and tablet (Joe)
 
 - Problem: at 991 px and below the tooltip sits under the tablet screen. Its shadow (0 18px 44px) was clipped by `.u-container` (overflow hidden), so a cut-off grey band showed under the card.
