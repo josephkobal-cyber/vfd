@@ -100,6 +100,16 @@
 
 ## Log
 
+### 25 Dec 2026 21:38 UTC — Figma: benefit cards under the before/after iPad (station themes LP)
+- In grid `4593:8641` (section `4593:7811`): Joe's titles kept; the 4th title "Lorem ipsum" is now "Effortless".
+- Copy, based on the wireframe's First impressions section:
+  - Recognisable: "Your logo, colours and welcome words greet every visitor from the first second, not a generic tablet screen."
+  - Trusted: "Visitors are happier to sign in and share their details on a screen that is clearly yours."
+  - Consistent: "The same look at every entrance, or a different one for each site, set station by station."
+  - Effortless: "Pick a ready-made theme, add your logo and colours, and preview every screen before it goes live."
+- Icons swapped to match (Phosphor regular style, same size and colour): Eye `4619:2`, ShieldCheck `4619:6`, Stack `4619:10`, Lightning `4619:15`.
+- Card 2 is set to a fixed height, so all 4 cards are 195 px.
+
 ### 25 Dec 2026 21:35 UTC — Figma: location network, scroll-reveal states, before/after slider (station themes LP)
 - In Joe's section `4592:3285` (hi-fi `4570:4679`):
   - Added a network layer `4603:3626` with lines between the 10 dots, plus faint stars.
