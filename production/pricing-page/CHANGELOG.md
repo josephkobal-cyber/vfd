@@ -2,6 +2,26 @@
 
 Webflow page `675dbe2fdf9032dc756b426d`. Newest first. Nothing here is published; Joe publishes.
 
+## 25 Dec 2026 13:22 UTC: **Webflow** — "AI Assistant" everywhere, pricing FAQ answers follow Jeff's table (Joe)
+
+- **AI Assistant naming** (/pricing):
+  - Monthly tab add-on card: title "AI Agent" changed to "AI Assistant".
+  - Its description now matches the Annually tab ("Add AI Assistant to any plan…").
+  - All five "How AI agent works" button texts (visible and screen-reader) changed to "How AI Assistant works".
+  - The FAQ question, its answer and the prepaid-credit answer now say "AI Assistant".
+  - The "Assistnat" typo was already fixed in the Designer before this change.
+- **FAQ answers checked against the comparison table:**
+  - Trial, station/locations and AI billing were already correct.
+  - Cancel: now says "no contract" and "Your plan stays active until the end of the paid period" (from the table).
+  - Per station:
+    - Added "All prices are in USD, and there are no setup fees".
+    - Users and groups now say "$7 per month for each user beyond the five included" and "…group beyond the one included".
+    - Essential now reads "for one user… visitor sign-in and sign-out, without video or phone calls" (was "check-in only… no video calls").
+  - Prepaid credit: added the $1,000+ effective prices ($23 / $39 / $87).
+- **JSON-LD FAQPage** on /pricing updated to the same texts.
+- ⚠ The schema lists 12 questions, but only 6 are on the page. Payment methods, hardware, devices, emergency message, badges and pay at the station are not visible. This predates this change; Google expects FAQ schema to match visible content. Not changed.
+- MS Teams page: its cost answer already matches the table, and it has no "AI Agent" text. Not published.
+
 ## 25 Dec 2026 13:08 UTC: **Webflow** — plan cards match Jeff's comparison table (Joe)
 
 - /pricing, both tabs:

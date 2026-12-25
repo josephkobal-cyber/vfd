@@ -99,6 +99,11 @@
 
 ## Log
 
+### 25 Dec 2026 13:22 UTC — /pricing: "AI Assistant" naming + FAQ answers aligned with Jeff's table
+- "AI Agent" is now "AI Assistant" across /pricing: the Monthly add-on card, the button texts and the FAQ.
+- Cancel, per-station and prepaid answers updated from the comparison table. The JSON-LD FAQPage now matches.
+- ⚠ Open: the schema has 6 FAQ questions that are not on the page (they predate this change). Not published.
+
 ### 25 Dec 2026 13:08 UTC — /pricing + MS Teams page: plan cards follow Jeff's table
 - Customization / branding is now on the Essential card. Azure Employee Directory is now on the Professional card (it was on Enterprise). The groups line now says "(1 included)". Same Azure and groups fix on the Teams page draft.
 - Still open: ⚠ AI add-on card typo "Assistnat", and the "AI Agent" vs "AI Assistant" naming between tabs (not changed). ⚠ Card heights not checked. Not published.
