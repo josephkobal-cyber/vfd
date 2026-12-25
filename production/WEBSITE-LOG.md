@@ -99,6 +99,10 @@
 
 ## Log
 
+### 25 Dec 2026 13:08 UTC — /pricing + MS Teams page: plan cards follow Jeff's table
+- Customization / branding is now on the Essential card. Azure Employee Directory is now on the Professional card (it was on Enterprise). The groups line now says "(1 included)". Same Azure and groups fix on the Teams page draft.
+- Still open: ⚠ AI add-on card typo "Assistnat", and the "AI Agent" vs "AI Assistant" naming between tabs (not changed). ⚠ Card heights not checked. Not published.
+
 ### 25 Dec 2026 12:58 UTC — /pricing comparison table: native styles, Designer-friendly
 - Joe: the Designer showed the table unstyled (embed CSS isn't rendered there). All visual CSS moved to native `cmp_*` classes; the embed now has only live-page state CSS and the script.
 - In the Designer every accordion and "i" text stays open for editing. On the live page only "Pricing & usage" starts open, and explanations show on click.

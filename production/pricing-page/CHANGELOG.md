@@ -2,6 +2,18 @@
 
 Webflow page `675dbe2fdf9032dc756b426d`. Newest first. Nothing here is published; Joe publishes.
 
+## 25 Dec 2026 13:08 UTC: **Webflow** — plan cards match Jeff's comparison table (Joe)
+
+- /pricing, both tabs:
+  - "Customization / branding" moved from the Professional card to the Essential card (the table: included on Essential).
+  - "Azure Employee Directory" moved from the Enterprise card to the Professional card, after Microsoft Teams integration (the table: included on Professional).
+  - The groups line changed to "$7 per extra group (1 included)".
+- MS Teams page `6b26f0018a4917192a1c0a34` (draft):
+  - Both card list copies: Azure moved from Enterprise to Professional, and the groups line got the same text.
+  - That page has no Essential card, so Customization stays on Professional, which is true.
+- Existing list items were moved, not rebuilt, so their classes and styles are kept.
+- ⚠ Card heights not checked visually: Essential gains one item, Enterprise loses one. Not published.
+
 ## 25 Dec 2026 12:58 UTC: **Webflow** — comparison table restyled natively (Designer no longer unstyled)
 
 - Joe and Jeff saw the table unstyled in the Designer because the embed CSS isn't rendered there. All visual styles are now native Webflow classes (`cmp_*`, with combos, pseudo states and the medium / small breakpoints). New combos `cmp_group.is-closed` and `cmp_pm.is-plus`. Test classes `cmp_t2` and `cmp_test` removed.
