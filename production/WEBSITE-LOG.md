@@ -100,6 +100,22 @@
 
 ## Log
 
+### 25 Dec 2026 21:35 UTC — Figma: location network, scroll-reveal states, before/after slider (station themes LP)
+- In Joe's section `4592:3285` (hi-fi `4570:4679`):
+  - Added a network layer `4603:3626` with lines between the 10 dots, plus faint stars.
+  - Gave the dots location micro copy: HQ lobby, London office, Floor 12, Clinic reception, Warehouse gate, Branch office, Visitor entrance, Showroom, Campus desk, Coworking space.
+  - Kept the label fade, softened so every name reads in full. Joe's blurred heading is unchanged.
+- Scroll-reveal states beside the page (copies of the section):
+  - Start `4607:2552`, middle `4617:2480`, end `4617:2643`, each with a caption.
+  - "Your brand" is never blurred; the rest goes from fully blurred to sharp.
+  - Build note `4617:2815`.
+- Before/after slider on the iPad visual (panel `4593:8593` in section `4593:7811`):
+  - Overlay `4613:2480`: the left half is a default (unbranded) screen, the right half is Joe's themed screen, with a handle line and knob at 50%.
+  - Labels `4613:2502` and `4613:2504` sit beside the device.
+  - ⚠ The default screen is drawn by Claude; swap it for the real default if it differs.
+- Joe deleted the green focus ring `4593:8614` at the same time (it wasn't touched by Claude).
+- Open: Joe to OK it; then the Webflow build (native H2 + span, range-input slider, WebP via Bunny).
+
 ### 25 Dec 2026 20:50 UTC — Figma: punchline section proposal for the station themes LP
 - Joe wants a section like Profound's network-of-icons statement on the station themes page, with a global punchline. Built from our own station screens instead: 18 instances of "Station screen / Home" in all 7 themes (iPad landscape/portrait, Neat Frame), connected by faint lines and dots, far screens blurred, around a centred H2.
 - Page `4454:21818`, beside Joe's hi-fi frame `4570:4679` (his frame is not changed):
