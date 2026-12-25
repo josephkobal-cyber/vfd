@@ -31,6 +31,7 @@
   - The Calling, In call and Rating sets and the board moved right twice, 3000px each time, to make room.
   - Demo board `4532:150`.
   - Landing page wireframe `4548:1417` (/branded-check-in-kiosk). Themes are on every plan from Essential (Jeff, 22 Dec). **At launch (Joe said to wait):** add "Station themes" to the Essential card on /pricing, and update the help center article "Station themes", which still says Professional and Enterprise.
+  - Punchline section proposal (25 Dec 20:50 UTC): desktop `4597:2524`, mobile `4597:3391`, note `4598:3626`, beside hi-fi `4570:4679`. Waiting for Joe to pick the line.
   - ⚠ Not in Joe's screenshots, so inferred: the Custom theme look (VFD green), all Neat Frame layouts (the portrait layout scaled), the Clock/Weather widget styling, the Choices option labels and the Choices portrait layouts.
 
 
@@ -98,6 +99,16 @@
 ---
 
 ## Log
+
+### 25 Dec 2026 20:50 UTC — Figma: punchline section proposal for the station themes LP
+- Joe wants a section like Profound's network-of-icons statement on the station themes page, with a global punchline. Built from our own station screens instead: 18 instances of "Station screen / Home" in all 7 themes (iPad landscape/portrait, Neat Frame), connected by faint lines and dots, far screens blurred, around a centred H2.
+- Page `4454:21818`, beside Joe's hi-fi frame `4570:4679` (his frame is not changed):
+  - Desktop 1440×800 `4597:2524`
+  - Mobile 390×720 `4597:3391`
+  - Note card `4598:3626` (6 punchline options and build notes)
+- Punchline used: "Your brand is everywhere. / Your front desk / should be too." (Manrope Medium 48/58, mobile 27/34).
+- Intended spot: after the logo row, before "Build the sign-in flow your site requires" (`4592:3285`).
+- Open: Joe to pick the punchline and OK the visual; then insert it into the hi-fi frame.
 
 ### 25 Dec 2026 20:23 UTC — MS Teams page: all card copy wraps normally (fills the card width in Safari)
 - CSS embed `c42d8879-…`: `.card_w_img .card_text_home_industry, [data-vr="industry-card"] .card_text_home_industry` get `text-wrap: wrap` (42 paragraphs). ⚠ Safari not checked here. Not published.
