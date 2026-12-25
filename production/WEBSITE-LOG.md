@@ -99,6 +99,13 @@
 
 ## Log
 
+### 25 Dec 2026 19:10 UTC — /pricing audits (saved Designer state, not published)
+- audit_accessibility 0, audit_page_settings 0, audit_invalid_styles 0.
+- audit_site_performance found 2 site-wide items, both known and accepted:
+  - The CookieYes script is synchronous in the head (it stays first, for legal reasons).
+  - GTM-57W9VM3 is 171 KB and references Crisp, OpenAI and Bing. It is lazy-loaded on first interaction under the site rules. ⚠ This audit can't see that delay.
+- Nothing new on /pricing.
+
 ### 25 Dec 2026 14:55 UTC — /pricing: FAQ schema matches the visible FAQ
 - Removed the 6 FAQPage questions that are no longer on the page (Joe). The schema now has 6 questions, the same as the page. Backup: `production/pricing-page/faq-removed-from-schema-2026-12-25.json`. Not published.
 
