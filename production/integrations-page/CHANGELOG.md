@@ -4,6 +4,15 @@ Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integra
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
 
+## 25 Dec 2026 19:58 UTC: MS Teams page, call-routing band cropped on phones; device chips left-aligned (Joe)
+
+- Call-routing band (`#vr-routing`), approved by Joe from the before/after: CSS embed `c42d8879-…`, ≤767 px: `clip-path: inset(0 0 13rem 0); margin-bottom: -13rem` on `.section_img`.
+  - The image keeps its 30rem size (pattern unchanged); only the plain black below the pattern is cut, so the band is 208 px shorter.
+  - A height change alone doesn't work: the global `.section_img` has `min-height: 30rem`, and with `cover` a shorter image scales the whole picture down.
+  - Upload read back: identical to `teams-page-css.html` (48,195 chars).
+- Devices section chips (`.teams_chip_row`, native class), small breakpoint: `justify-content: flex-start`. They now line up with the left-aligned heading on phones; tablet and desktop stay centred. Checked at Pixel 7 (heading and both chip rows start at 19 px). Screen: `screens/teams-devices-chips-left-pixel7-2026-12-25.png`.
+- Not published.
+
 ## 25 Dec 2026 19:52 UTC: MS Teams page, tablet centred in the video-call and visitor-management bands on phones (Joe)
 
 - Problem: on phones `#vr-live` and `#vr-workflow` used `object-position: 90% center`, so the tablet sat about 34 px right of centre on a Pixel 7.

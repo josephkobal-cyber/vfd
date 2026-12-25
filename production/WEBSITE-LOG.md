@@ -99,9 +99,13 @@
 
 ## Log
 
+### 25 Dec 2026 19:58 UTC — MS Teams page: call-routing band cropped to its pattern on phones; device chips left on phones
+- CSS embed `c42d8879-…`: `#vr-routing .section_img` at ≤767 px is `clip-path: inset(0 0 13rem 0); margin-bottom: -13rem`.
+- `.teams_chip_row` small: `justify-content: flex-start`. Not published.
+
 ### 25 Dec 2026 19:52 UTC — MS Teams page: tablet centred in two bands on phones; routing band crop proposed
 - CSS embed `c42d8879-…`: `#vr-live` and `#vr-workflow` images centre the tablet at ≤767 px (`calc(50% - 15.75rem)`), and use 100% at 768–991 px. Not published.
-- Open: Joe's OK on cropping the `#vr-routing` image on phones to its pattern (`clip-path: inset(0 0 13rem 0); margin-bottom: -13rem`). Before/after in `production/integrations-page/screens/`.
+- `#vr-routing` crop on phones: approved by Joe and applied (see the next entry).
 
 ### 25 Dec 2026 19:41 UTC — MS Teams page: walkthrough tooltip on mobile has no shadow, grey background
 - CSS embed `c42d8879-…`: at 991 px and below, the `wz-tip` card has no shadow (it was clipped and looked like a glitch) and the #edeff1 background of the tablet stage. Desktop is unchanged. Not published.

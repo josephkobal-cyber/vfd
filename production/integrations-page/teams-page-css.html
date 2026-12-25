@@ -157,6 +157,8 @@ img.card_image.cc-no-ratio[height] { width: 100%; height: auto; }
 /* Phones (Joe, 25 Dec): tablet centred. The band image is 30rem tall here (about 958px wide) and the tablet centre sits at 76.25% of its width,
    so shift it 26.25% of the image width (15.75rem) left of a centred crop */
 @media screen and (max-width: 767px) { #vr-live .section_img, #vr-workflow .section_img { object-position: calc(50% - 15.75rem) center; } }
+/* Phones (Joe, 25 Dec): the call-routing image is cut to its dash pattern (top 17rem of the 30rem image, same scale), the copy moves up */
+@media screen and (max-width: 767px) { #vr-routing .section_img { clip-path: inset(0 0 13rem 0); margin-bottom: -13rem; } }
 /* ---------- Industry cards (Figma 4307:6741): left 36/49 heading, 4 x 308 white cards (gap 16), 63px grey icon badge,
    10px between badge, title and text. Each card is a link to its /solutions page ---------- */
 #teams-industries { background-color: #edeff1; }
