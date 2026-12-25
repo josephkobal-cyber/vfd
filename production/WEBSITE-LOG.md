@@ -99,6 +99,9 @@
 
 ## Log
 
+### 25 Dec 2026 19:26 UTC — /integrations overview: no gap under the navbar for the sticky category bar
+- On tablet and phone, `.int_nav` `top` is now 4rem (was 4.5rem), so the bar sits right under the 65 px navbar. Content no longer shows through the gap. Joe OK'd the mobile hero fixes. Not published.
+
 ### 25 Dec 2026 19:21 UTC — /integrations overview hero, mobile fixes (Jeff via Joe)
 - Phones only (≤767 px):
   - Integration chips are 1.4× bigger, and all 5 now show below the navbar (new combo `int_art_ov`).

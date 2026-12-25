@@ -4,6 +4,14 @@ Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integra
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
 
+## 25 Dec 2026 19:26 UTC: /integrations overview, sticky category bar sits flush under the navbar (Joe)
+
+- `.int_nav` at medium (≤991 px, so phones too): `top` 4.5rem → 4rem.
+  - The fixed navbar is 65 px tall and the bar stuck at 72 px. In the 7 px gap, the page content showed while scrolling.
+  - The bar now sticks at 64 px; the navbar (z-index 1000) covers the 1 px overlap, so no seam shows.
+- Desktop (sidebar, `top: 6.5rem`) is unchanged.
+- Checked on a live copy at Pixel 7 and 820 px: navbar bottom 65, bar top 64. Screen: `screens/overview-sticky-nav-pixel7-after-2026-12-25.png`. Not published.
+
 ## 25 Dec 2026 19:21 UTC: /integrations overview hero, mobile adjustments (Jeff via Joe)
 
 All changes apply at the small breakpoint (≤767 px) only; tablet and desktop are unchanged. Native classes only, no embed. Not published.
