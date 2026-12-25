@@ -4,6 +4,15 @@ Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integra
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
 
+## 25 Dec 2026 20:19 UTC: MS Teams page, pricing header left-aligned on phones; title wraps normally (Joe)
+
+- **Webflow**, CSS embed `c42d8879-…`, ≤767 px (`#teams-pricing`):
+  - `.section_heading_centered`: `align-items: flex-start; text-align: left`. The PRICING chip moves from x 163 to 18 (iPhone 14 width), level with the title and intro.
+  - Annually / Monthly switch (`.w-tab-menu`): `margin-left: 0; margin-right: auto`, so it starts at x 18, not centred. The prepaid note `.teams_price_save` is also left-aligned (it isn't in the live pane right now).
+  - Title h2: `text-wrap: wrap`, which overrides the section's `text-wrap: balance`. Balance evened the lines out to "Microsoft Teams / reception / software pricing" (224/132/221 px). Now it reads "Microsoft Teams / reception software / pricing" at 390 px, and "Microsoft Teams reception / software pricing" at Pixel 7.
+- Before/after: `screens/teams-pricing-header-mobile-before-after-2026-12-25.png`. Tablet and desktop are unchanged.
+- Upload read back: identical to `teams-page-css.html` (49,085 chars). Not published.
+
 ## 25 Dec 2026 20:13 UTC: MS Teams page, "Best replacement" tab left on phones; card copy fills the card width (Joe)
 
 - **Webflow**, CSS embed `c42d8879-…`, approved by Joe from the before/after (`screens/teams-best-chip-mobile-before-after-2026-12-25.png`):

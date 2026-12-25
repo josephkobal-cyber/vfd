@@ -99,6 +99,9 @@
 
 ## Log
 
+### 25 Dec 2026 20:19 UTC — MS Teams page: pricing chip, title and Annually/Monthly switch left-aligned on phones
+- CSS embed `c42d8879-…` ≤767 px: `#teams-pricing .section_heading_centered` is left-aligned, `.w-tab-menu` has `margin-left: 0`, and the h2 has `text-wrap: wrap` instead of balance. Not published.
+
 ### 25 Dec 2026 20:13 UTC — MS Teams page: "Best replacement" tab left on phones; industry/licensing card copy fills the width
 - CSS embed `c42d8879-…`: at ≤767 px `[data-vr="best-chip"]` is `left: 1.625rem; right: auto` (on the card text line).
 - `#teams-industries` / `#teams-licensing .card_text_home_industry` are `text-wrap: wrap` (the global `text-wrap: pretty` made short lines in Safari). ⚠ Safari not checked here. Not published.

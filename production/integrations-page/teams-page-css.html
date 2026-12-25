@@ -275,8 +275,12 @@ img.card_image.cc-no-ratio[height] { width: 100%; height: auto; }
 #teams-pricing [data-vr="price-tabs"] .w-tab-pane:nth-child(2) > .alternative_comparison { margin-top: 3.125rem; }
 @media screen and (max-width: 767px) {
   #teams-pricing [data-vr="price-tabs"] { margin-top: 3rem; }
-  #teams-pricing [data-vr="price-tabs"] .w-tab-menu { margin-right: auto; }
-  #teams-pricing [data-vr="price-tabs"] .teams_price_save { text-align: center; }
+  /* Phones (Joe, 25 Dec): chip, title, intro and the Annually / Monthly switch all start on the left edge */
+  #teams-pricing .section_heading_centered { align-items: flex-start; text-align: left; }
+  #teams-pricing [data-vr="price-tabs"] .w-tab-menu { margin-left: 0; margin-right: auto; }
+  #teams-pricing [data-vr="price-tabs"] .teams_price_save { text-align: left; }
+  /* Normal wrapping, not balance: words fill each line (Microsoft Teams / reception software / pricing) */
+  #teams-pricing .section_heading_centered > .section_title h2 { text-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) { #teams-pricing [data-vr="price-tabs"] .w-tab-link { transition: none; } }
 /* Pricing cards (Figma 4307:7035 / 4307:7110, 20 Dec): outer card with a plan label strip and chip, inner #171717 panel.
