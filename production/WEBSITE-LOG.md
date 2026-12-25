@@ -10,7 +10,9 @@
 
 ---
 
-## Current state (updated 23 Dec 2026)
+## Current state (updated 25 Dec 2026)
+
+- **/pricing plans comparison table (25 Dec 2026, not published):** built inline under the plan tabs (Figma 4587:3801): pill "Compare all pricing plans" opens a real HTML table (7 groups, 37 rows, Jeff's final content and "i" texts). Block `cmp_wrap` `51248cd7-…ee1b`; source in `production/pricing-page/comparison-table/`. Audits clean. ⚠ Station themes on Essential conflicts with Joe's 22 Dec note (table follows Jeff's 23 Dec email: not on Essential). Joe to check in the Designer and publish. Jeff's plan-card changes are a separate task.
 
 - **Homepage H1 (23 Dec 2026, waiting for Joe to publish):** the hero title is now a Heading H1 `12e7f563-96fe-e783-f066-985a169270f0` with the same classes, replacing the bold-paragraph Rich Text. Jeff flagged it. The other 39 live pages each have one H1.
 - **Station themes screen configurator (Figma only, 21:01 UTC):** on page "↳ NEW Station design themes" (`4454:21818`). This is for the new station themes launch; the landing page structure comes next.
@@ -96,6 +98,21 @@
 ---
 
 ## Log
+
+### 25 Dec 2026 11:55 UTC — /pricing: plans comparison table built inline (Figma 4587:3801)
+- Joe's scope: the comparison table only (the free plan card is out of scope). Content is Jeff's final table from his two emails (23 Dec), with his corrections: Customization / branding on all plans; Station themes and "Add and import users" added.
+- Webflow page `675dbe2fdf9032dc756b426d`, section `#pricing-plans`, after the plan tabs: block `cmp_wrap` `51248cd7-…ee1b` (`data-cmp`).
+  - `cmp_frame#compare-plans` > `cmp_panel` > bar (H2 "Compare all pricing plans" + close button) and a real HTML `table` (thead + 7 tbody groups, 37 rows, `th scope=row` per feature, hidden "Included"/"Not included" text behind the icons, every "i" explanation in the HTML).
+  - `cmp_foot`: "All prices in USD" + pill button "Compare all pricing plans" / "Hide comparison table".
+  - All 46 controls are real `button` elements (built as `output`, then retagged; whtml turns `button` into Links).
+  - HtmlEmbed `3bdb7b2d-…` (last child): CSS + a small script (open/close, close returns focus to the pill, group collapse, "i" toggles, opens on `#compare-plans`). Source: `production/pricing-page/comparison-table/` (`build.py` → `table.html`, `content.md`; `embed.html`).
+  - Without JS, or in the Designer, the table shows open. ⚠ The Designer check relies on `html.wf-design-mode`.
+- Audits: accessibility, page settings and invalid styles all 0 problems. Performance: only the 2 known site-wide items (CookieYes, GTM).
+- Local preview (same markup and CSS) at 1440, 820 and 412 px matched Figma, with no horizontal scroll. The Designer snapshot failed (Designer probably not open).
+- ⚠ The table's DOM elements also carry a raw `class` attribute equal to their Webflow class (258 elements). Check the published HTML for duplicate `class` attributes; remove them if Webflow outputs both.
+- ⚠ Station themes conflict: Jeff's 23 Dec email says Not included on Essential (the table follows that), but on 22 Dec Joe said Jeff confirmed themes start from Essential (LP wireframe `4548:1417`, launch to-do).
+- ⚠ Jeff's email groups (Integrations and employees; AI Assistant add-on and billing) are split into Figma's 7 groups. The button uses sentence case ("pricing plans"); Figma has "Pricing plans".
+- Open: **Joe to check in the Designer and publish**, then a Playwright check of the live page (Pixel 7, 820, 1440). Jeff's plan-card changes (Essential + Professional bullets, both prices on cards, "AI Assistant" naming) are out of scope and still to do.
 
 ### 23 Dec 2026 23:53 UTC — Homepage: hero title is now a real H1 (flagged by Jeff)
 - Problem: the live homepage had no H1. The hero title "AI Reception & Visitor Management Software with Live Video Built In" was a Rich Text block (`5a1665c8-…`) holding a bold paragraph.

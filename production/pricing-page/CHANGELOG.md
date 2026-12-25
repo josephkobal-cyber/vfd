@@ -2,6 +2,14 @@
 
 Webflow page `675dbe2fdf9032dc756b426d`. Newest first. Nothing here is published; Joe publishes.
 
+## 25 Dec 2026 11:55 UTC: **Webflow** — plans comparison table (inline, Figma 4587:3801)
+
+- Built after the plan tabs in `#pricing-plans`: `cmp_wrap` `51248cd7-…ee1b` > `cmp_frame#compare-plans` (bar with H2 + close button, HTML table `9a06e2dc-…77f3` with 7 groups / 37 rows) + `cmp_foot` `ce6baab2-…bf92` ("All prices in USD", toggle pill) + HtmlEmbed `3bdb7b2d-…` (CSS + script).
+- Content: Jeff's final email table (23 Dec) with his corrections; record in `comparison-table/content.md`, generator `build.py`, markup `table.html`, embed `embed.html`.
+- 46 real `button` elements (aria-expanded / aria-controls). Closed by default on the live page only after the script runs; Designer and no-JS show the table.
+- Audits: a11y, page settings, invalid styles 0; performance only the known CookieYes + GTM items.
+- ⚠ Raw `class` attributes duplicate the Webflow classes on 258 DOM elements: check the published HTML. ⚠ Station themes on Essential (see WEBSITE-LOG). Not published.
+
 ## 21 Dec 2026 21:53 UTC: **Webflow** — Enterprise label "For multiple locations"
 
 - Was "For multi-location organizations", which hit the "Popular" chip. Changed on both tabs of /pricing and the MS Teams page; fits on one line down to 360 px. Not published.
