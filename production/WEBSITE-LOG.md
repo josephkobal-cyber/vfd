@@ -99,6 +99,9 @@
 
 ## Log
 
+### 25 Dec 2026 19:28 UTC — /integrations overview: soft shadow under the mobile category bar
+- `.int_nav` small: `box-shadow: 0 6px 16px -8px rgba(9,9,9,0.18)`. Not published.
+
 ### 25 Dec 2026 19:26 UTC — /integrations overview: no gap under the navbar for the sticky category bar
 - On tablet and phone, `.int_nav` `top` is now 4rem (was 4.5rem), so the bar sits right under the 65 px navbar. Content no longer shows through the gap. Joe OK'd the mobile hero fixes. Not published.
 

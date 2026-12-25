@@ -4,6 +4,11 @@ Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integra
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
 
+## 25 Dec 2026 19:28 UTC: /integrations overview, shadow under the mobile category bar (Joe)
+
+- `.int_nav` small (≤767 px): `box-shadow: 0 6px 16px -8px rgba(9,9,9,0.18)`. The shadow is soft and only shows below the bar. Tablet and desktop are unchanged.
+- Checked on a live copy at Pixel 7. Screen: `screens/overview-sticky-nav-shadow-pixel7-2026-12-25.png`. Not published.
+
 ## 25 Dec 2026 19:26 UTC: /integrations overview, sticky category bar sits flush under the navbar (Joe)
 
 - `.int_nav` at medium (≤991 px, so phones too): `top` 4.5rem → 4rem.
