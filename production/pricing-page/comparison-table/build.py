@@ -73,9 +73,13 @@ out.append('<thead class="cmp_thead" role="rowgroup"><tr class="cmp_tr cmp_headr
            ''.join('<th class="cmp_th cmp_plan" role="columnheader" scope="col">%s</th>' % p for p in plans) + '</tr></thead>')
 rid = 0
 for gi, (gname, rows) in enumerate(groups, 1):
-    out.append('<tbody class="cmp_group" role="rowgroup" id="cmp-g%d">' % gi)
+    # All groups are open in the markup (the Designer shows every group for editing);
+    # the embed script closes groups 2-7 on the live page (Joe, 25 Dec 2026).
+    closed = False
+    out.append('<tbody class="cmp_group%s" role="rowgroup" id="cmp-g%d">' % (' is-closed' if closed else '', gi))
     out.append('<tr class="cmp_tr cmp_grouprow" role="row"><th class="cmp_grouphead" role="rowheader" scope="rowgroup" colspan="4">'
-               '<button type="button" class="cmp_group_btn" aria-expanded="true" aria-controls="cmp-g%d"><span class="cmp_group_name">%s</span><span class="cmp_pm"></span></button></th></tr>' % (gi, gname))
+               '<button type="button" class="cmp_group_btn" aria-expanded="%s" aria-controls="cmp-g%d"><span class="cmp_group_name">%s</span><span class="cmp_pm%s"></span></button></th></tr>'
+               % ('false' if closed else 'true', gi, gname, ' is-plus' if closed else ''))
     for (label, vals, note) in rows:
         rid += 1
         out.append('<tr class="cmp_tr cmp_row" role="row">'

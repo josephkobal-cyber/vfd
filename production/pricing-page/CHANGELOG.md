@@ -2,6 +2,21 @@
 
 Webflow page `675dbe2fdf9032dc756b426d`. Newest first. Nothing here is published; Joe publishes.
 
+## 25 Dec 2026 12:58 UTC: **Webflow** — comparison table restyled natively (Designer no longer unstyled)
+
+- Joe and Jeff saw the table unstyled in the Designer because the embed CSS isn't rendered there. All visual styles are now native Webflow classes (`cmp_*`, with combos, pseudo states and the medium / small breakpoints). New combos `cmp_group.is-closed` and `cmp_pm.is-plus`. Test classes `cmp_t2` and `cmp_test` removed.
+- Embed `3bdb7b2d-…` now holds only 5 state rules plus the script (`comparison-table/embed.html`):
+  - the table stays hidden until the pill is clicked;
+  - rows of closed groups are hidden;
+  - "i" explanations are hidden until clicked;
+  - the info-button active state.
+- **Designer:** every group and every "i" explanation is open and visible, so Jeff can edit them. **Live:** the script closes groups 2–7 on load, so only "Pricing & usage" starts open (Joe).
+- Tick centred in its circle: `translate(-50%,-64%) rotate(45deg)`, measured at 9.0 / 9.0 in the 18 px circle. Ticks and dashes centred vertically in cells: `align-items` and `align-content` center, padding 21/21 (tablet 18/18), icon offsets 0. Phone keeps 6/14, because the values sit under the label there.
+- Checks:
+  - Local Designer-only and live previews at Pixel 7 and 1440 px.
+  - Audits: accessibility, page settings and invalid styles all 0.
+  - ⚠ The Designer view itself is not verified: the snapshot tool failed (the Designer is probably not open). Not published.
+
 ## 25 Dec 2026 11:55 UTC: **Webflow** — plans comparison table (inline, Figma 4587:3801)
 
 - Built after the plan tabs in `#pricing-plans`: `cmp_wrap` `51248cd7-…ee1b` > `cmp_frame#compare-plans` (bar with H2 + close button, HTML table `9a06e2dc-…77f3` with 7 groups / 37 rows) + `cmp_foot` `ce6baab2-…bf92` ("All prices in USD", toggle pill) + HtmlEmbed `3bdb7b2d-…` (CSS + script).

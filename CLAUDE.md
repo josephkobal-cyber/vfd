@@ -60,6 +60,12 @@ Every new page is built with a PageSpeed Insights score in mind, **mobile first*
 - Don't change global styles. Use combo classes or new classes.
 - Never state unverified Webflow behaviour as fact; mark it ⚠.
 
+## Native Webflow first; the Designer must never look broken (rule added 25 Dec 2026)
+- Build with native Webflow elements, components and classes wherever possible. Custom code is OK only where native can't do it.
+- When custom code is used, the Designer must still show every element **styled and readable**. Jeff reviews in the Designer and won't approve raw, unstyled elements.
+  - Put all visual styles in native classes (pseudo states and breakpoints included). The embed only holds live-page state CSS and the script. Embed CSS is not rendered in the Designer.
+  - Content that is hidden or collapsed on the live page (accordions, "i" explanations, toggled panels) stays **open and visible in the Designer**, so it can be edited. The script or embed state CSS hides it on the live page only.
+
 ## Facts and copy
 - Base claims on the help center, the knowledge base or the live site. Mark anything unverified with ⚠.
 

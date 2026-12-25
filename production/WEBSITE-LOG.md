@@ -12,7 +12,7 @@
 
 ## Current state (updated 25 Dec 2026)
 
-- **/pricing plans comparison table (25 Dec 2026, not published):** built inline under the plan tabs (Figma 4587:3801): pill "Compare all pricing plans" opens a real HTML table (7 groups, 37 rows, Jeff's final content and "i" texts). Block `cmp_wrap` `51248cd7-…ee1b`; source in `production/pricing-page/comparison-table/`. Audits clean. ⚠ Station themes on Essential conflicts with Joe's 22 Dec note (table follows Jeff's 23 Dec email: not on Essential). Joe to check in the Designer and publish. Jeff's plan-card changes are a separate task.
+- **/pricing plans comparison table (25 Dec 2026, not published):** inline under the plan tabs (Figma 4587:3801). A pill opens a real HTML table: 7 groups, 37 rows, Jeff's final content and "i" texts. All styles are native Webflow classes, so the Designer shows it styled, with every group and explanation open for editing. On the live page the embed `3bdb7b2d-…` (state CSS + script) keeps the table hidden until the pill is clicked, closes groups 2–7 and shows explanations on click. Block `cmp_wrap` `51248cd7-…ee1b`; source in `production/pricing-page/comparison-table/`. Audits clean. ⚠ Station themes on Essential conflicts with Joe's 22 Dec note (the table follows Jeff's 23 Dec email: not on Essential). ⚠ Designer view not checked by me (snapshot tool failed). Joe to check it in the Designer and publish. Jeff's plan-card changes are a separate task.
 
 - **Homepage H1 (23 Dec 2026, waiting for Joe to publish):** the hero title is now a Heading H1 `12e7f563-96fe-e783-f066-985a169270f0` with the same classes, replacing the bold-paragraph Rich Text. Jeff flagged it. The other 39 live pages each have one H1.
 - **Station themes screen configurator (Figma only, 21:01 UTC):** on page "↳ NEW Station design themes" (`4454:21818`). This is for the new station themes launch; the landing page structure comes next.
@@ -98,6 +98,13 @@
 ---
 
 ## Log
+
+### 25 Dec 2026 12:58 UTC — /pricing comparison table: native styles, Designer-friendly
+- Joe: the Designer showed the table unstyled (embed CSS isn't rendered there). All visual CSS moved to native `cmp_*` classes; the embed now has only live-page state CSS and the script.
+- In the Designer every accordion and "i" text stays open for editing. On the live page only "Pricing & usage" starts open, and explanations show on click.
+- Tick and dash centring fixed (Joe's screenshots).
+- New CLAUDE.md rule: native Webflow first; the Designer must never show broken or unstyled elements.
+- Still open: ⚠ Station themes on Essential; ⚠ raw class duplicates; Joe to review in the Designer and publish.
 
 ### 25 Dec 2026 11:55 UTC — /pricing: plans comparison table built inline (Figma 4587:3801)
 - Joe's scope: the comparison table only (the free plan card is out of scope). Content is Jeff's final table from his two emails (23 Dec), with his corrections: Customization / branding on all plans; Station themes and "Add and import users" added.
