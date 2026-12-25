@@ -428,6 +428,8 @@ img.card_image.cc-no-ratio[height] { width: 100%; height: auto; }
   #overview [data-vr="wz"] { margin-top: 3rem; }
   #overview [data-vr="wz-tip"] { position: relative; left: auto !important; top: auto !important; width: auto; max-width: 30rem; margin: 1rem auto 0; display: none; visibility: visible; opacity: 1; transition: none; }
   #overview [data-vr="wz-tip"]::before { display: none; }
+  /* Stacked under the screen: no shadow (u-container clips it) and the same grey as the stage behind the tablet (Joe, 25 Dec) */
+  #overview [data-vr="wz-tip"] { box-shadow: none; background-color: #edeff1; }
   #overview [data-vr="wz"]:not([data-wz]) [data-vr="wz-tip"][data-step="1"], #overview [data-vr="wz-tip"].is-active { display: block; }
 }
 /* Phones: a 6:5 crop around each step's highlight */

@@ -4,6 +4,14 @@ Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integra
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
 
+## 25 Dec 2026 19:41 UTC: MS Teams page, walkthrough tooltip on mobile and tablet (Joe)
+
+- Problem: at 991 px and below the tooltip sits under the tablet screen. Its shadow (0 18px 44px) was clipped by `.u-container` (overflow hidden), so a cut-off grey band showed under the card.
+- CSS embed `c42d8879-…` (`teams-page-css.html`), in the `max-width: 991px` block: `[data-vr="wz-tip"] { box-shadow: none; background-color: #edeff1; }`. The tooltip is now the same grey as the stage behind the tablet.
+- Desktop (the tooltip floats over the screen) keeps the white card and its shadow.
+- The upload matches `teams-page-css.html` exactly (read back, 47,567 chars). Checked on a live copy at Pixel 7. Screen: `screens/teams-walkthrough-tip-pixel7-2026-12-25.png`. Not published.
+- ⚠ The Designer shows the desktop styles (the tooltip is embed CSS); not checked there.
+
 ## 25 Dec 2026 19:28 UTC: /integrations overview, shadow under the mobile category bar (Joe)
 
 - `.int_nav` small (≤767 px): `box-shadow: 0 6px 16px -8px rgba(9,9,9,0.18)`. The shadow is soft and only shows below the bar. Tablet and desktop are unchanged.

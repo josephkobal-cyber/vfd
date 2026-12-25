@@ -99,6 +99,9 @@
 
 ## Log
 
+### 25 Dec 2026 19:41 UTC — MS Teams page: walkthrough tooltip on mobile has no shadow, grey background
+- CSS embed `c42d8879-…`: at 991 px and below, the `wz-tip` card has no shadow (it was clipped and looked like a glitch) and the #edeff1 background of the tablet stage. Desktop is unchanged. Not published.
+
 ### 25 Dec 2026 19:28 UTC — /integrations overview: soft shadow under the mobile category bar
 - `.int_nav` small: `box-shadow: 0 6px 16px -8px rgba(9,9,9,0.18)`. Not published.
 
