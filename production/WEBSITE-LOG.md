@@ -52,7 +52,7 @@
 
 - **/pricing AI agent add-on card (15:20 UTC, not published):** both cards (Annually and Monthly tabs) now match Figma `4455:22158`: an "Add on to any plan" header line over a #171717 panel; "AI Agent" title, the same description, and a "How AI agent works" button to /ai-receptionist (the Monthly card used to go to /free-demo-trial). The 2-cell price box is on the right and stacks under the text at ≤991 px. Old icons are hidden, not deleted. ⚠ Joe to check in the Designer. **25 Dec 13:22 UTC:** renamed to "AI Assistant" on both tabs, in the button texts and in the FAQ (Joe).
 
-- **/pricing FAQ expanded (15:50 UTC, not published):** 12 questions instead of 4 (Envoy-style topics: stations vs locations, AI Agent billing, payment methods, hardware and where to buy, supported devices, emergency message, badges, visitor payments). Answers come from the help center; the 4 old answers now use the current KB prices. FAQPage JSON-LD (12 Qs) written with the SoftwareApplication node in one `@graph`. ⚠ Joe to read the ⚠ notes in the Log entry, check in the Designer and publish. **25 Dec 13:22 UTC:** the answers now follow Jeff's comparison table, and the schema is updated. ⚠ Only 6 questions are on the page now. Payment methods, hardware, devices, emergency message, badges and visitor payments were removed in the Designer, but they are still in the FAQPage schema. Joe to decide: restore them or remove them from the schema.
+- **/pricing FAQ expanded (15:50 UTC, not published):** 12 questions instead of 4 (Envoy-style topics: stations vs locations, AI Agent billing, payment methods, hardware and where to buy, supported devices, emergency message, badges, visitor payments). Answers come from the help center; the 4 old answers now use the current KB prices. FAQPage JSON-LD (12 Qs) written with the SoftwareApplication node in one `@graph`. ⚠ Joe to read the ⚠ notes in the Log entry, check in the Designer and publish. **25 Dec 13:22 UTC:** the answers now follow Jeff's comparison table, and the schema is updated. ⚠ Only 6 questions are on the page now. Payment methods, hardware, devices, emergency message, badges and visitor payments were removed in the Designer, and were removed from the FAQPage schema at 14:55 UTC (Joe). Backup in `production/pricing-page/faq-removed-from-schema-2026-12-25.json`.
 
 - **/pricing tabs (11:45 UTC, not published):** the toggle and the "*Save up to 20%" note now match the MS Teams page, and Annually shows as active when Webflow hasn't marked a tab current (Joe confirmed in the Designer, 21 Dec). Joe published staging at 07:49 UTC with the cards and FAQ; the tab change needs another publish.
 
@@ -98,6 +98,9 @@
 ---
 
 ## Log
+
+### 25 Dec 2026 14:55 UTC — /pricing: FAQ schema matches the visible FAQ
+- Removed the 6 FAQPage questions that are no longer on the page (Joe). The schema now has 6 questions, the same as the page. Backup: `production/pricing-page/faq-removed-from-schema-2026-12-25.json`. Not published.
 
 ### 25 Dec 2026 13:22 UTC — /pricing: "AI Assistant" naming + FAQ answers aligned with Jeff's table
 - "AI Agent" is now "AI Assistant" across /pricing: the Monthly add-on card, the button texts and the FAQ.

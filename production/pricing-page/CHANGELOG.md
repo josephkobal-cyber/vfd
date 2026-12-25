@@ -2,6 +2,18 @@
 
 Webflow page `675dbe2fdf9032dc756b426d`. Newest first. Nothing here is published; Joe publishes.
 
+## 25 Dec 2026 14:55 UTC: **Webflow** — FAQPage schema trimmed to the 6 visible questions (Joe)
+
+- /pricing JSON-LD: removed the 6 questions that are no longer on the page:
+  - payment methods
+  - hardware
+  - devices
+  - emergency message
+  - badges
+  - pay at the station
+- The FAQPage now matches the visible FAQ: trial, cancel, per station, stations/locations, prepaid credit and AI Assistant billing. The SoftwareApplication node is unchanged.
+- The removed Q&As are saved in `production/pricing-page/faq-removed-from-schema-2026-12-25.json`, to restore if they go back on the page. Not published.
+
 ## 25 Dec 2026 13:22 UTC: **Webflow** — "AI Assistant" everywhere, pricing FAQ answers follow Jeff's table (Joe)
 
 - **AI Assistant naming** (/pricing):
