@@ -99,6 +99,14 @@
 
 ## Log
 
+### 25 Dec 2026 19:21 UTC — /integrations overview hero, mobile fixes (Jeff via Joe)
+- Phones only (≤767 px):
+  - Integration chips are 1.4× bigger, and all 5 now show below the navbar (new combo `int_art_ov`).
+  - Start Free Trial is full width.
+  - Chip→H1→description gaps are 16 px (were 32).
+- The MS Teams page hero buttons were already full width. New CLAUDE.md rule: the mobile hero CTA is always full width.
+- ⚠ Not published. Not checked in the Designer. The WhatsApp label runs past the screen edge at 360 px.
+
 ### 25 Dec 2026 19:10 UTC — /pricing audits (saved Designer state, not published)
 - audit_accessibility 0, audit_page_settings 0, audit_invalid_styles 0.
 - audit_site_performance found 2 site-wide items, both known and accepted:

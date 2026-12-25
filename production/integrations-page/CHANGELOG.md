@@ -4,6 +4,22 @@ Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integra
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
 
+## 25 Dec 2026 19:21 UTC: /integrations overview hero, mobile adjustments (Jeff via Joe)
+
+All changes apply at the small breakpoint (≤767 px) only; tablet and desktop are unchanged. Native classes only, no embed. Not published.
+- **Integration icons bigger and all visible:**
+  - `.int_chip` small: `transform: scale(1.4)`, `transform-origin: 0 0`. The artwork is scaled 0.6 on phones, so chips now show at 0.84× instead of 0.6× (logo 26 px, label about 10 px).
+  - New combo `.int_hero_art.int_art_ov` (overview only) small: `top: 3rem`. Applied to element `2552bf0e-…ca0e`. It moves the artwork below the navbar: before, Slack and Okta sat under the navbar and only 3 icons were visible.
+  - The base `int_hero_art` is not changed, because the 11 detail pages use it with `intd_hero_art`.
+  - `.int_hero_container` small: `padding-top` 16rem → 18.5rem, so the chip still clears the artwork.
+- **Start Free Trial full width:** `.int_hero_btns` small: `flex-direction: column`, `align-items: stretch`, `width: 100%`. The button is now 375 px at Pixel 7 (was 164).
+- **Smaller gaps between chip, H1 and description:** combo `.hero_title.u-text-style-h1.int_hero_title` small: margin-top and margin-bottom 0. This removes the 16 px margin from the shared `hero_title` class. Chip→H1 and H1→description are now 16 px each (were 32 px). Description→button is unchanged.
+- Checked on a live copy with the same CSS at Pixel 7 and 360 px. Screens: `production/integrations-page/screens/overview-hero-pixel7-before-2026-12-25.png` and `-after-…png`.
+- ⚠ At 360 px the WhatsApp label runs past the screen edge ("Whats"). It already fades out by design.
+- ⚠ Not compared with a Figma mobile frame, and not checked in the Designer.
+- MS Teams page: its hero buttons are already full width on phones (354 px at Pixel 7). No change.
+- New rule in CLAUDE.md: on phones the main hero CTA is always full width.
+
 ## 21 Dec 2026 21:53 UTC: **Webflow** — Enterprise label "For multiple locations"
 
 - Was "For multi-location organizations", which hit the "Popular" chip. Changed on both tabs of /pricing and the MS Teams page; fits on one line down to 360 px. Not published.

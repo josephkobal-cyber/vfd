@@ -33,6 +33,9 @@ Every new page is built with a PageSpeed Insights score in mind, **mobile first*
 - Reserve space for media (width/height or aspect-ratio) to keep **CLS at 0**.
 - Check which element is the phone LCP. A new hero image can become the LCP and lower the score. On the homepage, round 3 took it from 92 to 68.
 
+### Mobile hero (rule added 25 Dec 2026, Joe/Jeff)
+- On phones (≤767 px) the hero's main CTA is always full width.
+
 ### Fonts and scripts
 - Self-hosted Manrope woff2 with `font-display: swap`. Preloads for Manrope 500/700 already exist site-wide. Don't add Google Fonts.
 - No new render-blocking scripts.
