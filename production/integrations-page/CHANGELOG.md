@@ -4,6 +4,15 @@ Figma file `qK3KyrNBtBinTTvl8DsFYP` (VFD UX/UI Showcase 2026), page "↳ Integra
 Figma entries are design only. Entries marked **Webflow** changed the Webflow site; none of these changes is published, because Joe publishes.
 
 
+## 25 Dec 2026 20:13 UTC: MS Teams page, "Best replacement" tab left on phones; card copy fills the card width (Joe)
+
+- **Webflow**, CSS embed `c42d8879-…`, approved by Joe from the before/after (`screens/teams-best-chip-mobile-before-after-2026-12-25.png`):
+  - At ≤767 px, `[data-vr="best-chip"]` is `right: auto; left: 1.625rem`. The tab's left edge sits on the card text line (6 px card padding + 20 px text padding). At Pixel 7 the tab and the card text both start at x 45. Tablet and desktop keep the tab on the right.
+- **Webflow**, same embed: the industry and licensing card copy (`#teams-industries` / `#teams-licensing .card_text_home_industry`) is `text-wrap: wrap`.
+  - The cause was the global `p` and `.u-text-style-main` rules, which set `text-wrap: pretty`. Safari evens out every line with it, so the lines stopped well short of the card edge (Joe's iPhone screenshot). Chromium already filled the lines, so the change is invisible there.
+  - ⚠ Not checked in Safari here (no WebKit in this container). Joe to check on his iPhone after publishing.
+- Upload read back: identical to `teams-page-css.html` (48,679 chars). Not published.
+
 ## 25 Dec 2026 19:58 UTC: MS Teams page, call-routing band cropped on phones; device chips left-aligned (Joe)
 
 - Call-routing band (`#vr-routing`), approved by Joe from the before/after: CSS embed `c42d8879-…`, ≤767 px: `clip-path: inset(0 0 13rem 0); margin-bottom: -13rem` on `.section_img`.

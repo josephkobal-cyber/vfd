@@ -99,6 +99,10 @@
 
 ## Log
 
+### 25 Dec 2026 20:13 UTC — MS Teams page: "Best replacement" tab left on phones; industry/licensing card copy fills the width
+- CSS embed `c42d8879-…`: at ≤767 px `[data-vr="best-chip"]` is `left: 1.625rem; right: auto` (on the card text line).
+- `#teams-industries` / `#teams-licensing .card_text_home_industry` are `text-wrap: wrap` (the global `text-wrap: pretty` made short lines in Safari). ⚠ Safari not checked here. Not published.
+
 ### 25 Dec 2026 19:58 UTC — MS Teams page: call-routing band cropped to its pattern on phones; device chips left on phones
 - CSS embed `c42d8879-…`: `#vr-routing .section_img` at ≤767 px is `clip-path: inset(0 0 13rem 0); margin-bottom: -13rem`.
 - `.teams_chip_row` small: `justify-content: flex-start`. Not published.
