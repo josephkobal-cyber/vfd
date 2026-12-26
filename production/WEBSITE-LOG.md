@@ -100,6 +100,14 @@
 
 ## Log
 
+### 26 Dec 2026 20:44 UTC — Hero 3D iPad matched to Apple's iPad Air M4 photos
+- istyle.hu and www.apple.com were added to the vfd environment's network (Joe approved).
+- Measured on the gallery photos of istyle.hu MH304HC/A (Apple's images):
+  - pill volume buttons 9.5 × 3.2 mm, 2.3 mm apart, 20 mm from the top, in a fine groove;
+  - camera ring 11.8 mm;
+  - bead-blasted grain and a lighter space grey.
+- Model and artifact updated; Joe's v2 render was redone with the same settings. ⚠ The top button wasn't measured.
+
 ### 26 Dec 2026 20:40 UTC — Hero 3D tool: screen picker per theme, studio lighting
 - Control page (artifact "iPad stack 3D set-up", same link) now has a Screen menu per iPad: Welcome, Calling, In call, Rating, Choices, Languages.
   - 35 new 2× WebP exports from the Figma "Station screen /" sets, in `production/station-themes/hero-ipads-3d/tool/screens/`. The settings JSON has a new `scr` field per device.

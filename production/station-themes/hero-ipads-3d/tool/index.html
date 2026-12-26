@@ -91,7 +91,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const P=window.PARAMS, render=!!P;
 const saved=(()=>{try{return JSON.parse(localStorage.getItem('ipad3d-gl')||'null')}catch(e){return null}})();
 let S=P?clone(P):(window.claude?.hot?.data?.S||saved||clone(JOE));
-const fill=o=>{o.fade=o.fade||{from:100,to:100};o.light=o.light??1;o.rough=o.rough??.34;o.body=o.body==='silver'||o.body==='spacegray'||o.body==='spaceblack'?o.body:'spacegray';return o};
+const fill=o=>{o.fade=o.fade||{from:100,to:100};o.light=o.light??1;o.rough=o.rough??.42;o.body=o.body==='silver'||o.body==='spacegray'||o.body==='spaceblack'?o.body:'spacegray';return o};
 fill(S);
 let sel=2,hist=[],lastPush=0;
 if(render)document.body.classList.add('render');
@@ -128,13 +128,15 @@ scene.environment=ENV.studio;
 const key=new THREE.DirectionalLight(0xffffff,1.2);key.position.set(-600,900,900);scene.add(key);
 const rim=new THREE.DirectionalLight(0xffffff,1.6);rim.position.set(1600,400,300);scene.add(rim);
 const camera=new THREE.PerspectiveCamera(30,1,1,40000);
-const TONE={spaceblack:0x2b2d31,spacegray:0x6c6f75,silver:0xd9dadd};
-const metal=new THREE.MeshPhysicalMaterial({color:TONE[S.body],metalness:1,roughness:S.rough,clearcoat:.15,clearcoatRoughness:.4});
+const TONE={spaceblack:0x2b2d31,spacegray:0x75777c,silver:0xd9dadd};
+const grain=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),d=x.createImageData(256,256);for(let i=0;i<d.data.length;i+=4){const v=200+Math.random()*55;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(.08,.08);return t})(); // bead-blasted aluminium grain
+const metal=new THREE.MeshPhysicalMaterial({color:TONE[S.body],metalness:1,roughness:S.rough,roughnessMap:grain,clearcoat:.08,clearcoatRoughness:.5});
 const cover=new THREE.MeshPhysicalMaterial({color:0x000000,metalness:0,roughness:.035,ior:1.52,specularIntensity:1,envMapIntensity:.55,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}); // cover glass: adds only its reflections over the screen
 const port=new THREE.MeshBasicMaterial({color:0x050506});
 const glass=new THREE.MeshPhysicalMaterial({color:0x050506,metalness:0,roughness:.04,clearcoat:.4,clearcoatRoughness:.03,reflectivity:.5,envMapIntensity:.6});
 cover.envMap=GLASS_ENV;glass.envMap=GLASS_ENV;
-const stripMat=new THREE.MeshPhysicalMaterial({color:0x2a2b2e,metalness:.3,roughness:.6});
+const stripMat=new THREE.MeshPhysicalMaterial({color:0x3a3b3f,metalness:.6,roughness:.55});
+const grooveMat=new THREE.MeshBasicMaterial({color:0x08080a});
 const lens=new THREE.MeshPhysicalMaterial({color:0x10141c,metalness:.2,roughness:.1,clearcoat:1});
 const loader=new THREE.TextureLoader();
 const tex={};
@@ -150,17 +152,25 @@ function deviceGeos(T){
   body.translate(0,0,-(T-b));
   const front=shapeGeo(W0-2*b+1.2,H0-2*b+1.2,R0-b);
   const screen=shapeGeo(W0-37.2,H0-37.2,17);
-  const vol1=new RoundedBoxGeometry(2.6,25,5.2,4,1.2);   // raised volume buttons on the right rim
-  const vol2=new RoundedBoxGeometry(2.6,30,5.2,4,1.2);
-  const strip=new RoundedBoxGeometry(1.2,32,6.2,4,.6);   // long flush strip lower on the right rim
-  const top=new RoundedBoxGeometry(30,2.6,5.2,4,1.2);    // top button
+  // Buttons measured on Apple's iPad Air M4 photos (2.35 px per mm): pill shaped, 9.5 mm long, 3.2 mm wide,
+  // 2.3 mm apart, first one 20 mm from the top; raised about 0.45 mm, sitting in a fine dark groove.
+  const pill=(len,wid,out,bev)=>{const g=new THREE.ExtrudeGeometry(rr(wid,len,wid/2),{depth:out,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:4,curveSegments:24});g.translate(0,0,-out/2);return g};
+  const side=g=>{g.rotateY(Math.PI/2);return g};            // pill on the right rim: length along y, width across the thickness
+  const topEdge=g=>{g.rotateZ(Math.PI/2);g.rotateX(-Math.PI/2);return g}; // pill on the top edge: length along x
+  const vol1=side(pill(22.3,7.5,.7,.35)),vol2=side(pill(22.3,7.5,.7,.35));
+  const groove=side(pill(23.7,8.9,.2,0));
+  const strip=side(pill(70,3.2,.08,0));                     // Pencil magnet strip, flush, lower on the right rim
+  const top=topEdge(pill(40,7.5,.7,.35)),topGroove=topEdge(pill(41.4,8.9,.2,0));
+  // back camera: anodised ring with a dark lens, 11.8 mm across, 13 mm in from the corner
+  const camRing=new THREE.CylinderGeometry(13.9,13.9,2.4,64);camRing.rotateX(Math.PI/2);
+  const camLens=new THREE.CylinderGeometry(10.6,10.6,.4,64);camLens.rotateX(Math.PI/2);
   const cam=new THREE.CircleGeometry(2.6,24);
   // speaker holes on the top and bottom edges, USB-C port in the bottom edge
   const hole=new THREE.CircleGeometry(.5,10);hole.rotateX(Math.PI/2);
   const holes=[];for(const sy of [1,-1])for(const sx of [-1,1])for(let i=0;i<9;i++)for(let r=0;r<2;r++){
     const m=new THREE.Matrix4().makeTranslation(sx*(W0/2-62-i*2.6),sy*(H0/2+.06),-T/2+(r-.5)*2.1);if(sy<0)m.multiply(new THREE.Matrix4().makeRotationX(Math.PI));holes.push(m)}
   const usb=new RoundedBoxGeometry(20,.4,3.6,3,1.6);
-  geoCache={T,b,body,front,screen,vol1,vol2,strip,top,cam,hole,holes,usb};return geoCache;
+  geoCache={T,b,body,front,screen,vol1,vol2,strip,top,cam,hole,holes,usb,groove,topGroove,camRing,camLens};return geoCache;
 }
 const group=new THREE.Group();scene.add(group);
 let devs=[];
@@ -171,7 +181,9 @@ async function build(){
     const gl=new THREE.Mesh(g.front,cover),usb=new THREE.Mesh(g.usb,port),grl=new THREE.InstancedMesh(g.hole,port,g.holes.length);g.holes.forEach((m,i)=>grl.setMatrixAt(i,m));
     const body=new THREE.Mesh(g.body,metal),front=new THREE.Mesh(g.front,glass),screen=new THREE.Mesh(g.screen,new THREE.MeshBasicMaterial({toneMapped:false})),cam=new THREE.Mesh(g.cam,lens);
     const v1=new THREE.Mesh(g.vol1,metal),v2=new THREE.Mesh(g.vol2,metal),st=new THREE.Mesh(g.strip,stripMat),tp=new THREE.Mesh(g.top,metal);
-    o.add(body,front,screen,gl,usb,grl,cam,v1,v2,st,tp);o.userData={body,front,screen,gl,usb,grl,cam,v1,v2,st,tp};o.matrixAutoUpdate=false;group.add(o);devs.push(o)}
+    const gr1=new THREE.Mesh(g.groove,grooveMat),gr2=new THREE.Mesh(g.groove,grooveMat),grt=new THREE.Mesh(g.topGroove,grooveMat),cr=new THREE.Mesh(g.camRing,metal),cl=new THREE.Mesh(g.camLens,lens);
+    v1.add(gr1);v2.add(gr2);tp.add(grt);[gr1,gr2].forEach(m=>m.position.x=-.35);grt.position.y=-.35;
+    o.add(body,front,screen,gl,usb,grl,cam,v1,v2,st,tp,cr,cl);o.userData={body,front,screen,gl,usb,grl,cam,v1,v2,st,tp,cr,cl};o.matrixAutoUpdate=false;group.add(o);devs.push(o)}
   await Promise.all(S.devices.map(d=>getTex(file(d))));
   for(let n=0;n<3;n++){
     const d=S.devices[n],o=devs[n],u=o.userData;
@@ -180,9 +192,10 @@ async function build(){
     u.usb.position.set(0,-H0/2-.05,-T/2);
     u.cam.position.set(-W0/2+9.2,0,.5);
     const mid=-T/2;
-    u.v1.position.set(W0/2+.5,H0/2-60.5,mid);u.v2.position.set(W0/2+.5,H0/2-92,mid);
-    u.st.position.set(W0/2-.1,H0/2-354,mid);
-    u.tp.position.set(W0/2-70,H0/2+.5,mid);
+    u.v1.position.set(W0/2+.35,H0/2-58.2,mid);u.v2.position.set(W0/2+.35,H0/2-85.9,mid);
+    u.st.position.set(W0/2+.02,H0/2-330,mid);
+    u.tp.position.set(W0/2-70,H0/2+.35,mid);   // top button position not measured ⚠
+    u.cr.position.set(W0/2-30.5,H0/2-30.5,-T-1.2);u.cl.position.set(W0/2-30.5,H0/2-30.5,-T-2.45);
     u.screen.material.map=await getTex(file(d));u.screen.material.needsUpdate=true;
     const m=new THREE.Matrix4().makeTranslation(d.x+W0/2,-(d.y+H0/2),d.z)
       .multiply(new THREE.Matrix4().makeRotationZ(-d.rz*Math.PI/180))
