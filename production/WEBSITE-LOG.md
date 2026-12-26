@@ -100,6 +100,16 @@
 
 ## Log
 
+### 26 Dec 2026 20:20 UTC — Hero visual: real 3D render and a control page for Joe (station themes LP)
+- Joe found the Figma fan too flat, then sent a new reference angle: a row of devices turned so their side edges face the viewer, seen from slightly below, with the bottom fading out.
+- I now render real 3D in the browser (CSS 3D with perspective and edge thickness). The screens are Figma exports of the 7 portrait themes.
+- Control page (artifact "iPad stack 3D set-up", private to Joe): https://claude.ai/artifact/Ev8cNxqtgESp3Fq5hBJSQm
+  - Per iPad: theme, position, depth, tilt, turn, rotation and size.
+  - Scene: render size, bottom fade, edge thickness, perspective, camera and shadow.
+  - Has presets, undo, drag to move, and "Copy settings".
+- Source, render script and the default pose are in `production/station-themes/hero-ipads-3d/`.
+- Open: Joe sends his settings → render at 2× transparent → place in the Figma hero copy `4625:2480` → later WebP via Bunny as the LCP image.
+
 ### 26 Dec 2026 20:11 UTC — Figma: hero visual, 3 stacked portrait iPads (station themes LP)
 - Joe wants a fanned stack of tablets with 3 VFD themes, in portrait orientation.
 - Built from our own components: 3 instances of iPad `4529:48` (Portrait, Home), silver body, with themes Lobby (back), Corporate (middle) and Glass (front).
