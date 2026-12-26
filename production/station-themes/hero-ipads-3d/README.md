@@ -17,3 +17,13 @@
 - `cfg-row3.json`: the earlier row pose.
 - Screens: 6 screens × 7 themes, Figma exports (iPad Portrait, 2×, WebP q88) of the "Station screen /" component sets: Home (`screens/<theme>.webp`), Calling, In call, Rating, Choices, Languages (`screens/<screen>-<theme>.webp`). Each device has `img` (theme) and `scr` (screen; missing = Welcome/Home).
 - Lighting: a studio environment with softboxes for the metal; the glass has its own dimmer reflections so the screens stay true. Neutral tone mapping.
+
+## Editable copy in Figma (26 Dec 2026, 21:11 UTC)
+- `render-layers.js` exports, for each iPad of a settings file: `device-n.png` (the body with a transparent hole where the screen is), `glass-n.png` (reflections only, used with Screen blend) and `corners.json` (the screen corners and 80 projected strips per screen).
+  `THREE_DIR=… NODE_PATH=$(npm root -g) node render-layers.js cfg-joe-v2.json <outdir>`
+- The tool's render mode has `PARAMS.only` (device index) and `PARAMS.layer` (`device` or `glass`). `window.__corners()` and `window.__strips(N)` return projected screen points. The normal control page is unchanged.
+- Figma has no perspective transform. Each screen is therefore 80 vertical strips; each strip is a skewed frame holding a clipped, scaled instance of the source component. Maximum error is about 0.45 px.
+- Figma file `qK3KyrNBtBinTTvl8DsFYP`, page `4454:21818`:
+  - Visual: "Hero visual · 3D iPads (editable screens)" `4636:2622`.
+  - Source screens: "Edit screen here · Back iPad" `4636:2508`, "· Middle iPad" `4636:2550`, "· Front iPad" `4636:2586`. Swap the instance inside one, or drop an image on it (834 × 1194), and the 3D screen follows.
+  - The device and glass PNGs are baked from Joe's settings (`cfg-joe-v2.json`). A new pose needs a new export.

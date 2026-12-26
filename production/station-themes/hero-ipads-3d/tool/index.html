@@ -225,7 +225,7 @@ function sizeCanvas(){
 let busy=false,again=false;
 async function draw(){
   if(busy){again=true;return}busy=true;
-  do{again=false;sizeCanvas();await build();renderer.render(scene,camera)}while(again);
+  do{again=false;sizeCanvas();await build();layerMode();renderer.render(scene,camera)}while(again);
   busy=false;
   if(render){window.__done=true;return}
   $('load').style.display='none';
@@ -234,6 +234,23 @@ async function draw(){
   try{localStorage.setItem('ipad3d-gl',JSON.stringify(S))}catch(e){}
 }
 window.__snapshot=()=>cv.toDataURL('image/png');
+// Layer export for Figma (render mode only): PARAMS.only = device index, PARAMS.layer = 'device' (screen cut out
+// as a transparent hole, no cover glass) or 'glass' (only the cover-glass reflections, on transparent).
+const HOLE=new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0,blending:THREE.NoBlending});
+const GLASS_ONLY=new THREE.MeshPhysicalMaterial({color:0x000000,metalness:0,roughness:.035,ior:1.52,specularIntensity:1,envMapIntensity:.55});
+function layerMode(){
+  if(!render||P.only==null)return;
+  devs.forEach((o,n)=>{o.visible=n===P.only;const u=o.userData;
+    if(P.layer==='device'){u.screen.material=HOLE;u.gl.visible=false}
+    if(P.layer==='glass'){Object.values(u).forEach(m=>{if(m&&m.isObject3D)m.visible=false});u.gl.visible=true;u.gl.material=GLASS_ONLY;u.gl.material.envMap=GLASS_ENV}});
+}
+// screen corners in render pixels (TL, TR, BR, BL) for each device, to place the editable screens in Figma
+// projected top and bottom points of N+1 vertical lines across each screen (u from 0 to 1), in 1x pixels
+window.__strips=N=>{group.updateMatrixWorld(true);const sw=W0-37.2,sh=(H0-37.2)/2;
+  const pr=(o,x,y)=>{const v=new THREE.Vector3(x,y,.45).applyMatrix4(o.matrixWorld).project(camera);return[(v.x+1)/2*S.w,(1-v.y)/2*S.h]};
+  return devs.map(o=>Array.from({length:N+1},(_,i)=>{const x=-sw/2+sw*i/N;return[pr(o,x,sh),pr(o,x,-sh)]}))};
+window.__corners=()=>{group.updateMatrixWorld(true);const sw=(W0-37.2)/2,sh=(H0-37.2)/2;
+  return devs.map(o=>[[-sw,sh],[sw,sh],[sw,-sh],[-sw,-sh]].map(([x,y])=>{const v=new THREE.Vector3(x,y,.45).applyMatrix4(o.matrixWorld).project(camera);return[(v.x+1)/2*S.w,(1-v.y)/2*S.h]}))};
 
 // UI
 function sliderRow(id,label,min,max,step,val){return `<div class="row"><label for="${id}">${label}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><input type="number" id="${id}-n" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${label}"></div>`}

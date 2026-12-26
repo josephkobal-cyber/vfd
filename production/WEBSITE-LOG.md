@@ -10,7 +10,9 @@
 
 ---
 
-## Current state (updated 25 Dec 2026)
+## Current state (updated 26 Dec 2026)
+
+- **Hero 3D iPads in Figma (26 Dec 2026 21:11 UTC):** visual `4636:2622` on page `4454:21818`, with screens edited in "Edit screen here · Back / Middle / Front iPad" (`4636:2508` / `2550` / `2586`). Device and glass are baked PNGs from `cfg-joe-v2.json`. Source and tools in `production/station-themes/hero-ipads-3d/`. Not on the website yet.
 
 - **/pricing plans comparison table (25 Dec 2026, not published):** inline under the plan tabs (Figma 4587:3801). A pill opens a real HTML table: 7 groups, 37 rows, Jeff's final content and "i" texts. All styles are native Webflow classes, so the Designer shows it styled, with every group and explanation open for editing. On the live page the embed `3bdb7b2d-…` (state CSS + script) keeps the table hidden until the pill is clicked, closes groups 2–7 and shows explanations on click. Block `cmp_wrap` `51248cd7-…ee1b`; source in `production/pricing-page/comparison-table/`. Audits clean. ⚠ Station themes on Essential conflicts with Joe's 22 Dec note (the table follows Jeff's 23 Dec email: not on Essential). ⚠ Designer view not checked by me (snapshot tool failed). Joe to check it in the Designer and publish. Jeff's plan-card changes are a separate task.
 
@@ -99,6 +101,16 @@
 ---
 
 ## Log
+
+### 26 Dec 2026 21:11 UTC — Hero 3D iPads pasted into Figma with editable screens
+- Joe asked for the exact setup in Figma, with a layer named "edit screen here" for swapping each screen.
+- Figma page `4454:21818`, visual "Hero visual · 3D iPads (editable screens)" `4636:2622`.
+  - Each iPad (bottom to top): black screen backing, the 3D screen (80 locked strips of instances), the device PNG with the screen cut out, and the glass reflections (Screen blend). A gradient mask gives the 0% → 86% fade.
+- Source components: "Edit screen here · Back iPad" `4636:2508` (Urban), "· Middle iPad" `4636:2550` (Clinic), "· Front iPad" `4636:2586` (Studio). Each holds a swappable "Station screen" instance; an image can be dropped on it too.
+- Tested: swapping Front to Calling updated the 3D screen; swapped back to Welcome.
+- `render-layers.js` added; the tool got a layer-export mode (render mode only). README updated.
+- ⚠ The visual frame is now 843 px wide (content offset −218 px); it was built at 1280. Not changed by me after the build, as far as I can tell.
+- Open: a new pose needs a new device/glass export; placing it in the hero frame `4625:2480` waits for Joe.
 
 ### 26 Dec 2026 20:46 UTC — Hero 3D: far left edge no longer melts into the black
 - Joe: the back iPad's left edge blended into the background.
