@@ -100,6 +100,15 @@
 
 ## Log
 
+### 26 Dec 2026 20:11 UTC — Figma: hero visual, 3 stacked portrait iPads (station themes LP)
+- Joe wants a fanned stack of tablets with 3 VFD themes, in portrait orientation.
+- Built from our own components: 3 instances of iPad `4529:48` (Portrait, Home), silver body, with themes Lobby (back), Corporate (middle) and Glass (front).
+  - They fan clockwise (-4°, -12°, -22°) and get bigger towards the front, with soft drop shadows.
+- Shown in a copy of Joe's hero: `4625:2480` at x 4528, y 13000. Visual frame `4625:2509`; iPads `4625:2510`, `4625:2622`, `4625:2733`.
+- Joe's hero `4570:4680` is unchanged; his two iPad groups are hidden only in the copy.
+- ⚠ Figma can only rotate in 2D, so there's no 3D perspective tilt.
+- Open: Joe's OK. Then export it as the hero LCP image: WebP with srcset, through Bunny, preloaded, plus a phone crop.
+
 ### 25 Dec 2026 21:38 UTC — Figma: benefit cards under the before/after iPad (station themes LP)
 - In grid `4593:8641` (section `4593:7811`): Joe's titles kept; the 4th title "Lorem ipsum" is now "Effortless".
 - Copy, based on the wireframe's First impressions section:
