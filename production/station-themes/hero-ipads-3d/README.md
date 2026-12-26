@@ -10,4 +10,5 @@
 - `fade.py`: applies the bottom fade to the pixels after the render.
 - `cfg-joe-v2.json`: Joe's settings (26 Dec), unchanged. `render-joe-v2-transparent.png` is the 2560 × 1480 render; `render-joe-v2-on-black.png` shows it on black.
 - `cfg-row3.json`: the earlier row pose.
-- The screens are Figma exports of "Station screen / Home", iPad Portrait (7 themes), at 2× as WebP.
+- Screens: 6 screens × 7 themes, Figma exports (iPad Portrait, 2×, WebP q88) of the "Station screen /" component sets: Home (`screens/<theme>.webp`), Calling, In call, Rating, Choices, Languages (`screens/<screen>-<theme>.webp`). Each device has `img` (theme) and `scr` (screen; missing = Welcome/Home).
+- Lighting: a studio environment with softboxes for the metal; the glass has its own dimmer reflections so the screens stay true. Neutral tone mapping.

@@ -100,6 +100,12 @@
 
 ## Log
 
+### 26 Dec 2026 20:40 UTC — Hero 3D tool: screen picker per theme, studio lighting
+- Control page (artifact "iPad stack 3D set-up", same link) now has a Screen menu per iPad: Welcome, Calling, In call, Rating, Choices, Languages.
+  - 35 new 2× WebP exports from the Figma "Station screen /" sets, in `production/station-themes/hero-ipads-3d/tool/screens/`. The settings JSON has a new `scr` field per device.
+- Realism: studio softbox lighting for the metal rim, a separate cover-glass reflection, speaker holes and a USB-C port, neutral tone mapping. Joe's v2 render was redone (same settings).
+- Open: istyle.hu and apple.com are blocked in this session, so the model isn't matched to the iPad Air M4 gallery yet (host access requested). Then place it in Figma `4625:2480`.
+
 ### 26 Dec 2026 20:32 UTC — Hero visual: real 3D iPad Air model (WebGL), Joe's settings rendered
 - Joe found the CSS render too low on device detail and the silver rim wrong, and wanted the real thickness and volume buttons. He asked to keep his render settings unchanged.
 - Rebuilt the control page in WebGL (three.js): iPad Air 11 at real proportions (6.1 mm thick).
