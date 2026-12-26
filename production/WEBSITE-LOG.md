@@ -12,7 +12,7 @@
 
 ## Current state (updated 26 Dec 2026)
 
-- **Hero 3D iPads in Figma (26 Dec 2026 21:11 UTC):** visual `4636:2622` on page `4454:21818`, with screens edited in "Edit screen here · Back / Middle / Front iPad" (`4636:2508` / `2550` / `2586`). Device and glass are baked PNGs from `cfg-joe-v2.json`. Source and tools in `production/station-themes/hero-ipads-3d/`. Not on the website yet.
+- **Hero 3D iPads in Figma (26 Dec 2026 21:11 UTC):** visual `4636:2622` on page `4454:21818`, with screens edited in "Edit screen here · Back / Middle / Front iPad" (`4636:2508` / `2550` / `2586`). Device and glass are baked PNGs from `cfg-joe-v2.json`. Source and tools in `production/station-themes/hero-ipads-3d/`. Placed in the Figma Hero `4625:2480` (21:18 UTC) with a black silhouette `4646:3322` so the dashes don't show through. Not on the website yet.
 
 - **/pricing plans comparison table (25 Dec 2026, not published):** inline under the plan tabs (Figma 4587:3801). A pill opens a real HTML table: 7 groups, 37 rows, Jeff's final content and "i" texts. All styles are native Webflow classes, so the Designer shows it styled, with every group and explanation open for editing. On the live page the embed `3bdb7b2d-…` (state CSS + script) keeps the table hidden until the pill is clicked, closes groups 2–7 and shows explanations on click. Block `cmp_wrap` `51248cd7-…ee1b`; source in `production/pricing-page/comparison-table/`. Audits clean. ⚠ Station themes on Essential conflicts with Joe's 22 Dec note (the table follows Jeff's 23 Dec email: not on Essential). ⚠ Designer view not checked by me (snapshot tool failed). Joe to check it in the Designer and publish. Jeff's plan-card changes are a separate task.
 
@@ -101,6 +101,13 @@
 ---
 
 ## Log
+
+### 26 Dec 2026 21:18 UTC — Hero 3D iPads placed in the Figma hero
+- Joe: "place it here" (Hero frame `4625:2480`, 1440 × 839).
+- Moved the visual `4636:2622` into the Hero. It's absolutely positioned at x 627, y 50, above the dashes and gradient and below the copy. Joe's old flat iPad groups (`4625:2505`, `4625:2507`) were already hidden; they're left as they were.
+- Fix (Joe): the background dashes showed through the iPads, because the fade made them see-through. Added a locked black silhouette `4646:3322` under the faded group. The iPads now fade to black and the dashes stop at the device edges.
+- Screenshot: `production/station-themes/hero-ipads-3d/figma-hero-placed.png`.
+- Open: export the hero for Webflow (WebP via Bunny, LCP preload) after Joe's OK.
 
 ### 26 Dec 2026 21:11 UTC — Hero 3D iPads pasted into Figma with editable screens
 - Joe asked for the exact setup in Figma, with a layer named "edit screen here" for swapping each screen.
