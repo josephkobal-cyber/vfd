@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>iPad stack 3D set-up</title>
-<meta name="claude:search" content="A control panel for posing three tablets in 3D for a hero image. Pick a station theme for each tablet, then turn, tilt, move and resize it with sliders while a live preview on a black background updates. It works like a small product-shot studio or a 3D mock-up generator, and copies the finished settings as JSON.">
+<meta name="claude:search" content="A control panel for posing three tablets in real 3D for a hero image. Pick a station theme for each tablet, then turn, tilt, move and resize it with sliders while a live WebGL preview on a black background updates, with metal edges, buttons and glass. It works like a small product-shot studio or a 3D mock-up generator, and copies the finished settings as JSON.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f2f3f5,#0e0f11);--panel:light-dark(#fff,#17191c);--ink:light-dark(#121316,#eceef1);--mute:light-dark(#5d626b,#9aa0a8);--line:light-dark(#e2e4e8,#2a2d32);--acc:#1fc77a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -16,12 +17,12 @@ header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:s
 h1{font-size:20px;line-height:1.1;margin:0;font-weight:700}
 header p{margin:0;color:var(--mute);font-size:13px}
 .app{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:calc(100vh - 62px)}
-.view{position:relative;background:#000;overflow:hidden;min-height:420px;touch-action:none;cursor:grab}
+.view{position:relative;background:#000;overflow:hidden;min-height:420px;touch-action:none;cursor:grab;display:grid;place-items:center}
 .view.white{background:#fff}.view.check{background:repeating-conic-gradient(#2a2a2a 0 25%,#1a1a1a 0 50%) 0 0/24px 24px}
-.fit{position:absolute;left:50%;top:50%;width:1000px;height:900px;transform-origin:0 0}
-.fit .frame{position:absolute;inset:0;outline:1px dashed rgba(255,255,255,.18);pointer-events:none}
-.view.white .fit .frame{outline-color:rgba(0,0,0,.15)}
-.hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:#9aa0a8;pointer-events:none}
+#cv{display:block;outline:1px dashed rgba(255,255,255,.18)}
+.view.white #cv{outline-color:rgba(0,0,0,.15)}
+.hint,.load{position:absolute;left:12px;bottom:10px;font-size:12px;color:#9aa0a8;pointer-events:none}
+.load{top:12px;bottom:auto}
 aside{background:var(--panel);border-left:1px solid var(--line);padding:16px 18px 28px;overflow:auto;max-height:calc(100vh - 62px)}
 h2{font-size:13px;font-weight:700;margin:18px 0 8px;color:var(--mute)}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
@@ -31,7 +32,7 @@ select{width:100%;padding:0 10px;font-size:16px}
 .row{display:grid;grid-template-columns:96px minmax(0,1fr) 76px;gap:10px;align-items:center;min-height:40px}
 .row label{font-size:13px;color:var(--mute)}
 input[type=range]{width:100%;accent-color:var(--acc);height:28px}
-input[type=number]{width:100%;font:inherit;font-size:16px;padding:6px 6px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);text-align:right}
+input[type=number]{width:100%;font:inherit;font-size:16px;padding:6px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);text-align:right}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 .btn{padding:0 14px}
 .btn.main{background:var(--acc);border-color:var(--acc);color:#05130c;font-weight:700}
@@ -39,21 +40,9 @@ input[type=number]{width:100%;font:inherit;font-size:16px;padding:6px 6px;border
 textarea{width:100%;height:150px;font:12px/1.4 ui-monospace,monospace;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:10px;margin-top:8px}
 .note{font-size:13px;color:var(--mute);margin:6px 0 0}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.view{height:62vh}aside{max-height:none;border-left:0;border-top:1px solid var(--line)}}
-/* scene */
-.stage{position:absolute;inset:0;transform-style:preserve-3d}
-.dev{position:absolute;width:420px;height:583px;transform-style:preserve-3d}
-.layer,.face{position:absolute;inset:0;border-radius:36px}
-.bezel{position:absolute;inset:5px;border-radius:31px;background:#0b0b0c}
-.screen{position:absolute;inset:22px;border-radius:16px;background-size:cover;background-position:center;overflow:hidden}
-.screen::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.14),rgba(255,255,255,0) 38%)}
-.cam{position:absolute;left:50%;top:10px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#1d2230}
-.shadow{position:absolute;inset:30px;border-radius:40px;background:#000}
-.dev.sel .face{box-shadow:0 0 0 2px var(--acc)}
-body.render header,body.render aside,body.render .hint,body.render .frame{display:none}
-body.render{background:transparent}body.render .app{display:block;min-height:0}
-body.render .view{background:transparent!important;min-height:0}
-body.render .fit{left:0;top:0;transform:none!important}
-body.render .dev.sel .face{box-shadow:none}
+body.render header,body.render aside,body.render .hint,body.render .load{display:none}
+body.render,body.render .view{background:transparent}body.render .app{display:block;min-height:0}
+body.render .view{min-height:0;display:block}body.render #cv{outline:0}
 </style>
 </head>
 <body>
@@ -63,7 +52,8 @@ body.render .dev.sel .face{box-shadow:none}
 </header>
 <div class="app">
   <div class="view" id="view">
-    <div class="fit" id="fit"><div class="stage" id="stage"></div><div class="frame"></div></div>
+    <canvas id="cv"></canvas>
+    <div class="load" id="load">Loading 3D…</div>
     <div class="hint">Drag an iPad to move it · click to select · dashed box is the render area</div>
   </div>
   <aside>
@@ -76,98 +66,169 @@ body.render .dev.sel .face{box-shadow:none}
     <div class="btns" id="presets"></div>
     <h2>Settings</h2>
     <textarea id="out" readonly aria-label="Settings as JSON"></textarea>
-    <p class="note">Render width and height set the dashed box: that is the exact image Claude renders. Copy settings, then paste them in the chat. Claude renders the final 2× transparent image from exactly these numbers.</p>
+    <p class="note">Render width and height set the dashed box: that is the exact image Claude renders, at 2×. Copy settings, then paste them in the chat.</p>
   </aside>
 </div>
-<script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 {
 const THEMES=['custom','lobby','urban','clinic','corporate','studio','glass'];
 const NAMES=['Back','Middle','Front'];
+const JOE={"w":1280,"h":740,"fade":{"from":0,"to":86},"thickness":30,"perspective":2400,"ox":86,"oy":75,"body":"spacegray","light":1,"rough":0.34,"bg":"black","devices":[{"img":"urban","x":176,"y":116,"z":0,"rz":0,"ry":-36,"rx":0,"s":1.12},{"img":"clinic","x":406,"y":96,"z":0,"rz":0,"ry":-36,"rx":0,"s":1.12},{"img":"studio","x":610,"y":86,"z":0,"rz":0,"ry":-36,"rx":0,"s":1.12}]};
 const PRESETS={
-  'Row, edges to viewer':{"w":1280,"h":820,"fade":{"from":42,"to":86},"thickness":30,"perspective":2400,"ox":50,"oy":75,"shadow":{"o":0.5,"blur":40,"x":-30,"y":30},"body":"silver","bg":"black","devices":[{"img":"lobby","x":15,"y":80,"z":0,"rz":0,"ry":-36,"rx":0,"s":1.12},{"img":"corporate","x":425,"y":80,"z":0,"rz":0,"ry":-36,"rx":0,"s":1.12},{"img":"glass","x":835,"y":80,"z":0,"rz":0,"ry":-36,"rx":0,"s":1.12}]},
-  'My render':{w:1000,h:900,fade:{from:100,to:100},thickness:18,perspective:2200,ox:50,oy:45,shadow:{o:.65,blur:38,x:-20,y:40},body:'silver',bg:'black',devices:[
-    {img:'lobby',x:70,y:160,z:-180,rz:-4,ry:-44,rx:16,s:.95},{img:'corporate',x:285,y:140,z:-70,rz:-10,ry:-46,rx:18,s:1},{img:'glass',x:500,y:130,z:40,rz:-16,ry:-48,rx:20,s:1.06}]},
-  'Edges to viewer':{w:1000,h:900,fade:{from:100,to:100},thickness:22,perspective:1800,ox:50,oy:45,shadow:{o:.65,blur:38,x:-20,y:40},body:'silver',bg:'black',devices:[
-    {img:'lobby',x:60,y:170,z:-200,rz:-6,ry:-58,rx:14,s:.95},{img:'corporate',x:280,y:150,z:-80,rz:-12,ry:-60,rx:16,s:1},{img:'glass',x:500,y:135,z:40,rz:-18,ry:-62,rx:18,s:1.06}]},
-  'Gentle fan':{w:1000,h:900,fade:{from:100,to:100},thickness:16,perspective:2600,ox:50,oy:45,shadow:{o:.6,blur:40,x:-20,y:40},body:'silver',bg:'black',devices:[
-    {img:'lobby',x:90,y:170,z:-160,rz:-2,ry:-24,rx:10,s:.95},{img:'corporate',x:300,y:150,z:-60,rz:-8,ry:-26,rx:12,s:1},{img:'glass',x:510,y:130,z:40,rz:-14,ry:-28,rx:14,s:1.06}]}
+  "Joe's pose":JOE,
+  'Row, edges to viewer':{w:1280,h:820,fade:{from:42,to:86},thickness:30,perspective:2400,ox:50,oy:75,body:'spaceblack',light:1,rough:.34,bg:'black',devices:[{img:'lobby',x:15,y:80,z:0,rz:0,ry:-36,rx:0,s:1.12},{img:'corporate',x:425,y:80,z:0,rz:0,ry:-36,rx:0,s:1.12},{img:'glass',x:835,y:80,z:0,rz:0,ry:-36,rx:0,s:1.12}]},
+  'Fan':{w:1000,h:900,fade:{from:100,to:100},thickness:18,perspective:2200,ox:50,oy:45,body:'spaceblack',light:1,rough:.34,bg:'black',devices:[{img:'lobby',x:70,y:160,z:-180,rz:-4,ry:-44,rx:16,s:.95},{img:'corporate',x:285,y:140,z:-70,rz:-10,ry:-46,rx:18,s:1},{img:'glass',x:500,y:130,z:40,rz:-16,ry:-48,rx:20,s:1.06}]}
 };
-const DEV=[['x','Move X',-300,1000,1],['y','Move Y',-300,900,1],['z','Depth',-700,500,1],['rx','Tilt X',-80,80,.5],['ry','Turn Y',-89,89,.5],['rz','Rotate Z',-90,90,.5],['s','Size',.4,1.8,.01]];
-const SCN=[['w','Render width',600,2000,10],['h','Render height',400,1400,10],['fade.from','Fade starts %',0,100,1],['fade.to','Fade ends %',0,100,1],['thickness','Edge',0,40,1],['perspective','Perspective',600,6000,10],['ox','Camera X %',0,100,1],['oy','Camera Y %',0,100,1],['shadow.o','Shadow',0,1,.01],['shadow.blur','Shadow blur',0,120,1],['shadow.x','Shadow X',-150,150,1],['shadow.y','Shadow Y',-150,150,1]];
+const DEV=[['x','Move X',-300,1200,1],['y','Move Y',-300,900,1],['z','Depth',-700,500,1],['rx','Tilt X',-80,80,.5],['ry','Turn Y',-89,89,.5],['rz','Rotate Z',-90,90,.5],['s','Size',.4,1.8,.01]];
+const SCN=[['w','Render width',600,2000,10],['h','Render height',400,1400,10],['fade.from','Fade starts %',0,100,1],['fade.to','Fade ends %',0,100,1],['perspective','Perspective',600,6000,10],['ox','Camera X %',0,100,1],['oy','Camera Y %',0,100,1],['light','Light',0,3,.05],['rough','Metal rough',0,1,.01]];
+const W0=420,H0=583,R0=36,T_REAL=14.3; // iPad Air 11: 178.5 x 247.6 x 6.1 mm at 2.35 px per mm
 const clone=o=>JSON.parse(JSON.stringify(o));
-const render=/(^|#)render$/.test(location.hash)||!!window.PARAMS;
-let S, sel=2, hist=[];
-const saved=(()=>{try{return JSON.parse(localStorage.getItem('ipad3d-v2')||'null')}catch(e){return null}})();
-S=window.PARAMS?clone(window.PARAMS):(window.claude?.hot?.data?.S||saved||clone(PRESETS['Row, edges to viewer']));
-S.w=S.w||1000;S.h=S.h||900;S.fade=S.fade||{from:100,to:100};
+const P=window.PARAMS, render=!!P;
+const saved=(()=>{try{return JSON.parse(localStorage.getItem('ipad3d-gl')||'null')}catch(e){return null}})();
+let S=P?clone(P):(window.claude?.hot?.data?.S||saved||clone(JOE));
+const fill=o=>{o.fade=o.fade||{from:100,to:100};o.light=o.light??1;o.rough=o.rough??.34;o.body=o.body==='silver'||o.body==='spacegray'||o.body==='spaceblack'?o.body:'spacegray';return o};
+fill(S);
+let sel=2,hist=[],lastPush=0;
 if(render)document.body.classList.add('render');
 const $=i=>document.getElementById(i);
 const get=(o,k)=>k.split('.').reduce((a,b)=>a[b],o);
 const set=(o,k,v)=>{const p=k.split('.');const l=p.pop();p.reduce((a,b)=>a[b],o)[l]=v};
-const bodyTone=()=>S.body==='spacegray'?{f:'linear-gradient(135deg,#6b6e73,#3e4044 45%,#74777c)',c:95}:{f:'linear-gradient(135deg,#e9eaec,#c7c9cd 45%,#eef0f2)',c:205};
-function draw(){
-  const st=$('stage');const fit=$('fit');
-  fit.style.width=S.w+'px';fit.style.height=S.h+'px';
+
+// three.js scene
+const cv=$('cv');
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true,logarithmicDepthBuffer:true});
+renderer.setClearColor(0x000000,0);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
+const scene=new THREE.Scene();
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+const key=new THREE.DirectionalLight(0xffffff,1.2);key.position.set(-600,900,900);scene.add(key);
+const rim=new THREE.DirectionalLight(0xffffff,1.6);rim.position.set(1600,400,300);scene.add(rim);
+const camera=new THREE.PerspectiveCamera(30,1,1,40000);
+const TONE={spaceblack:0x2b2d31,spacegray:0x6c6f75,silver:0xd9dadd};
+const metal=new THREE.MeshPhysicalMaterial({color:TONE[S.body],metalness:1,roughness:S.rough,clearcoat:.15,clearcoatRoughness:.4});
+const glass=new THREE.MeshPhysicalMaterial({color:0x050506,metalness:0,roughness:.04,clearcoat:1,clearcoatRoughness:.03,reflectivity:.6});
+const stripMat=new THREE.MeshPhysicalMaterial({color:0x2a2b2e,metalness:.3,roughness:.6});
+const lens=new THREE.MeshPhysicalMaterial({color:0x10141c,metalness:.2,roughness:.1,clearcoat:1});
+const loader=new THREE.TextureLoader();
+const tex={};
+const getTex=n=>tex[n]||(tex[n]=new Promise(r=>loader.load('screens/'+n+'.webp',t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();r(t)})));
+function rr(w,h,r){const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s}
+function shapeGeo(w,h,r){const g=new THREE.ShapeGeometry(rr(w,h,r),32);const uv=g.attributes.uv,pos=g.attributes.position;for(let i=0;i<uv.count;i++)uv.setXY(i,pos.getX(i)/w+.5,pos.getY(i)/h+.5);return g}
+let geoCache={};
+function deviceGeos(T){
+  if(geoCache.T===T)return geoCache;
+  Object.values(geoCache).forEach(g=>g&&g.dispose&&g.dispose());
+  const b=2.4; // rounded edge between the flat side and the glass / back
+  const body=new THREE.ExtrudeGeometry(rr(W0-2*b,H0-2*b,R0-b),{depth:T-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:6,curveSegments:48});
+  body.translate(0,0,-(T-b));
+  const front=shapeGeo(W0-2*b+1.2,H0-2*b+1.2,R0-b);
+  const screen=shapeGeo(W0-37.2,H0-37.2,17);
+  const vol1=new RoundedBoxGeometry(2.6,25,5.2,4,1.2);   // raised volume buttons on the right rim
+  const vol2=new RoundedBoxGeometry(2.6,30,5.2,4,1.2);
+  const strip=new RoundedBoxGeometry(1.2,32,6.2,4,.6);   // long flush strip lower on the right rim
+  const top=new RoundedBoxGeometry(30,2.6,5.2,4,1.2);    // top button
+  const cam=new THREE.CircleGeometry(2.6,24);
+  geoCache={T,b,body,front,screen,vol1,vol2,strip,top,cam};return geoCache;
+}
+const group=new THREE.Group();scene.add(group);
+let devs=[];
+async function build(){
+  const g=deviceGeos(T_REAL),T=T_REAL;
+  metal.color.set(TONE[S.body]);metal.roughness=S.rough;scene.environmentIntensity=S.light;key.intensity=1.2*S.light;rim.intensity=1.6*S.light;
+  while(devs.length<3){const o=new THREE.Group();
+    const body=new THREE.Mesh(g.body,metal),front=new THREE.Mesh(g.front,glass),screen=new THREE.Mesh(g.screen,new THREE.MeshBasicMaterial({toneMapped:false})),cam=new THREE.Mesh(g.cam,lens);
+    const v1=new THREE.Mesh(g.vol1,metal),v2=new THREE.Mesh(g.vol2,metal),st=new THREE.Mesh(g.strip,stripMat),tp=new THREE.Mesh(g.top,metal);
+    o.add(body,front,screen,cam,v1,v2,st,tp);o.userData={body,front,screen,cam,v1,v2,st,tp};o.matrixAutoUpdate=false;group.add(o);devs.push(o)}
+  await Promise.all(S.devices.map(d=>getTex(d.img)));
+  for(let n=0;n<3;n++){
+    const d=S.devices[n],o=devs[n],u=o.userData;
+    u.body.geometry=g.body;u.front.geometry=g.front;u.screen.geometry=g.screen;u.cam.geometry=g.cam;u.v1.geometry=g.vol1;u.v2.geometry=g.vol2;u.st.geometry=g.strip;u.tp.geometry=g.top;
+    u.front.position.z=.15;u.screen.position.z=.45;
+    u.cam.position.set(-W0/2+9.2,0,.5);
+    const mid=-T/2;
+    u.v1.position.set(W0/2+.5,H0/2-60.5,mid);u.v2.position.set(W0/2+.5,H0/2-92,mid);
+    u.st.position.set(W0/2-.1,H0/2-354,mid);
+    u.tp.position.set(W0/2-70,H0/2+.5,mid);
+    u.screen.material.map=await getTex(d.img);u.screen.material.needsUpdate=true;
+    const m=new THREE.Matrix4().makeTranslation(d.x+W0/2,-(d.y+H0/2),d.z)
+      .multiply(new THREE.Matrix4().makeRotationZ(-d.rz*Math.PI/180))
+      .multiply(new THREE.Matrix4().makeRotationY(d.ry*Math.PI/180))
+      .multiply(new THREE.Matrix4().makeRotationX(-d.rx*Math.PI/180))
+      .multiply(new THREE.Matrix4().makeScale(d.s,d.s,d.s));
+    o.matrix.copy(m);o.matrixWorldNeedsUpdate=true;o.userData.n=n;
+  }
+}
+let k=1;
+function sizeCanvas(){
+  const W=S.w,H=S.h;
+  if(render){k=1;renderer.setPixelRatio(P.pixelRatio||2);renderer.setSize(W,H,true)}
+  else{const r=$('view').getBoundingClientRect();k=Math.min(r.width/W,r.height/H)*.96;renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));renderer.setSize(Math.round(W*k),Math.round(H*k),true)}
+  const D=S.perspective,cx=S.ox/100*W,cy=S.oy/100*H,A=Math.max(cx,W-cx,1),B=Math.max(cy,H-cy,1);
+  camera.fov=2*Math.atan(B/D)*180/Math.PI;camera.aspect=A/B;camera.near=Math.max(1,D*.25);camera.far=D*4;camera.position.set(cx,-cy,D);camera.lookAt(cx,-cy,0);
+  camera.setViewOffset(2*A,2*B,A-cx,B-cy,W,H);camera.updateProjectionMatrix();
   const mk=S.fade.from>=100?'none':`linear-gradient(to bottom,#000 ${S.fade.from}%,transparent ${Math.max(S.fade.from,S.fade.to)}%)`;
-  fit.style.maskImage=mk;fit.style.webkitMaskImage=mk;
-  if(window.fitScale)window.fitScale();
-  fit.style.perspective=S.perspective+'px';fit.style.perspectiveOrigin=S.ox+'% '+S.oy+'%';
-  const T=S.thickness, tone=bodyTone();
-  st.innerHTML=S.devices.map((d,n)=>{
-    let layers='';
-    for(let i=T;i>=1;i--){const k=i/T,c=Math.round(tone.c-60*Math.abs(k-.45)*2);
-      layers+=`<div class="layer" style="transform:translateZ(${-i}px);background:linear-gradient(90deg,rgb(${c-30},${c-28},${c-25}),rgb(${c},${c+2},${c+5}) 50%,rgb(${c-35},${c-33},${c-30}))"></div>`;}
-    return `<div class="dev${n===sel&&!render?' sel':''}" data-n="${n}" style="left:${d.x}px;top:${d.y}px;transform:translateZ(${d.z}px) rotateZ(${d.rz}deg) rotateY(${d.ry}deg) rotateX(${d.rx}deg) scale(${d.s})">
-      <div class="shadow" style="opacity:${S.shadow.o};filter:blur(${S.shadow.blur}px);transform:translateZ(${-T-60}px) translate(${S.shadow.x}px,${S.shadow.y}px)"></div>
-      ${layers}<div class="face" style="background:${tone.f}"><div class="bezel"></div><div class="cam"></div><div class="screen" style="background-image:url(screens/${d.img}.webp)"></div></div></div>`;
-  }).join('');
-  if(render){$('view').style.width=S.w+'px';$('view').style.height=S.h+'px';return}
+  cv.style.maskImage=render?'none':mk;cv.style.webkitMaskImage=render?'none':mk;
+}
+let busy=false,again=false;
+async function draw(){
+  if(busy){again=true;return}busy=true;
+  do{again=false;sizeCanvas();await build();renderer.render(scene,camera)}while(again);
+  busy=false;
+  if(render){window.__done=true;return}
+  $('load').style.display='none';
   $('view').className='view'+(S.bg==='white'?' white':S.bg==='check'?' check':'');
   $('out').value=JSON.stringify(S,null,1);
-  try{localStorage.setItem('ipad3d-v2',JSON.stringify(S))}catch(e){}
+  try{localStorage.setItem('ipad3d-gl',JSON.stringify(S))}catch(e){}
 }
+window.__snapshot=()=>cv.toDataURL('image/png');
+
+// UI
 function sliderRow(id,label,min,max,step,val){return `<div class="row"><label for="${id}">${label}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><input type="number" id="${id}-n" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${label}"></div>`}
+const opt=(v,l,cur)=>`<option value="${v}"${v===cur?' selected':''}>${l}</option>`;
 function ui(){
   if(render)return;
   $('tabs').innerHTML=NAMES.map((n,i)=>`<button aria-pressed="${i===sel}" data-i="${i}">${n}</button>`).join('');
   const d=S.devices[sel];
-  $('devCtl').innerHTML=`<div class="row"><label for="d-img">Theme</label><select id="d-img" style="grid-column:span 2">${THEMES.map(t=>`<option value="${t}"${t===d.img?' selected':''}>${t[0].toUpperCase()+t.slice(1)}</option>`).join('')}</select></div>`+DEV.map(([k,l,a,b,s])=>sliderRow('d-'+k,l,a,b,s,d[k])).join('');
+  $('devCtl').innerHTML=`<div class="row"><label for="d-img">Theme</label><select id="d-img" style="grid-column:span 2">${THEMES.map(t=>opt(t,t[0].toUpperCase()+t.slice(1),d.img)).join('')}</select></div>`+DEV.map(([k,l,a,b,s])=>sliderRow('d-'+k,l,a,b,s,d[k])).join('');
   $('sceneCtl').innerHTML=SCN.map(([k,l,a,b,s])=>sliderRow('s-'+k.replace('.','_'),l,a,b,s,get(S,k))).join('')+
-    `<div class="row"><label for="s-body">Body</label><select id="s-body" style="grid-column:span 2"><option value="silver"${S.body==='silver'?' selected':''}>Silver</option><option value="spacegray"${S.body==='spacegray'?' selected':''}>Space grey</option></select></div>`+
-    `<div class="row"><label for="s-bg">Preview</label><select id="s-bg" style="grid-column:span 2"><option value="black"${S.bg==='black'?' selected':''}>Black hero</option><option value="white"${S.bg==='white'?' selected':''}>White</option><option value="check"${S.bg==='check'?' selected':''}>Transparent</option></select></div>`;
+    `<div class="row"><label for="s-body">Body</label><select id="s-body" style="grid-column:span 2">${opt('spacegray','Space grey',S.body)}${opt('spaceblack','Space black',S.body)}${opt('silver','Silver',S.body)}</select></div>`+
+    `<div class="row"><label for="s-bg">Preview</label><select id="s-bg" style="grid-column:span 2">${opt('black','Black hero',S.bg)}${opt('white','White',S.bg)}${opt('check','Transparent',S.bg)}</select></div>`;
 }
-let lastPush=0;
 function push(){const t=Date.now();if(t-lastPush>600){hist.push(clone(S));if(hist.length>80)hist.shift()}lastPush=t}
 function onInput(e){
-  const id=e.target.id; if(!id)return;
-  const base=id.replace(/-n$/,'');
+  const id=e.target.id;if(!id)return;const base=id.replace(/-n$/,'');
   if(base==='d-img'){push();S.devices[sel].img=e.target.value;draw();return}
   if(base==='s-body'){push();S.body=e.target.value;draw();return}
   if(base==='s-bg'){S.bg=e.target.value;draw();return}
-  const v=parseFloat(e.target.value); if(isNaN(v))return;
-  push();
-  if(base.startsWith('d-'))S.devices[sel][base.slice(2)]=v;
-  else if(base.startsWith('s-'))set(S,base.slice(2).replace('_','.'),v);
-  const other=$(id.endsWith('-n')?base:base+'-n'); if(other)other.value=v;
+  const v=parseFloat(e.target.value);if(isNaN(v))return;push();
+  if(base.startsWith('d-'))S.devices[sel][base.slice(2)]=v;else if(base.startsWith('s-'))set(S,base.slice(2).replace('_','.'),v);
+  const other=$(id.endsWith('-n')?base:base+'-n');if(other)other.value=v;
   draw();
 }
 if(!render){
-  document.querySelector('aside').addEventListener('input',onInput);
-  document.querySelector('aside').addEventListener('change',onInput);
-  $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.i;ui();draw()});
+  const aside=document.querySelector('aside');aside.addEventListener('input',onInput);aside.addEventListener('change',onInput);
+  $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.i;ui()});
   $('presets').innerHTML=Object.keys(PRESETS).map(k=>`<button class="btn" data-p="${k}">${k}</button>`).join('');
-  $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;push();lastPush=0;S=clone(PRESETS[b.dataset.p]);ui();draw()});
+  $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;push();lastPush=0;S=fill(clone(PRESETS[b.dataset.p]));ui();draw()});
   $('undo').addEventListener('click',()=>{if(!hist.length)return;S=hist.pop();lastPush=0;ui();draw()});
   $('copy').addEventListener('click',async()=>{const txt=JSON.stringify(S);const b=$('copy');
     try{await navigator.clipboard.writeText(txt);b.textContent='Copied'}catch(e){$('out').focus();$('out').select();b.textContent='Select all and copy below'}
     setTimeout(()=>b.textContent='Copy settings',1800)});
-  const view=$('view');let drag=null,k=1;
-  const fitScale=window.fitScale=()=>{const r=view.getBoundingClientRect();k=Math.min(r.width/S.w,r.height/S.h)*.96;$('fit').style.transform=`translate(-50%,-50%) scale(${k})`;$('fit').style.transformOrigin='50% 50%'};
-  new ResizeObserver(fitScale).observe(view);
-  view.addEventListener('pointerdown',e=>{const dv=e.target.closest('.dev');if(dv){const n=+dv.dataset.n;if(n!==sel){sel=n;ui();draw()}}
-    drag={x:e.clientX,y:e.clientY,ox:S.devices[sel].x,oy:S.devices[sel].y};push();lastPush=0;view.setPointerCapture(e.pointerId);view.style.cursor='grabbing'});
-  view.addEventListener('pointermove',e=>{if(!drag)return;const d=S.devices[sel];d.x=Math.round(drag.ox+(e.clientX-drag.x)/k);d.y=Math.round(drag.oy+(e.clientY-drag.y)/k);draw();$('d-x').value=$('d-x-n').value=d.x;$('d-y').value=$('d-y-n').value=d.y});
-  const end=()=>{drag=null;view.style.cursor=''};view.addEventListener('pointerup',end);view.addEventListener('pointercancel',end);
+  const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let drag=null;
+  cv.addEventListener('pointerdown',e=>{
+    const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));ray.setFromCamera(ndc,camera);
+    group.updateMatrixWorld(true);const hit=ray.intersectObjects(devs,true)[0];
+    if(hit){let o=hit.object;while(o.parent!==group)o=o.parent;if(o.userData.n!==sel){sel=o.userData.n;ui()}}
+    drag={x:e.clientX,y:e.clientY,ox:S.devices[sel].x,oy:S.devices[sel].y};push();lastPush=0;cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const d=S.devices[sel];d.x=Math.round(drag.ox+(e.clientX-drag.x)/k);d.y=Math.round(drag.oy+(e.clientY-drag.y)/k);draw();
+    const a=$('d-x'),b=$('d-y');if(a){a.value=$('d-x-n').value=d.x;b.value=$('d-y-n').value=d.y}});
+  const end=()=>{drag=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  new ResizeObserver(()=>draw()).observe($('view'));
   window.claude?.hot?.snapshot?.(()=>({S}));
 }
 ui();draw();

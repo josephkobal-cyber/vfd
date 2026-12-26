@@ -100,6 +100,17 @@
 
 ## Log
 
+### 26 Dec 2026 20:32 UTC — Hero visual: real 3D iPad Air model (WebGL), Joe's settings rendered
+- Joe found the CSS render too low on device detail and the silver rim wrong, and wanted the real thickness and volume buttons. He asked to keep his render settings unchanged.
+- Rebuilt the control page in WebGL (three.js): iPad Air 11 at real proportions (6.1 mm thick).
+  - Rounded anodised rim, glossy glass and a front camera on the long bezel.
+  - Raised volume buttons plus the flush strip on the right rim, and a top button.
+  - Body colours: space grey, space black, silver. Light and roughness controls.
+  - The screens are now 2× Figma exports.
+- Joe's settings are rendered unchanged: `production/station-themes/hero-ipads-3d/render-joe-v2-transparent.png` (2560 × 1480).
+- The artifact is updated (same link). Render pipeline and README are in the same folder.
+- Open: Joe's OK on the look → place it in the Figma hero copy `4625:2480` → WebP via Bunny.
+
 ### 26 Dec 2026 20:20 UTC — Hero visual: real 3D render and a control page for Joe (station themes LP)
 - Joe found the Figma fan too flat, then sent a new reference angle: a row of devices turned so their side edges face the viewer, seen from slightly below, with the bottom fading out.
 - I now render real 3D in the browser (CSS 3D with perspective and edge thickness). The screens are Figma exports of the 7 portrait themes.
