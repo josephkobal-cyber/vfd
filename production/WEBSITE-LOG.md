@@ -100,6 +100,14 @@
 
 ## Log
 
+### 26 Dec 2026 20:46 UTC — Hero 3D: far left edge no longer melts into the black
+- Joe: the back iPad's left edge blended into the background.
+- Fixes:
+  - a thin polished aluminium lip around the cover glass, as on the real device;
+  - a rim light from behind on the left.
+- Before/after: `production/station-themes/hero-ipads-3d/render-left-edge-before-after.png`.
+- Render redone with the same settings; artifact updated.
+
 ### 26 Dec 2026 20:44 UTC — Hero 3D iPad matched to Apple's iPad Air M4 photos
 - istyle.hu and www.apple.com were added to the vfd environment's network (Joe approved).
 - Measured on the gallery photos of istyle.hu MH304HC/A (Apple's images):
