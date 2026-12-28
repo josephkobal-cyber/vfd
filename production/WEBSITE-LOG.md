@@ -10,8 +10,9 @@
 
 ---
 
-## Current state (updated 26 Dec 2026)
+## Current state (updated 28 Dec 2026)
 
+- **Client carousel (28 Dec 2026 19:05 UTC, not published):** Fix Auto, ULB and London Borough of Harrow cards added after SpacePlus on /pricing and the homepage (19 cards). Copy ⚠ unverified; logos on Bunny and in Webflow Assets ⚠ (image prop needs a Webflow asset).
 - **Hero 3D iPads in Figma (28 Dec 2026 18:25 UTC):** v4 visual `4654:2630` in Hero `4625:2480`, from `cfg-joe-v4.json`. Screens are edited in "Edit screen here · Left / Middle / Right iPad" (`4636:2508` / `2550` / `2586`). ⚠ Joe's "image 12" `4648:27262` (older pose) still sits behind it. Not on the website yet.
 
 - **/pricing plans comparison table (25 Dec 2026, not published):** inline under the plan tabs (Figma 4587:3801). A pill opens a real HTML table: 7 groups, 37 rows, Jeff's final content and "i" texts. All styles are native Webflow classes, so the Designer shows it styled, with every group and explanation open for editing. On the live page the embed `3bdb7b2d-…` (state CSS + script) keeps the table hidden until the pill is clicked, closes groups 2–7 and shows explanations on click. Block `cmp_wrap` `51248cd7-…ee1b`; source in `production/pricing-page/comparison-table/`. Audits clean. ⚠ Station themes on Essential conflicts with Joe's 22 Dec note (the table follows Jeff's 23 Dec email: not on Essential). ⚠ Designer view not checked by me (snapshot tool failed). Joe to check it in the Designer and publish. Jeff's plan-card changes are a separate task.
@@ -101,6 +102,18 @@
 ---
 
 ## Log
+
+### 28 Dec 2026 19:05 UTC — Fix Auto, ULB and Harrow added to the client carousel (/pricing and homepage, not published)
+- Three new slides after SpacePlus in both client sliders. Each is a native SliderSlide (`slider-slide`) holding a "Global / Client review card" instance, with props set from the Figma cards (`4671:12279`, `4675:12315`, `4677:12442`).
+  - /pricing `675dbe2fdf9032dc756b426d`: slides `c05f6022-…95de` (Fix Auto), `b762b807-…1fbc` (ULB), `9835d48c-…cce8` (Harrow). The slider now has 19 slides.
+  - Homepage `67581630da28ae25cc79b084`: slides `8c500e0c-…8471`, `0c774a9c-…9b14`, `46823669-…b4ad`, after `4397a2de-…d39c`.
+  - Method: the MCP has no "add slide", so a temporary native Slider was created for each slide, one slide moved into `slider-mask`, and the temporary slider removed. No temporary sliders remain.
+- Logos: 278×155 panel SVGs (#252525 panel + white logo, same format as the other cards), in `production/customer-logos/carousel-panels/`.
+  - Bunny: `optimized/client-logo-fix-auto.svg`, `client-logo-ulb.svg`, `client-logo-london-borough-of-harrow.svg` (404 checked first, sha256 verified through the CDN).
+  - ⚠ Also uploaded to Webflow Assets (folder `69812176ab83063b7f3854f3`, same as the other 16 logos): the card's Image prop only accepts a Webflow asset. Ids `6b32b10400b070386c6e2236`, `6b32b104564b0df497694bff`, `6b32b104b998d2db2e0bebcf`, alt text set. Same bytes as Bunny (sha256 matched).
+  - ⚠ Webflow reports these assets as size 0 and the MCP snapshot shows a grey placeholder. The files serve correctly from cdn.prod.website-files.com and render in the live card styles; Joe to confirm they show in the Designer.
+- Checks: new descriptions are 5 lines at 1440 px and Pixel 7 (live cards go up to 6; `clamp-3` doesn't clamp on the live site). All chips fit on one row. ULB and Harrow titles wrap to 2 lines on narrow cards.
+- Open: copy is ⚠ unverified (how each client uses VFD). Joe publishes.
 
 ### 28 Dec 2026 18:45 UTC — Harrow card copy for the client carousel
 - Wrote the copy into Joe's Figma card "london-borough-of-harrow" `4677:12442`:

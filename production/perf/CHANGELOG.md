@@ -10,6 +10,10 @@ Exact = recorded by the system (Bunny file timestamp, Webflow record, PageSpeed 
 Nothing on Bunny was overwritten or deleted: all new files are in the new `optimized/` folder.
 Backups of every replaced code block are in this folder.
 
+## 28 Dec 2026 19:05 UTC: **Webflow + Bunny** — 3 client carousel logos (/pricing + homepage)
+- Panel SVGs on Bunny `optimized/`: client-logo-fix-auto.svg (3.1 KB), client-logo-ulb.svg (5.8 KB), client-logo-london-borough-of-harrow.svg (70.5 KB, ~28 KB gzipped). Same files in Webflow Assets because the card's Image prop needs a Webflow asset.
+- Below the fold, inside the existing lazy slider; no new scripts. Harrow is the heaviest (traced crest); the 16 existing logos go up to 124 KB (Palo Alto).
+
 ## 21 Dec 2026 20:20 UTC: **Webflow** — /video-reception Teams Displays image
 
 - Page `6ae05237…c900`, img `427703c2-…d442` now uses Bunny `optimized/ms-teams-display-v2.webp` with the new alt (no width/height, which distort it at 1440). Not published.
