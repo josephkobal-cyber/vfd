@@ -102,6 +102,13 @@
 
 ## Log
 
+### 28 Dec 2026 18:40 UTC — ULB card copy for the client carousel
+- Wrote the copy into Joe's Figma card "université-lLibre-de-bruxelles" `4675:12315` (page "New client logos section (AEO task)"):
+  - Tag "Education" (was the copied "Automotive"). Hidden label "Industry: Education".
+  - Description `4675:12332`: "ULB uses Virtual Front Desk to welcome students and visitors on campus and connect them by video with the right office, without staffing every building."
+  - Chips: "Department directory", "Video calls".
+- ⚠ How ULB uses VFD is not documented on the site, help center, KB or the web. The use case is an assumption until Joe confirms it.
+
 ### 28 Dec 2026 18:30 UTC — Fix Auto card copy for the client carousel
 - Wrote the copy into Joe's Figma card "fix auto" `4671:12279` (page "New client logos section (AEO task)"), using the pattern of the carousel on /pricing and the homepage: tag, title, one sentence of 15–27 words, two chips.
   - Description `4671:12300`: "Fix Auto uses Virtual Front Desk to check in customers and connect them by video with an estimator, keeping drop-offs and pickups moving at busy shops."
