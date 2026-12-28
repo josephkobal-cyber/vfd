@@ -102,6 +102,13 @@
 
 ## Log
 
+### 28 Dec 2026 18:30 UTC — Fix Auto card copy for the client carousel
+- Wrote the copy into Joe's Figma card "fix auto" `4671:12279` (page "New client logos section (AEO task)"), using the pattern of the carousel on /pricing and the homepage: tag, title, one sentence of 15–27 words, two chips.
+  - Description `4671:12300`: "Fix Auto uses Virtual Front Desk to check in customers and connect them by video with an estimator, keeping drop-offs and pickups moving at busy shops."
+  - Chips: "Customer check-in", "Video calls". Tag "Automotive" unchanged. Hidden label set to "Industry: Automotive".
+- ⚠ How Fix Auto uses VFD is not documented on the site, help center, KB or the web. The use case is an assumption until Joe confirms it.
+- Not in Webflow yet (the carousel CMS item still needs creating).
+
 ### 28 Dec 2026 18:30 UTC — Fix Auto logo as SVG
 - Joe asked for an SVG of the Fix Auto logo. Traced from his PNG into `production/customer-logos/fix-auto/` in three versions: on navy, white only, and navy only. It matches the source within 1 px. Not uploaded to Bunny or Webflow.
 
