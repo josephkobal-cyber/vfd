@@ -12,7 +12,7 @@
 
 ## Current state (updated 26 Dec 2026)
 
-- **Hero 3D iPads in Figma (26 Dec 2026 21:11 UTC):** visual `4636:2622` on page `4454:21818`, with screens edited in "Edit screen here · Back / Middle / Front iPad" (`4636:2508` / `2550` / `2586`). Device and glass are baked PNGs from `cfg-joe-v2.json`. Source and tools in `production/station-themes/hero-ipads-3d/`. Placed in the Figma Hero `4625:2480` (21:18 UTC) with a black silhouette `4646:3322` so the dashes don't show through. Not on the website yet.
+- **Hero 3D iPads in Figma (28 Dec 2026 18:25 UTC):** v4 visual `4654:2630` in Hero `4625:2480`, from `cfg-joe-v4.json`. Screens are edited in "Edit screen here · Left / Middle / Right iPad" (`4636:2508` / `2550` / `2586`). ⚠ Joe's "image 12" `4648:27262` (older pose) still sits behind it. Not on the website yet.
 
 - **/pricing plans comparison table (25 Dec 2026, not published):** inline under the plan tabs (Figma 4587:3801). A pill opens a real HTML table: 7 groups, 37 rows, Jeff's final content and "i" texts. All styles are native Webflow classes, so the Designer shows it styled, with every group and explanation open for editing. On the live page the embed `3bdb7b2d-…` (state CSS + script) keeps the table hidden until the pill is clicked, closes groups 2–7 and shows explanations on click. Block `cmp_wrap` `51248cd7-…ee1b`; source in `production/pricing-page/comparison-table/`. Audits clean. ⚠ Station themes on Essential conflicts with Joe's 22 Dec note (the table follows Jeff's 23 Dec email: not on Essential). ⚠ Designer view not checked by me (snapshot tool failed). Joe to check it in the Designer and publish. Jeff's plan-card changes are a separate task.
 
@@ -101,6 +101,14 @@
 ---
 
 ## Log
+
+### 28 Dec 2026 18:25 UTC — Hero 3D iPads rebuilt in Figma with Joe's v4 settings; device screen-edge line fixed
+- Joe's newest settings (`cfg-joe-v4.json`: ry −46, x 176/329/476, all y 156, Urban/Studio/Clinic, rough 0.34). The old visual `4636:2622` had been deleted, so I built a new one:
+  - Visual `4654:2630` in Hero `4625:2480` (x 699, y 80, 741 × 740, cropped 240 px on the left). Layers: silhouette `4654:2631`, fade mask, and the iPads Right → Middle → Left (Left/Urban is in front in this pose).
+  - Source components renamed: "Edit screen here · Left iPad" `4636:2508` (Urban), "· Middle iPad" `4636:2550` (Studio), "· Right iPad" `4636:2586` (Clinic).
+  - Preview: `production/station-themes/hero-ipads-3d/figma-v4-visual.png`.
+- ⚠ Joe's own "image 12" `4648:27262` (a flat render of the earlier pose, inside the Hero's "gradient" frame) shows behind my visual, so the Hero looks doubled. Not changed; waiting for Joe.
+- Joe: a coloured line on the screen edge of the flat iPad (Sign in page hero `4652:36896`). Cause: the base mockup's light "Screen Outline" fill peeked past the screen slot. Set it to black in all 12 variants of "Device / iPad Pro 11 · Space Gray" `4529:170` and hid the unused wallpaper image. The edge pixel went from 39 to 15 (bezel colour).
 
 ### 26 Dec 2026 21:18 UTC — Hero 3D iPads placed in the Figma hero
 - Joe: "place it here" (Hero frame `4625:2480`, 1440 × 839).
