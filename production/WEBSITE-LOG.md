@@ -102,6 +102,10 @@
 
 ## Log
 
+### 28 Dec 2026 18:45 UTC — London Borough of Harrow logo as white SVG
+- Joe asked for a white SVG of the Harrow logo. Traced from his PNG into `production/customer-logos/harrow/`: a tonal all-white version (crest tones as white opacities) and a flat white version. Not uploaded to Bunny or Webflow.
+- ⚠ harrow.gov.uk is blocked here, so it's traced from a small PNG; an official vector would be sharper.
+
 ### 28 Dec 2026 18:40 UTC — ULB card copy for the client carousel
 - Wrote the copy into Joe's Figma card "université-lLibre-de-bruxelles" `4675:12315` (page "New client logos section (AEO task)"):
   - Tag "Education" (was the copied "Automotive"). Hidden label "Industry: Education".
