@@ -12,6 +12,7 @@
 
 ## Current state (updated 28 Dec 2026)
 
+- **Homepage logo marquee (28 Dec 2026 20:05 UTC, not published):** Fix Auto, ULB and Harrow added to both rows of "Global / Loop / Logos" (19 logos per row), at the standard 40 px height, files on Bunny.
 - **Client carousel (28 Dec 2026 19:05 UTC, not published):** Fix Auto, ULB and London Borough of Harrow cards added after SpacePlus on /pricing and the homepage (19 cards). Equal card heights via combo `cc_equal-height` on the slider masks (19:40). Logos are WebP on Bunny and in Webflow Assets ⚠ (the image prop needs a Webflow asset). Copy ⚠ unverified.
 - **Hero 3D iPads in Figma (28 Dec 2026 18:25 UTC):** v4 visual `4654:2630` in Hero `4625:2480`, from `cfg-joe-v4.json`. Screens are edited in "Edit screen here · Left / Middle / Right iPad" (`4636:2508` / `2550` / `2586`). ⚠ Joe's "image 12" `4648:27262` (older pose) still sits behind it. Not on the website yet.
 
@@ -102,6 +103,13 @@
 ---
 
 ## Log
+
+### 28 Dec 2026 20:05 UTC — Fix Auto, ULB and Harrow added to the homepage logo marquee (not published)
+- Component "Global / Loop / Logos" `d1b27f4c-ea0f-6985-0d6b-71321de2fe94` (used by "Partner Logos Element" in the homepage hero). Added after Airlines for America in **both** rows, so the loop stays seamless: row 1 `91d82762-…784d`, `638a865c-…5672`, `5d54a8ec-…dbabd`; row 2 `215b47fd-…c516`, `d8b16361-…e842`, `61d80f41-…945c`.
+  - Same markup as the other logos: `logo_wrap` > `<img class="logo_wrap_img cc_stretch_fix">` with src, alt, width, height, loading=lazy, decoding=async. No new classes.
+- Size: standard `logo_wrap` height (40 px desktop, 33 px Pixel 7), like Levi's, UK and Grant Thornton. Their aspect ratios (1.8 / 3.3 / 4.1) don't need the 24 px combo that the very wide logos use. Compared side by side in `production/customer-logos/marquee/strip.png`, `check-1440.png` and `check-pixel7.png`.
+- Files on Bunny `optimized/` (404 checked, sha256 verified): `logo-customer-fix-auto.svg` (3.0 KB), `logo-customer-ulb.svg` (5.7 KB, letters in #090909 so they read as cut out of the white box), `logo-customer-london-borough-of-harrow.webp` (328×80 lossless, 6.9 KB, instead of the 70 KB SVG). Copies in `production/customer-logos/marquee/`.
+- The loop moves by a percentage of the row width, so it stays seamless. The rows are about 13% longer, so the marquee scrolls slightly faster at the same duration.
 
 ### 28 Dec 2026 19:40 UTC — Client carousel: equal card heights, logos switched to WebP (/pricing and homepage, not published)
 - **Equal heights:** Joe saw cards of different heights. Nothing equalised them before: the 16 live cards were all 430 px only because their content happened to match. New combo class `slider-mask` + `cc_equal-height` (`display: grid; grid-auto-flow: column; grid-auto-columns: 100%`) on both masks: pricing `6727dec8-…413b8e`, homepage `95e9b41b-…dc9649`. Every slide row now takes the tallest card's height, and the card's existing `height: 100%` fills it. Slide widths are unchanged.

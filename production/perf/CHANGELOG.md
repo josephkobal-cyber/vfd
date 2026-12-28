@@ -10,6 +10,9 @@ Exact = recorded by the system (Bunny file timestamp, Webflow record, PageSpeed 
 Nothing on Bunny was overwritten or deleted: all new files are in the new `optimized/` folder.
 Backups of every replaced code block are in this folder.
 
+## 28 Dec 2026 20:05 UTC: **Webflow + Bunny** — homepage marquee: 3 new client logos
+- `logo-customer-fix-auto.svg` 3.0 KB, `logo-customer-ulb.svg` 5.7 KB, `logo-customer-london-borough-of-harrow.webp` 6.9 KB (2× of 164×40; the traced SVG was 70 KB). Lazy `<img>` with width/height like the rest, so CLS stays 0. Each file is used in both marquee rows from the same URL.
+
 ## 28 Dec 2026 19:40 UTC: **Webflow + Bunny** — client carousel logos now WebP
 - The 3 new logos switched from SVG (3.1 / 5.8 / 70.5 KB) to lossless WebP, 680×379: 2.2 / 4.0 / 9.3 KB. Bunny `optimized/*.webp`, also imported into Webflow Assets for the card's image prop.
 - Equal-height cards come from CSS grid on the slider mask (combo class); no script added.
