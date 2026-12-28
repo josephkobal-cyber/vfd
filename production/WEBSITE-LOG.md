@@ -12,7 +12,7 @@
 
 ## Current state (updated 28 Dec 2026)
 
-- **Client carousel (28 Dec 2026 19:05 UTC, not published):** Fix Auto, ULB and London Borough of Harrow cards added after SpacePlus on /pricing and the homepage (19 cards). Copy ⚠ unverified; logos on Bunny and in Webflow Assets ⚠ (image prop needs a Webflow asset).
+- **Client carousel (28 Dec 2026 19:05 UTC, not published):** Fix Auto, ULB and London Borough of Harrow cards added after SpacePlus on /pricing and the homepage (19 cards). Equal card heights via combo `cc_equal-height` on the slider masks (19:40). Logos are WebP on Bunny and in Webflow Assets ⚠ (the image prop needs a Webflow asset). Copy ⚠ unverified.
 - **Hero 3D iPads in Figma (28 Dec 2026 18:25 UTC):** v4 visual `4654:2630` in Hero `4625:2480`, from `cfg-joe-v4.json`. Screens are edited in "Edit screen here · Left / Middle / Right iPad" (`4636:2508` / `2550` / `2586`). ⚠ Joe's "image 12" `4648:27262` (older pose) still sits behind it. Not on the website yet.
 
 - **/pricing plans comparison table (25 Dec 2026, not published):** inline under the plan tabs (Figma 4587:3801). A pill opens a real HTML table: 7 groups, 37 rows, Jeff's final content and "i" texts. All styles are native Webflow classes, so the Designer shows it styled, with every group and explanation open for editing. On the live page the embed `3bdb7b2d-…` (state CSS + script) keeps the table hidden until the pill is clicked, closes groups 2–7 and shows explanations on click. Block `cmp_wrap` `51248cd7-…ee1b`; source in `production/pricing-page/comparison-table/`. Audits clean. ⚠ Station themes on Essential conflicts with Joe's 22 Dec note (the table follows Jeff's 23 Dec email: not on Essential). ⚠ Designer view not checked by me (snapshot tool failed). Joe to check it in the Designer and publish. Jeff's plan-card changes are a separate task.
@@ -102,6 +102,14 @@
 ---
 
 ## Log
+
+### 28 Dec 2026 19:40 UTC — Client carousel: equal card heights, logos switched to WebP (/pricing and homepage, not published)
+- **Equal heights:** Joe saw cards of different heights. Nothing equalised them before: the 16 live cards were all 430 px only because their content happened to match. New combo class `slider-mask` + `cc_equal-height` (`display: grid; grid-auto-flow: column; grid-auto-columns: 100%`) on both masks: pricing `6727dec8-…413b8e`, homepage `95e9b41b-…dc9649`. Every slide row now takes the tallest card's height, and the card's existing `height: 100%` fills it. Slide widths are unchanged.
+  - Tested by injecting the same CSS into the live /pricing at 1440, 820 and Pixel 7 with a two-line title: all cards matched the tallest, and after 18 arrow clicks the ring loop (`client-slider-loop.js`) was 2 cards on, as expected.
+- **Logos:** the SVG assets from 19:05 never registered in Webflow (size 0, grey placeholder in the Designer). Replaced with lossless WebP, 680×379 (2× the largest display), rendered from the same panel SVGs: Fix Auto 2.2 KB, ULB 4.0 KB, Harrow 9.3 KB (the SVG was 70 KB).
+  - Bunny `optimized/client-logo-{fix-auto,ulb,london-borough-of-harrow}.webp` (404 checked, sha256 verified). Imported into Webflow Assets (client logo folder, alt text set): `6b32ba1aea9f1d626f6800a5`, `6b32ba1b1efa98a2f16b12db`, `6b32ba1c24af18fff7358ab8`. Image prop swapped on all 6 cards.
+  - The 3 size-0 SVG assets (`6b32b104…`) are no longer used. Left in Assets; delete them if you want (the MCP asks for confirmation to delete).
+- ⚠ The MCP snapshot service failed for every element after the swap, so the Designer is not verified. The "16 stories to read" counter in Site preview is the static text; the script sets 19 on the published page.
 
 ### 28 Dec 2026 19:05 UTC — Fix Auto, ULB and Harrow added to the client carousel (/pricing and homepage, not published)
 - Three new slides after SpacePlus in both client sliders. Each is a native SliderSlide (`slider-slide`) holding a "Global / Client review card" instance, with props set from the Figma cards (`4671:12279`, `4675:12315`, `4677:12442`).

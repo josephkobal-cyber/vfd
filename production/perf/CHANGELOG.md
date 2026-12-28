@@ -10,6 +10,10 @@ Exact = recorded by the system (Bunny file timestamp, Webflow record, PageSpeed 
 Nothing on Bunny was overwritten or deleted: all new files are in the new `optimized/` folder.
 Backups of every replaced code block are in this folder.
 
+## 28 Dec 2026 19:40 UTC: **Webflow + Bunny** — client carousel logos now WebP
+- The 3 new logos switched from SVG (3.1 / 5.8 / 70.5 KB) to lossless WebP, 680×379: 2.2 / 4.0 / 9.3 KB. Bunny `optimized/*.webp`, also imported into Webflow Assets for the card's image prop.
+- Equal-height cards come from CSS grid on the slider mask (combo class); no script added.
+
 ## 28 Dec 2026 19:05 UTC: **Webflow + Bunny** — 3 client carousel logos (/pricing + homepage)
 - Panel SVGs on Bunny `optimized/`: client-logo-fix-auto.svg (3.1 KB), client-logo-ulb.svg (5.8 KB), client-logo-london-borough-of-harrow.svg (70.5 KB, ~28 KB gzipped). Same files in Webflow Assets because the card's Image prop needs a Webflow asset.
 - Below the fold, inside the existing lazy slider; no new scripts. Harrow is the heaviest (traced crest); the 16 existing logos go up to 124 KB (Palo Alto).
