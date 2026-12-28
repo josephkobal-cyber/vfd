@@ -102,6 +102,14 @@
 
 ## Log
 
+### 28 Dec 2026 18:45 UTC — Harrow card copy for the client carousel
+- Wrote the copy into Joe's Figma card "london-borough-of-harrow" `4677:12442`:
+  - Tag "Government" (was the copied "Automotive"). Hidden label "Industry: Government".
+  - Description `4677:12476`: "Harrow Council uses Virtual Front Desk to connect residents with the right council team by video, making local services easier to reach without adding counter staff."
+  - Chips: "Video calls", "Department directory" (one row, about 230 of 253 px). "Live customer service" first wrapped onto a second row.
+- The logo panel is still empty: Joe pastes the white SVG (`production/customer-logos/harrow/`).
+- ⚠ How Harrow uses VFD is not documented on the site, help center, KB or the web. The use case is an assumption until Joe confirms it.
+
 ### 28 Dec 2026 18:45 UTC — London Borough of Harrow logo as white SVG
 - Joe asked for a white SVG of the Harrow logo. Traced from his PNG into `production/customer-logos/harrow/`: a tonal all-white version (crest tones as white opacities) and a flat white version. Not uploaded to Bunny or Webflow.
 - ⚠ harrow.gov.uk is blocked here, so it's traced from a small PNG; an official vector would be sharper.
