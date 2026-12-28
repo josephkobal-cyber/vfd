@@ -102,6 +102,9 @@
 
 ## Log
 
+### 28 Dec 2026 18:30 UTC — Fix Auto logo as SVG
+- Joe asked for an SVG of the Fix Auto logo. Traced from his PNG into `production/customer-logos/fix-auto/` in three versions: on navy, white only, and navy only. It matches the source within 1 px. Not uploaded to Bunny or Webflow.
+
 ### 28 Dec 2026 18:25 UTC — Hero 3D iPads rebuilt in Figma with Joe's v4 settings; device screen-edge line fixed
 - Joe's newest settings (`cfg-joe-v4.json`: ry −46, x 176/329/476, all y 156, Urban/Studio/Clinic, rough 0.34). The old visual `4636:2622` had been deleted, so I built a new one:
   - Visual `4654:2630` in Hero `4625:2480` (x 699, y 80, 741 × 740, cropped 240 px on the left). Layers: silhouette `4654:2631`, fade mask, and the iPads Right → Middle → Left (Left/Urban is in front in this pose).
